@@ -1,18 +1,14 @@
 "use client";
 
 import { useId, useState } from "react";
-
-const goals = [
-  { name: "Quran", detail: "2 pages" },
-  { name: "Istighfar", detail: "100 times" },
-  { name: "Durood", detail: "33 times" },
-];
+import type { Content } from "@/content/en";
 
 const outer = "M3 113V48C3 28 20 15 42 4C64 15 81 28 81 48V113Z";
 const inner = "M9 107V49C9 32 23 22 42 11C61 22 75 32 75 49V107Z";
 
 /** The lock screen of the app in small: light rises in the door as the day's goals are done. */
-export function GateDemo() {
+export function GateDemo({ t }: { t: Content["focus"]["demo"] }) {
+  const goals = t.goals;
   const [done, setDone] = useState([false, false, false]);
   const clip = useId();
   const count = done.filter(Boolean).length;
@@ -46,11 +42,11 @@ export function GateDemo() {
       </svg>
 
       <div>
-        <p role="status" className="min-h-[3.8em] sm:min-h-[3.75em] sm:content-end text-3xl leading-tight font-semibold text-balance [font-stretch:86%] sm:text-4xl">
-          {open ? "Today’s goals are done. Your apps are open until midnight." : "Your own goals for today come first, then this app."}
+        <p role="status" className="min-h-[3.8em] sm:min-h-[3.75em] sm:content-end text-3xl leading-tight font-semibold text-balance [font-stretch:86%] sm:text-4xl bn:min-h-[3em] bn:lg:max-xl:min-h-[6em] bn:text-[1.6rem] bn:leading-normal bn:sm:text-3xl bn:sm:leading-normal">
+          {open ? t.open : t.closed}
         </p>
         <fieldset className="mt-6">
-          <legend className="text-haze">Try it: tick what is done.</legend>
+          <legend className="text-haze">{t.hint}</legend>
           <div className="mt-2 divide-y divide-white/15">
             {goals.map((g, i) => (
               <label

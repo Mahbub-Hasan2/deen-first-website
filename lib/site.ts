@@ -1,3 +1,6 @@
+import type { Metadata } from "next";
+import type { Content } from "@/content/en";
+
 export const repo = "https://github.com/Mahbub-Hasan2/deen-first";
 export const siteRepo = "https://github.com/Mahbub-Hasan2/deen-first-website";
 
@@ -7,12 +10,18 @@ export const doc = (path: string) => `${repo}/blob/main/${path}`;
 const host = process.env.NEXT_PUBLIC_SITE_URL ?? process.env.VERCEL_PROJECT_PRODUCTION_URL ?? "http://localhost:3000";
 export const siteUrl = host.startsWith("http") ? host : `https://${host}`;
 
-export const title = "Deen First: your Deen before your screen";
-export const description =
-  "A free, open-source Android app for Muslims. The Quran and Amal you set for the day come first, then the apps that pull you away. No ads, no account.";
-
-export const sections = [
-  { href: "#about", label: "About" },
-  { href: "#features", label: "Features" },
-  { href: "#open-source", label: "Open source" },
+export const sections = ({ nav }: Content) => [
+  { href: "#about", label: nav.about },
+  { href: "#features", label: nav.features },
+  { href: "#open-source", label: nav.openSource },
 ];
+
+export const pageMetadata = (t: Content): Metadata => ({
+  metadataBase: new URL(siteUrl),
+  title: t.title,
+  description: t.description,
+  applicationName: "Deen First",
+  alternates: { canonical: t.path, languages: { en: "/", bn: "/bn", "x-default": "/" } },
+  openGraph: { type: "website", url: t.path, siteName: "Deen First", title: t.title, description: t.description, locale: t.locale },
+  twitter: { card: "summary_large_image", title: t.title, description: t.description },
+});

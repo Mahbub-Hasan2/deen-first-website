@@ -13,9 +13,11 @@
   --color-soft: #4b6157;
   --color-haze: #bad5c8;
   --color-glow: #ffe7b3;
-  --font-sans: var(--font-anek), system-ui, sans-serif;
-  --font-bangla: var(--font-anek-bangla), system-ui, sans-serif;
+  --font-sans: var(--font-anek), var(--font-anek-bangla), system-ui, sans-serif;
 }
+
+/* Bengali letters rise and hang further than Latin ones, so its headings need more room. */
+@custom-variant bn (html:lang(bn) &);
 
 @layer base {
   html {
@@ -29,6 +31,9 @@
     font-size: 1.125rem;
     line-height: 1.6;
     font-stretch: 96%;
+  }
+  html:lang(bn) body {
+    line-height: 1.75;
   }
   h1,
   h2,
@@ -55,6 +60,10 @@
   font-weight: 600;
   line-height: 0.88;
   letter-spacing: -0.02em;
+  html:lang(bn) & {
+    line-height: 1.26;
+    letter-spacing: 0;
+  }
 }
 @utility link {
   text-decoration: underline;
