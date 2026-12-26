@@ -11,7 +11,9 @@ import { doorPath, Land, Stars, wayPath } from "./marks";
 
 /** Places of the five prayers on the way, and what the way, the light and the hills are at each of the five moments. */
 const prayers = [[80, 242], [113.4, 90.5], [195, 46], [276.6, 90.5], [310, 242]];
-const way = [0.017, 0.342, 0.532, 0.764, 1];
+const way = [0.017, 0.342, 0.532, 0.663, 1];
+/** The prayer that comes next at each moment. The fourth is just before Iftar, so Maghrib is still ahead. */
+const next = [1, 2, 3, 3, 0];
 const light = [0, 0.25, 0.5, 0.75, 1];
 const stars = [0.45, 0, 0, 0.25, 0.95];
 const hills = [
@@ -59,7 +61,7 @@ export function Day({ t }: { t: Content["day"] }) {
       amber.style.strokeDasharray = `${share * length} ${length * 2}`;
       const point = amber.getPointAtLength(share * length);
       sun.setAttribute("transform", `translate(${point.x} ${point.y})`);
-      sun.style.opacity = `${Math.min(smooth((share - sunrise) / 0.03), smooth((maghrib - share) / 0.03))}`;
+      sun.style.opacity = `${Math.min(smooth((share - sunrise) / 0.03), smooth((maghrib - share) / 0.018))}`;
       moon.style.opacity = `${smooth(f - 3)}`;
     };
 
@@ -78,6 +80,12 @@ export function Day({ t }: { t: Content["day"] }) {
 
   return (
     <div className="day">
+      <div className="day-words">
+        <h2 id="day" className="heading">
+          {t.label}
+        </h2>
+        <p className="mt-4 max-w-[26rem] text-soft">{t.hint}</p>
+      </div>
       <div ref={root} className="door-box" aria-hidden="true">
         <svg width="0" height="0" className="absolute">
           <clipPath id="door" clipPathUnits="objectBoundingBox">
@@ -129,8 +137,8 @@ export function Day({ t }: { t: Content["day"] }) {
         {t.moments.map((m, i) => (
           <div key={m.title} className="in-door" data-now={i === now || undefined}>
             <p className="in-door-next">{t.next}</p>
-            <p className="in-door-name">{t.prayers[(i + 1) % 5].name}</p>
-            <p className="in-door-time">{t.prayers[(i + 1) % 5].time}</p>
+            <p className="in-door-name">{t.prayers[next[i]].name}</p>
+            <p className="in-door-time">{t.prayers[next[i]].time}</p>
             <p className="in-door-left">{m.left}</p>
           </div>
         ))}
@@ -138,20 +146,26 @@ export function Day({ t }: { t: Content["day"] }) {
 
       <ol className="moments">
         {t.moments.map((m, i) => (
-          <li key={m.title} data-now={i === now || undefined}>
+          <li key={m.title} data-now={i === now || undefined} data-past={i < now || undefined}>
             <h3>
               <button type="button" aria-expanded={i === now} aria-controls={`moment-${i}`} onClick={() => setNow(i)}>
-                {m.title}
+                <span className="moment-at">{m.at}</span> <span className="moment-title">{m.title}</span>
               </button>
             </h3>
             <div id={`moment-${i}`} className="moment-text">
-              <p>{m.text}</p>
+              <div>
+                {/* On small screens the button shows only the time, so its title stands here. */}
+                <p className="moment-name" aria-hidden="true">
+                  {m.title}
+                </p>
+                <p>{m.text}</p>
+              </div>
             </div>
           </li>
         ))}
       </ol>
       <noscript>
-        <style>{`.moment-text{grid-template-rows:1fr!important;visibility:visible!important}`}</style>
+        <style>{`.moments .moment-text{grid-row:auto;grid-template-rows:1fr;visibility:visible;opacity:1}`}</style>
       </noscript>
     </div>
   );

@@ -413,10 +413,10 @@ html:lang(bn) .said li {
 .day {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
-  gap: 1rem 5rem;
+  gap: 1rem clamp(2.5rem, 5vw, 5rem);
 }
 .door-box {
-  --u: calc(min(100vw - 2.5rem, 25rem, 50svh) / 390);
+  --u: calc(min(100vw - 2.5rem, 25rem, 48svh) / 390);
   --back: #3a4a63;
   --front: #1c3247;
   position: relative;
@@ -533,74 +533,244 @@ html:lang(bn) .said li {
   opacity: 1;
 }
 
-.moments {
-  --in: clamp(0.75rem, 2vw, 1.5rem);
-  align-self: center;
-  margin-inline: calc(-1 * var(--in));
-}
-.moments li {
-  border-radius: 1.5rem;
-  padding-inline: var(--in);
-}
-.moments li[data-now] {
-  background: #fff;
+/*
+ * The five moments hang on the line of the day, as the prayers do in the app: gold as far as the day has come.
+ * On small screens they stand in one row right below the door, so that its sky is in view when it changes.
+ */
+.day-panel {
+  padding-block: clamp(3.25rem, 7vw, 5.5rem);
 }
 .moments button {
   width: 100%;
-  padding-block: 0.85rem;
-  text-align: left;
   cursor: pointer;
-  font-size: 1.3rem;
-  line-height: 1.3;
-  font-weight: 600;
-  font-stretch: 92%;
+  text-wrap: balance;
+}
+.moment-at {
+  font-weight: 500;
   color: var(--color-soft);
 }
-html:lang(bn) .moments button {
-  font-size: 1.2rem;
-  line-height: 1.45;
-}
+.moments button:hover .moment-at,
+.moments [data-now] .moment-at,
+.moments [data-now] button,
 .moments button:hover,
-.moments [data-now] button {
+.moment-name {
   color: var(--color-emerald);
 }
-.moment-text {
-  display: grid;
-  grid-template-rows: 0fr;
-  visibility: hidden;
+.moments h3::before,
+.moments h3::after,
+.moments li::before,
+.moments li::after {
+  position: absolute;
+  pointer-events: none;
+}
+.moments h3::after,
+.moments li::after {
+  width: 1.1rem;
+  aspect-ratio: 1;
+  translate: -50% -50%;
+  border-radius: 50%;
+  border: 2.5px solid var(--color-emerald);
+  background: #fff;
+}
+.moments [data-past] h3::after,
+.moments li[data-past]::after {
+  border-color: #ffb843;
+  background: #ffb843;
+}
+.moments [data-now] h3::after,
+.moments li[data-now]::after {
+  border-color: #fff;
+  background: #ffb843;
+  box-shadow: 0 0 0 0.4rem rgb(255 184 67 / 0.28);
 }
 .moment-text p {
-  overflow: hidden;
   max-width: 34rem;
   color: var(--color-soft);
 }
-.moment-text p::after {
-  content: "";
-  display: block;
-  height: 1.25rem;
+.moment-text .moment-name {
+  margin-bottom: 0.4rem;
+  font-size: 1.35rem;
+  line-height: 1.35;
+  font-weight: 600;
+  font-stretch: 92%;
+  color: var(--color-emerald);
+  text-wrap: balance;
 }
-[data-now] > .moment-text {
-  grid-template-rows: 1fr;
-  visibility: visible;
+@media (max-width: 63.99rem) {
+  .moments {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    align-content: center;
+    width: 100%;
+    max-width: 42rem;
+    margin-inline: auto;
+  }
+  .moments li {
+    display: contents;
+  }
+  .moments h3 {
+    position: relative;
+    grid-row: 1;
+  }
+  .moments button {
+    height: 100%;
+    min-height: 4.5rem;
+    padding: 2.1rem 0.15rem 0.5rem;
+    font-size: 1rem;
+    line-height: 1.3;
+    text-align: center;
+  }
+  .moment-at {
+    display: block;
+    width: min-content;
+    margin-inline: auto;
+  }
+  .moments [data-now] .moment-at {
+    font-weight: 600;
+  }
+  .moments h3::before {
+    content: "";
+    top: 1rem;
+    left: -50%;
+    width: 100%;
+    height: 3px;
+    translate: 0 -50%;
+    background: #cddac7;
+  }
+  .moments li:first-child h3::before {
+    display: none;
+  }
+  .moments [data-past] h3::before,
+  .moments [data-now] h3::before {
+    background: #ffb843;
+  }
+  .moments h3::after {
+    content: "";
+    z-index: 1;
+    top: 1rem;
+    left: 50%;
+  }
+  .moment-title {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+  /* All five lie on one another, so the page keeps its height whichever is chosen. */
+  .moment-text {
+    grid-area: 2 / 1 / 3 / -1;
+    margin-top: 0.75rem;
+    padding: 1.5rem 1.4rem;
+    border-radius: 1.5rem;
+    background: #fff;
+    visibility: hidden;
+    opacity: 0;
+  }
+  [data-now] > .moment-text {
+    visibility: visible;
+    opacity: 1;
+  }
+}
+@media (min-width: 64rem) {
+  .moments {
+    --line: 1.6rem;
+    margin-left: -1.6rem;
+  }
+  .moments li {
+    position: relative;
+    border-radius: 1.5rem;
+    padding: 0 1.25rem 0 3.4rem;
+  }
+  .moments li[data-now] {
+    background: #fff;
+    box-shadow: 0 1.5rem 3rem -2rem rgb(11 59 46 / 0.35);
+  }
+  .moments li::before {
+    content: "";
+    top: 0;
+    bottom: 0;
+    left: var(--line);
+    width: 3px;
+    translate: -50% 0;
+    background: linear-gradient(#ffb843 0 0) top / 100% var(--gone, 0%) no-repeat #cddac7;
+  }
+  .moments li[data-past] {
+    --gone: 100%;
+  }
+  .moments li[data-now] {
+    --gone: 1.7rem;
+  }
+  .moments li:first-child::before {
+    top: 1.7rem;
+  }
+  .moments li:first-child[data-now] {
+    --gone: 0%;
+  }
+  .moments li:last-child::before {
+    bottom: auto;
+    height: 1.7rem;
+  }
+  .moments li::after {
+    content: "";
+    top: 1.7rem;
+    left: var(--line);
+  }
+  .moments button {
+    padding-block: 0.85rem;
+    text-align: left;
+    font-size: 1.6rem;
+    line-height: 1.25;
+    font-weight: 600;
+    font-stretch: 92%;
+  }
+  html:lang(bn) .moments button {
+    font-size: 1.4rem;
+    line-height: 1.4;
+  }
+  .moment-at {
+    display: block;
+    margin-bottom: 0.1rem;
+    font-size: 1rem;
+    line-height: 1.7rem;
+    font-stretch: 100%;
+  }
+  .moment-name {
+    display: none;
+  }
+  .moment-text {
+    display: grid;
+    grid-template-rows: 0fr;
+    visibility: hidden;
+  }
+  .moment-text > div {
+    overflow: hidden;
+  }
+  .moment-text > div::after {
+    content: "";
+    display: block;
+    height: 1.25rem;
+  }
+  [data-now] > .moment-text {
+    grid-template-rows: 1fr;
+    visibility: visible;
+  }
 }
 @media (min-width: 64rem), (min-width: 40rem) and (max-height: 32rem) {
   .day {
     grid-template-columns: minmax(0, 1fr) auto;
+    grid-template-rows: auto 1fr;
+    row-gap: 2.25rem;
   }
   .door-box {
-    order: 1;
+    grid-area: 1 / 2 / 3;
+    align-self: center;
   }
 }
 @media (min-width: 64rem) {
   .door-box {
     --u: calc(min(42vw, 34rem, 80svh) / 390);
-  }
-  .moments button {
-    padding-block: 1.2rem;
-    font-size: 1.9rem;
-  }
-  html:lang(bn) .moments button {
-    font-size: 1.6rem;
   }
 }
 @media (min-width: 40rem) and (max-height: 32rem) {
@@ -741,7 +911,8 @@ html:lang(bn) .moments button {
   .moment-text {
     transition:
       grid-template-rows 0.4s cubic-bezier(0.3, 0, 0.1, 1),
-      visibility 0.4s;
+      visibility 0.4s,
+      opacity 0.3s;
   }
 
   .tabs button {

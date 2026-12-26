@@ -58,6 +58,7 @@ export const en = {
   /** The day in the living door. Times: Dhaka, 26 December 2026, as the app calculates them. */
   day: {
     label: "From Fajr to night, by your side",
+    hint: "Choose a time of day, and the sky in the door changes with it.",
     next: "Next prayer",
     prayers: [
       { name: "Fajr", time: "5:18" },
@@ -68,26 +69,31 @@ export const en = {
     ],
     moments: [
       {
+        at: "5:40 am",
         left: "6 h 20 min left",
         title: "In the quiet after Fajr",
         text: "The world is still calm. Open the app and you see which prayer is next and how much time you have. It is worked out the way your country usually does it, even without internet. If you like, it calls you when the time comes.",
       },
       {
+        at: "12:30 pm",
         left: "3 h 13 min left",
         title: "Two minutes with the Quran, in the middle of it all",
         text: "The Mushaf is open at the ayah where you stopped yesterday, as if it had waited for you. The translation is there too, so the words can reach you. Planning a Khatm? The app tells you how much to read today.",
       },
       {
+        at: "4:00 pm",
         left: "1 h 19 min left",
         title: "On the bus, on the road, in the kitchen",
         text: "Keep Istighfar, Durood or any Amal you love on your own list. You can count without looking at the screen, so your heart stays with the words. If a day slips by, begin again tomorrow. Nothing is lost here.",
       },
       {
-        left: "1 h left",
+        at: "5:09 pm",
+        left: "10 min left",
         title: "Those last minutes before Iftar",
         text: "Everyone is waiting. How long now? One glance tells you. The whole month’s Suhoor and Iftar times and a record of your fasts are there too. All year round there is a Hijri calendar and a Qibla compass that tells you when not to rely on it.",
       },
       {
+        at: "8:00 pm",
         left: "9 h 18 min left",
         title: "Before you sleep, a little peace",
         text: "Everything you finished today has lit a little more of the path. Perhaps it was not much, but today you tried. The light only follows your own list. What worship is truly worth, Allah knows.",

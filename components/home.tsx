@@ -72,10 +72,7 @@ export function Home({ t }: { t: Content }) {
           </div>
         </section>
 
-        <section id="features" aria-labelledby="day" className="panel bg-tonal">
-          <h2 id="day" className="heading mb-8 max-w-[18ch] lg:mb-12">
-            {t.day.label}
-          </h2>
+        <section id="features" aria-labelledby="day" className="panel day-panel bg-tonal">
           <Day t={t.day} />
         </section>
 
