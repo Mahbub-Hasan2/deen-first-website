@@ -833,21 +833,75 @@ html:lang(bn) .said li {
   background: var(--color-emerald);
   color: #fff;
 }
+@media (max-width: 47.99rem) {
+  /* All six in view, so that nobody has to find out that there are more. */
+  .tabs {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 0.2rem;
+    width: calc(100% - 1.5rem);
+    max-width: 30rem;
+    border-radius: 1.75rem;
+  }
+  .tabs button {
+    padding: 0.65rem 0;
+    white-space: nowrap;
+    font-size: clamp(0.9rem, 4.4vw, 1.0625rem);
+    line-height: 1.5;
+  }
+}
+.screens-stage {
+  --phone: clamp(12.5rem, 27svh, 15rem);
+  --door: calc(var(--phone) * 1.4);
+  --slide: calc(var(--phone) * 1.14 + 0.75rem);
+  --text: 6.5rem;
+  --above: 5.75rem;
+  position: relative;
+}
+@media (min-width: 40rem) {
+  .screens-stage {
+    --door: calc(var(--phone) * 1.72);
+    --slide: calc(var(--phone) + 7.5rem);
+    --text: 5.5rem;
+    --above: 5.5rem;
+  }
+}
+/* The doorway: high enough for the whole phone to stand in it, narrow enough to stay clear of its neighbours. */
+.screens-door {
+  position: absolute;
+  top: calc(var(--text) + 0.9rem);
+  bottom: 4rem;
+  left: 50%;
+  width: var(--door);
+  height: calc(100% - var(--text) - 4.9rem);
+  translate: -50% 0;
+  overflow: visible;
+}
+.screens-spill {
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  width: calc(var(--door) * 1.28);
+  height: 4rem;
+  translate: -50% 0;
+  clip-path: polygon(11% 0, 89% 0, 100% 100%, 0 100%);
+  background: linear-gradient(rgb(255 207 115 / 0.55), transparent);
+}
 .screens {
-  --phone: clamp(13rem, 29svh, 17rem);
-  --slide: max(var(--phone) + 1.5rem, 17rem);
   position: relative;
   display: flex;
-  padding: 2.25rem calc(50% - var(--slide) / 2) 1rem;
+  padding: 1rem calc(50% - var(--slide) / 2) 6rem;
   overflow-x: auto;
   overscroll-behavior-x: contain;
   scroll-snap-type: x mandatory;
   scrollbar-width: none;
 }
 @media (min-width: 64rem) {
+  .screens-stage {
+    --phone: clamp(14.5rem, 32svh, 19rem);
+    --text: 5.75rem;
+  }
   .screens {
-    --phone: clamp(15rem, 36svh, 20rem);
-    --slide: calc(var(--phone) + 5rem);
     cursor: pointer;
   }
 }
@@ -859,11 +913,34 @@ html:lang(bn) .said li {
 .screen:focus-visible {
   outline-offset: -4px;
 }
+/* The words are wider than the phone below them; those of the screens at the side are not shown. */
+.screen-text {
+  display: grid;
+  align-items: center;
+  width: min(100vw - 2.5rem, 36rem);
+  height: var(--text);
+  margin-bottom: var(--above);
+  margin-left: 50%;
+  translate: -50% 0;
+  font-size: 1.2rem;
+  line-height: 1.5;
+  text-align: center;
+  text-wrap: balance;
+}
+@media (min-width: 64rem) {
+  .screen-text {
+    font-size: 1.4rem;
+  }
+}
 .screen[data-side] > p {
   opacity: 0;
 }
 .screen[data-side] .phone {
-  transform: scale(0.92);
+  transform: scale(0.86);
+  opacity: 0.55;
+}
+.screen[data-side] .phone:hover {
+  opacity: 0.8;
 }
 .phone {
   width: var(--phone);
@@ -1016,7 +1093,9 @@ html:lang(bn) .gate-says {
       color 0.3s;
   }
   .screen .phone {
-    transition: transform 0.5s cubic-bezier(0.2, 0.7, 0.2, 1);
+    transition:
+      transform 0.5s cubic-bezier(0.2, 0.7, 0.2, 1),
+      opacity 0.4s;
   }
   .screen > p {
     transition: opacity 0.3s;

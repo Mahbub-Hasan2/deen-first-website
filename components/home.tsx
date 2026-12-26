@@ -90,8 +90,8 @@ export function Home({ t }: { t: Content }) {
           </div>
         </section>
 
-        <section aria-labelledby="screens" className="overflow-clip py-20 sm:py-32">
-          <h2 id="screens" className="heading wrap mb-8 text-center sm:mb-10">
+        <section aria-labelledby="screens" className="overflow-clip pt-20 pb-14 sm:pt-28 sm:pb-20">
+          <h2 id="screens" className="heading wrap mb-7 text-center sm:mb-9">
             {t.screens.title}
           </h2>
           <Screens label={t.screens.title} list={t.screens.list.map((s, i) => ({ ...s, image: shown[order[i]] }))} />

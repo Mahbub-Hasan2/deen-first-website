@@ -2,12 +2,13 @@
 
 import Image, { type StaticImageData } from "next/image";
 import { useEffect, useRef, useState } from "react";
+import { doorPath } from "./marks";
 
 const first = 2;
 
 type Screen = { name: string; text: string; alt: string; image: StaticImageData };
 
-/** The screens of the app in a row to swipe, under the app's own round tabs. It begins in the middle, with a screen on both sides. */
+/** The screens of the app in a row to swipe, under the app's own round tabs. The one in the middle stands in a lit doorway. It begins with a screen on both sides. */
 export function Screens({ label, list }: { label: string; list: Screen[] }) {
   const [now, setNow] = useState(first);
   const [near, setNear] = useState(false);
@@ -69,13 +70,25 @@ export function Screens({ label, list }: { label: string; list: Screen[] }) {
           </button>
         ))}
       </div>
-      <div ref={row} className="screens" onScroll={swiped} onTouchStart={() => (goal.current = null)} onWheel={() => (goal.current = null)} onClick={(e) => tapped(e.clientX)}>
-        {list.map((s, i) => (
-          <div key={s.name} role="tabpanel" id={`screen-${i}`} aria-labelledby={`tab-${i}`} className="screen" tabIndex={i === now ? 0 : -1} data-side={i !== now || undefined} inert={i !== now}>
-            <Image src={s.image} alt={s.alt} sizes="(min-width: 100rem) 28rem, (min-width: 64rem) 20rem, 17rem" className="phone" loading={near ? "eager" : "lazy"} onLoad={() => setNear(true)} />
-            <p className="mt-8 px-2 text-center text-balance text-soft">{s.text}</p>
-          </div>
-        ))}
+      <div className="screens-stage">
+        <svg viewBox="80 46 230 282" preserveAspectRatio="none" className="screens-door" aria-hidden="true">
+          <defs>
+            <linearGradient id="doorway" x1="0" y1="0" x2="0" y2="1">
+              <stop stopColor="#FFF9EA" />
+              <stop offset="1" stopColor="#FFDC97" />
+            </linearGradient>
+          </defs>
+          <path d={doorPath} fill="url(#doorway)" stroke="#0A6B4F" strokeWidth="3" strokeLinejoin="round" vectorEffect="non-scaling-stroke" />
+        </svg>
+        <div className="screens-spill" aria-hidden="true" />
+        <div ref={row} className="screens" onScroll={swiped} onTouchStart={() => (goal.current = null)} onWheel={() => (goal.current = null)} onClick={(e) => tapped(e.clientX)}>
+          {list.map((s, i) => (
+            <div key={s.name} role="tabpanel" id={`screen-${i}`} aria-labelledby={`tab-${i}`} className="screen" tabIndex={i === now ? 0 : -1} data-side={i !== now || undefined} inert={i !== now}>
+              <p className="screen-text">{s.text}</p>
+              <Image src={s.image} alt={s.alt} sizes="(min-width: 100rem) 26rem, (min-width: 64rem) 19rem, 15rem" className="phone" loading={near ? "eager" : "lazy"} onLoad={() => setNear(true)} />
+            </div>
+          ))}
+        </div>
       </div>
     </div>
   );
