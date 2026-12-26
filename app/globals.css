@@ -149,6 +149,227 @@
   border-radius: clamp(1.75rem, 3.5vw, 3rem);
 }
 
+/* What people look for: a list of small doors on phones, a row of doors on wider screens. */
+.doors li {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 1.1rem;
+  padding: 0.85rem 0;
+  border-top: 1px solid var(--color-line);
+}
+.doors li:first-child {
+  border-top: 0;
+}
+.doors svg {
+  flex: none;
+  width: 3.5rem;
+}
+.doors-frame {
+  fill: #fff6df;
+  stroke: var(--color-emerald);
+  stroke-width: 1.5;
+  vector-effect: non-scaling-stroke;
+  transition: fill 0.25s;
+}
+.doors li:is(:hover, :focus-within) .doors-frame {
+  fill: #ffd27a;
+}
+.doors a {
+  color: var(--color-emerald);
+  font-size: 1.3rem;
+  font-weight: 600;
+  line-height: 1.35;
+}
+.doors a::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+}
+.doors p {
+  color: var(--color-soft);
+  font-size: 1.0625rem;
+  line-height: 1.5;
+}
+@media (min-width: 48rem) {
+  .doors {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 3.5rem 1.5rem;
+  }
+  .doors-six {
+    max-width: 58rem;
+    margin-inline: auto;
+  }
+  .doors li {
+    flex-direction: column;
+    justify-content: start;
+    gap: 1.25rem;
+    width: calc((100% - 4.5rem) / 4);
+    padding: 0;
+    border: 0;
+    text-align: center;
+  }
+  .doors-six li {
+    width: calc((100% - 3rem) / 3);
+  }
+  .doors svg {
+    width: clamp(6.5rem, 11vw, 8.5rem);
+  }
+  .doors a {
+    display: block;
+    text-wrap: balance;
+  }
+  .doors p {
+    margin-top: 0.4rem;
+    max-width: 15rem;
+    text-wrap: balance;
+  }
+}
+@media (min-width: 64rem) {
+  .doors a {
+    font-size: 1.5rem;
+  }
+}
+
+/* The promises stand in warm light; what is said about the internet belongs under the title on wide screens. */
+.promises {
+  display: grid;
+  gap: 2rem;
+  background: linear-gradient(#fff9ea, #fff1cf);
+}
+.promises dl > div {
+  padding: 1.4rem 0;
+  border-top: 1px solid #ecd9a8;
+}
+.promises dt {
+  color: var(--color-emerald);
+  font-size: clamp(1.6rem, 3.2vw, 2.35rem);
+  font-weight: 600;
+  font-stretch: 92%;
+  line-height: 1.3;
+}
+.promises dd {
+  margin-top: 0.35rem;
+  max-width: 36rem;
+  text-wrap: pretty;
+}
+.promises > p {
+  max-width: 44rem;
+  color: var(--color-soft);
+  font-size: 1.0625rem;
+  line-height: 1.65;
+}
+@media (min-width: 64rem) {
+  .promises {
+    grid-template: auto 1fr / 1fr 1.2fr;
+    gap: 2rem 5rem;
+  }
+  .promises dl {
+    grid-area: 1 / 2 / 3 / 3;
+  }
+  .promises dl > div {
+    padding: 1.9rem 0;
+  }
+  .promises dl > div:first-child {
+    padding-top: 0;
+    border-top: 0;
+  }
+  .promises dl > div:last-child {
+    padding-bottom: 0;
+  }
+  .promises > p {
+    align-self: end;
+    max-width: 27rem;
+  }
+}
+
+/* The ready pictures for creators, fanned out like prints on a table. */
+.invite {
+  position: relative;
+  overflow: clip;
+  padding-bottom: 0;
+  text-align: center;
+}
+.posts {
+  --post: clamp(8.5rem, 40vw, 14rem);
+  --over: -0.2;
+  position: relative;
+  display: flex;
+  justify-content: center;
+  height: calc(var(--post) * 0.98);
+  margin-top: 3.25rem;
+}
+.posts img {
+  flex: none;
+  width: var(--post);
+  height: auto;
+  align-self: start;
+  border-radius: 0.9rem;
+  box-shadow: 0 1.25rem 2.5rem -0.75rem rgb(3 25 18 / 0.6);
+}
+.posts img:first-child {
+  margin-right: calc(var(--post) * var(--over));
+  transform: translateY(9%) rotate(-7deg);
+}
+.posts img:nth-child(2) {
+  order: 1;
+  margin-left: calc(var(--post) * var(--over));
+  transform: translateY(9%) rotate(7deg);
+}
+.posts img:last-child {
+  z-index: 1;
+}
+@media (min-width: 64rem) {
+  .invite {
+    display: grid;
+    grid-template-columns: 1fr 1.15fr;
+    align-items: center;
+    gap: 3.5rem;
+    padding-block: 0;
+    text-align: left;
+  }
+  .invite > div:nth-child(2) {
+    padding-block: 5.5rem;
+  }
+  .posts {
+    --post: clamp(11.5rem, 16.5vw, 16.5rem);
+    --over: -0.14;
+    align-self: end;
+    height: calc(var(--post) * 1.2);
+    margin-top: 4rem;
+  }
+}
+
+/* The app belongs to everyone: the story, and three ways to help. */
+.source {
+  display: grid;
+  gap: 3rem;
+}
+.source ul {
+  padding: 0.5rem clamp(1.25rem, 3vw, 2.5rem);
+  border-radius: 1.75rem;
+  background: #fff;
+}
+.source li {
+  position: relative;
+  padding: 1.6rem 0;
+}
+.source li + li {
+  border-top: 1px solid var(--color-line);
+}
+@media (min-width: 64rem) {
+  .source {
+    grid-template-columns: 1.1fr 1fr;
+    align-items: center;
+    gap: 5rem;
+  }
+  .source li {
+    padding: 2rem 0;
+  }
+}
+
 /* The first screen: the app stands in the sky before sunrise, between the hills. */
 .hero {
   --back: #3a4a63;

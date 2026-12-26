@@ -97,68 +97,71 @@ export function Home({ t }: { t: Content }) {
           <Screens label={t.screens.title} list={t.screens.list.map((s, i) => ({ ...s, image: shown[order[i]] }))} />
         </section>
 
-        <section aria-labelledby="topics" className="wrap pb-20 sm:pb-32">
-          <h2 id="topics" className="heading mb-8 text-center sm:mb-12">
+        <section aria-labelledby="topics" className="wrap pb-20 sm:pb-28">
+          <h2 id="topics" className="heading mb-8 text-center md:mb-14">
             {t.topics.title}
           </h2>
           <TopicLinks t={t} />
         </section>
 
-        <section aria-labelledby="promises" className="wrap pb-20 sm:pb-36">
-          <h2 id="promises" className="heading max-w-[16ch]">
+        <section aria-labelledby="promises" className="panel promises mb-3 sm:mb-4">
+          <h2 id="promises" className="heading">
             {t.promises.title}
           </h2>
-          <dl className="mt-10 grid gap-x-16 sm:mt-16 sm:grid-cols-2 sm:gap-y-6">
+          <dl>
             {t.promises.list.map(({ name, text }) => (
-              <div key={name} className="border-t border-line-strong py-6 sm:pt-7 sm:pb-10">
-                <dt className="text-3xl font-semibold text-emerald [font-stretch:92%] sm:text-[2.75rem] sm:leading-tight bn:text-2xl bn:sm:text-4xl">{name}</dt>
-                <dd className="mt-1 max-w-[30rem] text-soft sm:mt-3 lg:text-xl lg:leading-relaxed">{text}</dd>
+              <div key={name}>
+                <dt>{name}</dt>
+                <dd>{text}</dd>
               </div>
             ))}
           </dl>
-          <p className="mt-10 max-w-[46rem] text-soft">
+          <p>
             <Linked text={t.promises.internet} links={[doc(t.promises.privacyPath)]} className="text-emerald" />
           </p>
         </section>
 
-        <section aria-labelledby="creators" className="focus panel relative mb-3 overflow-clip text-center text-white sm:mb-4">
+        <section aria-labelledby="creators" className="focus panel invite mb-3 text-white sm:mb-4">
           <div className="star-pattern" />
           <div className="relative">
             <h2 id="creators" className="heading">
               {invite.title}
             </h2>
-            <p className="mx-auto mt-5 max-w-[36rem] text-balance text-haze lg:text-xl lg:leading-relaxed">{invite.text}</p>
-            <a href={topicPath(t.path, "share")} className="mt-9 inline-flex rounded-full bg-white px-7 py-4 font-semibold text-deep transition hover:bg-glow active:scale-[0.97] focus-visible:outline-white">
+            <p className="mx-auto mt-5 max-w-[34rem] text-balance text-haze lg:mx-0 lg:text-xl lg:leading-relaxed lg:text-pretty">{invite.text}</p>
+            <a href={topicPath(t.path, "share")} className="mt-8 inline-flex rounded-full bg-white px-7 py-4 font-semibold text-deep transition hover:bg-glow active:scale-[0.97] focus-visible:outline-white">
               {invite.button}
             </a>
           </div>
+          <div className="posts" aria-hidden="true">
+            {["quran", "lock", "phone"].map((p) => (
+              <Image key={p} src={`/kit/deen-first-post-${p}${t.lang === "bn" ? "-bn" : ""}.jpg`} alt="" width={1080} height={1350} sizes="(min-width: 64rem) 20rem, 14rem" />
+            ))}
+          </div>
         </section>
 
-        <section id="open-source" className="panel mb-3 bg-tonal sm:mb-4">
-          <div className="grid gap-x-16 gap-y-10 lg:grid-cols-[1fr_1.35fr]">
+        <section id="open-source" className="panel source mb-3 bg-tonal sm:mb-4">
+          <div>
             <h2 className="heading">{t.source.title}</h2>
-            <div className="max-w-[38rem]">
-              <div className="space-y-4">
-                {t.source.text.map((p) => (
-                  <p key={p}>{p}</p>
-                ))}
-              </div>
-              <a href={repo} className="mt-8 inline-flex items-center gap-3 rounded-full bg-emerald px-7 py-4 font-semibold text-white transition hover:bg-deep active:scale-[0.97] focus-visible:outline-emerald">
-                <GitHubMark className="size-5" />
-                {t.source.button}
-              </a>
-              <ul className="mt-14 divide-y divide-line-strong border-y border-line-strong">
-                {t.source.help.map((h) => (
-                  <li key={h.path} className="relative py-5">
-                    <a href={doc(h.path)} className="link text-xl font-semibold text-emerald after:absolute after:inset-0">
-                      {h.label}
-                    </a>
-                    <p className="mt-1 text-soft">{h.text}</p>
-                  </li>
-                ))}
-              </ul>
+            <div className="mt-6 max-w-[36rem] space-y-4 sm:mt-8">
+              {t.source.text.map((p) => (
+                <p key={p}>{p}</p>
+              ))}
             </div>
+            <a href={repo} className="mt-8 inline-flex items-center gap-3 rounded-full bg-emerald px-7 py-4 font-semibold text-white transition hover:bg-deep active:scale-[0.97] focus-visible:outline-emerald">
+              <GitHubMark className="size-5" />
+              {t.source.button}
+            </a>
           </div>
+          <ul>
+            {t.source.help.map((h) => (
+              <li key={h.path}>
+                <a href={doc(h.path)} className="link text-xl font-semibold text-emerald after:absolute after:inset-0 lg:text-2xl">
+                  {h.label}
+                </a>
+                <p className="mt-2 text-soft">{h.text}</p>
+              </li>
+            ))}
+          </ul>
         </section>
       </main>
 

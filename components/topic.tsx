@@ -4,20 +4,53 @@ import { topics, type Lang, type Topic } from "@/content/topics";
 import { repo, siteUrl, topicPath } from "@/lib/site";
 import { SiteFooter } from "./footer";
 import { SiteHeader } from "./hero";
-import { GitHubMark, Land, Stars } from "./marks";
+import { doorPath, GitHubMark, Land, Stars } from "./marks";
 import { images } from "./screens/index";
 
+/** What waits behind each door, on a canvas of 24 by 24. */
+const signs: Record<string, React.ReactNode> = {
+  quran: <path d="M12 6.5C10 5 6.5 4.5 3 5v13c3.5-.5 7 0 9 1.5 2-1.5 5.5-2 9-1.5V5c-3.5-.5-7 0-9 1.5ZV19.5" />,
+  "app-lock": <path d="M7 11h10a1.5 1.5 0 0 1 1.5 1.5v6A1.5 1.5 0 0 1 17 20H7a1.5 1.5 0 0 1-1.5-1.5v-6A1.5 1.5 0 0 1 7 11ZM8.5 11V7.5a3.5 3.5 0 0 1 7 0V11M12 14.5v2" />,
+  "prayer-times": <path d="M3 18.5h18M7 18.5a5 5 0 0 1 10 0M12 6v3.5M4.5 10.5 6.8 12.6M19.5 10.5 17.2 12.6" />,
+  "dua-adhkar": <path d="M12 20.5C7 20.5 4 17 3 10.5c-.2-1.3 1.6-1.8 2.1-.5l1.4 3.2-.9-7c-.2-1.4 1.8-1.7 2.1-.3l1.5 6.6c.4 1.7 1.3 3 2.8 3.8M12 20.5c5 0 8-3.5 9-10 .2-1.3-1.6-1.8-2.1-.5l-1.4 3.2.9-7c.2-1.4-1.8-1.7-2.1-.3l-1.5 6.6c-.4 1.7-1.3 3-2.8 3.8M12 16.3v4.2" />,
+  tasbih: (
+    <>
+      <circle cx="12" cy="9.5" r="6.5" strokeWidth="2.7" strokeDasharray="0 3.403" />
+      <path d="M12 17.5V21.5" />
+    </>
+  ),
+  qibla: (
+    <>
+      <circle cx="12" cy="12" r="9" />
+      <path d="M16 8 13.6 13.6 8 16 10.4 10.4Z" />
+    </>
+  ),
+  ramadan: (
+    <>
+      <path d="M20 14.5A8.5 8.5 0 1 1 10 4a6.8 6.8 0 0 0 10 10.5Z" />
+      <circle cx="17.2" cy="6.8" r="1.3" fill="#0A6B4F" stroke="none" />
+    </>
+  ),
+};
+
+/** Seven doors, one for each thing people look for. On phones they stand in a list. */
 export function TopicLinks({ t, except }: { t: Content; except?: string }) {
   return (
-    <ul className="grid gap-x-16 sm:grid-cols-2">
+    <ul className={`doors ${except ? "doors-six" : ""}`}>
       {topics
         .filter((x) => x.slug !== except)
         .map((x) => (
-          <li key={x.slug} className="relative border-t border-line-strong py-5 last:odd:col-span-full sm:py-7">
-            <a href={topicPath(t.path, x.slug)} className="text-2xl leading-snug font-semibold text-emerald underline-offset-8 [font-stretch:92%] after:absolute after:inset-0 hover:underline sm:text-3xl bn:text-xl bn:sm:text-2xl">
-              {x[t.lang as Lang].name}
-            </a>
-            <p className="mt-1 text-soft">{x[t.lang as Lang].line}</p>
+          <li key={x.slug}>
+            <svg viewBox="74 40 242 294" aria-hidden="true">
+              <path d={doorPath} className="doors-frame" />
+              <g transform="translate(195 212) scale(5) translate(-12 -12)" fill="none" stroke="#0A6B4F" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round">
+                {signs[x.slug]}
+              </g>
+            </svg>
+            <div>
+              <a href={topicPath(t.path, x.slug)}>{x[t.lang as Lang].name}</a>
+              <p>{x[t.lang as Lang].line}</p>
+            </div>
           </li>
         ))}
     </ul>
@@ -118,7 +151,7 @@ export function TopicPage({ t, topic }: { t: Content; topic: Topic }) {
         </section>
 
         <section aria-labelledby="others" className="wrap py-20 sm:py-32">
-          <h2 id="others" className="heading mb-8 sm:mb-12">
+          <h2 id="others" className="heading mb-8 md:mb-14 md:text-center">
             {t.topics.more}
           </h2>
           <TopicLinks t={t} except={topic.slug} />
