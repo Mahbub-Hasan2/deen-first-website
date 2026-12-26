@@ -1,6 +1,7 @@
 import type { Content } from "@/content/en";
+import { creators } from "@/content/creators";
 import { topics, type Lang } from "@/content/topics";
-import { doc, repo, siteUrl } from "@/lib/site";
+import { doc, repo, siteUrl, topicPath } from "@/lib/site";
 import { Day } from "./day";
 import { GateDemo } from "./gate-demo";
 import { Linked, SiteFooter } from "./footer";
@@ -35,6 +36,7 @@ const jsonLd = (t: Content) => ({
 });
 
 export function Home({ t }: { t: Content }) {
+  const { invite } = creators[t.lang as Lang];
   const shown = images[t.lang as keyof typeof images];
   return (
     <div id="top" className="relative">
@@ -112,6 +114,19 @@ export function Home({ t }: { t: Content }) {
           <p className="mt-10 max-w-[46rem] text-soft">
             <Linked text={t.promises.internet} links={[doc(t.promises.privacyPath)]} className="text-emerald" />
           </p>
+        </section>
+
+        <section aria-labelledby="creators" className="focus panel relative mb-3 overflow-clip text-center text-white sm:mb-4">
+          <div className="star-pattern" />
+          <div className="relative">
+            <h2 id="creators" className="heading">
+              {invite.title}
+            </h2>
+            <p className="mx-auto mt-5 max-w-[36rem] text-balance text-haze lg:text-xl lg:leading-relaxed">{invite.text}</p>
+            <a href={topicPath(t.path, "share")} className="mt-9 inline-flex rounded-full bg-white px-7 py-4 font-semibold text-deep transition hover:bg-glow active:scale-[0.97] focus-visible:outline-white">
+              {invite.button}
+            </a>
+          </div>
         </section>
 
         <section id="open-source" className="panel mb-3 bg-tonal sm:mb-4">

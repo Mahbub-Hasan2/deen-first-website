@@ -1,5 +1,6 @@
 import { Fragment } from "react";
 import type { Content } from "@/content/en";
+import { creators } from "@/content/creators";
 import { topics, type Lang } from "@/content/topics";
 import { doc, repo, sections, siteRepo, topicPath } from "@/lib/site";
 import { Land, Stars, Wordmark } from "./marks";
@@ -36,7 +37,7 @@ export function SiteFooter({ t, home = true }: { t: Content; home?: boolean }) {
           <Wordmark light />
         </a>
         <nav aria-label={t.nav.footer} className="-mx-3 flex flex-wrap">
-          {[...sections(t, home), { href: doc(t.promises.privacyPath), label: t.nav.privacy }, { href: repo, label: "GitHub" }].map((l) => (
+          {[...sections(t, home), { href: doc(t.promises.privacyPath), label: t.nav.privacy }, { href: topicPath(t.path, "share"), label: creators[t.lang as Lang].name }, { href: repo, label: "GitHub" }].map((l) => (
             <a key={l.label} href={l.href} className="px-3 py-2.5 underline-offset-8 hover:underline">
               {l.label}
             </a>

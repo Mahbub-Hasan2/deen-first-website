@@ -24,6 +24,7 @@ Built with Next.js (App Router), TypeScript and Tailwind CSS. There are no other
 | --- | --- |
 | `content/en.ts`, `content/bn.ts` | All the text, one file per language |
 | `content/topics.ts` | A page for each thing people search for, such as `/quran` and `/bn/quran`: texts in both languages, titles and descriptions for search results |
+| `content/creators.ts` | The page for people who make videos and posts, `/share` and `/bn/share`: scripts, captions, and the permission to use the pictures |
 | `app/(en)/`, `app/(bn)/bn/` | The two addresses, `/` and `/bn`, each with its own language, font and share image |
 | `components/home.tsx` | The page both languages share |
 | `components/day.tsx` | What the app does, beside its living door: choosing a moment moves the day in the door |
@@ -35,6 +36,7 @@ Built with Next.js (App Router), TypeScript and Tailwind CSS. There are no other
 | `components/marks.tsx` | Door, hills, stars and logo, with the shapes of the app's `design/SPEC.md` |
 | `lib/site.ts` | Links and metadata |
 | `app/sitemap.ts` | All pages in both languages, for search engines |
+| `public/kit/` | Posters, logo and ZIP files for creators. Draw them again when a heading or a screen changes |
 | `public/share/` | The share pictures of the topic pages. Draw them again when a heading or a screen changes |
 | `app/globals.css` | Colours and type, taken from the app |
 | `components/screens/` | Screens drawn from the app's own code with example data |
@@ -65,6 +67,6 @@ Made for Vercel without any settings. Set `NEXT_PUBLIC_SITE_URL` (for example `h
 ## Licences
 
 - Code: GPL-3.0-or-later, see [LICENSE](LICENSE).
-- Logo, artwork and screens: CC BY-NC-SA 4.0. The name and the logo identify the official project, see the app's [TRADEMARK.md](https://github.com/Mahbub-Hasan2/deen-first/blob/main/TRADEMARK.md).
+- Logo, artwork and screens: CC BY-NC-SA 4.0. In content about Deen First they may also be used where that content earns money; the exact permission is on the [page for creators](https://deen-first.vercel.app/share). The name and the logo identify the official project, see the app's [TRADEMARK.md](https://github.com/Mahbub-Hasan2/deen-first/blob/main/TRADEMARK.md).
 - Anek Latin and Anek Bangla: SIL Open Font License 1.1, see [licenses/Anek-OFL.txt](licenses/Anek-OFL.txt). The files are reduced: the Bengali page has all Bengali letters, the English page only those it needs, such as its language link.
 - Quran text in the screens: [Tanzil Project](https://tanzil.net).
