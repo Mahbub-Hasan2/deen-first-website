@@ -1,4 +1,4 @@
-/** The door of the app icon, drawn on the icon's own 108-unit grid. Artwork: CC BY-NC-SA 4.0. */
+/** The door of the app, drawn on a 108-unit grid. Artwork: CC BY-NC-SA 4.0. */
 export function OpenDoor({ className, moving = false }: { className?: string; moving?: boolean }) {
   return (
     <svg viewBox="21 19 66 56" className={className} aria-hidden="true">
@@ -20,10 +20,10 @@ export function OpenDoor({ className, moving = false }: { className?: string; mo
 export function Wordmark() {
   return (
     <span className="flex items-center gap-2.5 text-xl font-semibold whitespace-nowrap [font-stretch:88%]">
-      <svg viewBox="22 17 64 71" className="h-8 w-auto" aria-hidden="true">
-        <path fill="#FFD66E" d="M36.5 75V48C36.5 34.8 43.5 31.68 54 24C64.5 31.68 71.5 34.8 71.5 48V75Z" />
-        <path fill="#06332A" d="M56.1 39.2A10.26 10.26 0 1 0 62.9 54.54A8.64 8.64 0 1 1 56.1 39.2Z" />
-        <path fill="#22C08C" d="M34.9 75V48C34.5 35 29.5 26 25 19.5V85ZM73.1 75V48C73.5 35 78.5 26 83 19.5V85Z" />
+      {/* The mark of the app icon: a D whose first stroke is lit. Artwork: CC BY-NC-SA 4.0. */}
+      <svg viewBox="32.5 31 43 46" className="h-7 w-auto" aria-hidden="true">
+        <path fill="#FFC24D" d="M32.5 31H43.5V77H32.5Z" />
+        <path fill="#fff" d="M48 31H52.5A23 23 0 0 1 52.5 77H48V66H52.5A12 12 0 0 0 52.5 42H48Z" />
       </svg>
       Deen First
     </span>
