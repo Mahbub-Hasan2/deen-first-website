@@ -5,6 +5,7 @@ import type { Lang } from "@/content/topics";
 import { siteUrl, topicPath } from "@/lib/site";
 import { Copy } from "./copy";
 import { SiteFooter } from "./footer";
+import { GateDemo } from "./gate-demo";
 import { SiteHeader } from "./hero";
 import { images } from "./screens/index";
 import { PageHero, Points } from "./topic";
@@ -13,29 +14,107 @@ const posters = ["phone", "lock", "quran"];
 const solid = "inline-flex min-h-12 cursor-pointer items-center justify-center rounded-full bg-emerald px-6 py-3 font-semibold text-white transition hover:bg-deep active:scale-[0.97] focus-visible:outline-emerald";
 const quiet = "inline-flex min-h-12 cursor-pointer items-center justify-center rounded-full bg-tonal px-6 py-3 font-semibold text-emerald transition hover:bg-line active:scale-[0.97] focus-visible:outline-emerald";
 
-/** Everything a creator needs for a video or a post about the app. */
+/** Steps that follow one another, each with its number and, where there is more, a way there. */
+function Steps({ lang, steps, className, dark = false }: { lang: string; steps: { name: string; text: string; link?: string; href?: string }[]; className: string; dark?: boolean }) {
+  return (
+    <ol className={`space-y-7 ${className}`}>
+      {steps.map(({ name, text, link, href }, i) => (
+        <li key={name} className="flex gap-4 sm:gap-6">
+          <span aria-hidden="true" className={`grid size-11 flex-none place-items-center rounded-full text-xl font-semibold ${dark ? "bg-glow text-deep" : "bg-emerald text-white"}`}>
+            {(i + 1).toLocaleString(lang)}
+          </span>
+          <div className="pt-1.5">
+            <h3 className="text-xl leading-snug font-semibold sm:text-2xl">{name}</h3>
+            <p className={`mt-1 ${dark ? "text-haze" : "text-soft"}`}>{text}</p>
+            {href && (
+              <a href={href} className="link mt-1 inline-block py-2 font-semibold text-emerald">
+                {link}
+              </a>
+            )}
+          </div>
+        </li>
+      ))}
+    </ol>
+  );
+}
+
+/** What a creator should feel and understand first, and then everything for a video or a post about the app. */
 export function CreatorsPage({ t }: { t: Content }) {
   const c = creators[t.lang as Lang];
   const link = new URL(t.path, siteUrl).href;
   const end = t.lang === "bn" ? "-bn" : "";
   return (
     <div id="top" className="relative">
-      <a href="#why" className="fixed top-3 left-3 z-50 -translate-y-20 bg-glow px-4 py-2 text-ink focus:translate-y-0">
+      <a href="#scene" className="fixed top-3 left-3 z-50 -translate-y-20 bg-glow px-4 py-2 text-ink focus:translate-y-0">
         {t.nav.skip}
       </a>
       <SiteHeader t={t} home={false} otherHref={topicPath(t.other.href, "share")} />
 
       <main>
         <PageHero title={c.heading} lead={c.lead} image={images[t.lang as Lang].focus} alt={c.alt}>
-          <a href="#kit" className="mt-7 inline-flex rounded-full bg-white px-7 py-3.5 font-semibold text-deep transition hover:bg-glow active:scale-[0.97] focus-visible:outline-white">
+          <a href="#app" className="mt-7 inline-flex rounded-full bg-white px-7 py-3.5 font-semibold text-deep transition hover:bg-glow active:scale-[0.97] focus-visible:outline-white">
             {c.button}
           </a>
           <p className="mt-3 text-base">{c.note}</p>
         </PageHero>
 
-        <section id="why" className="wrap py-20 sm:py-32">
-          <h2 className="heading max-w-[18ch]">{c.why.title}</h2>
+        <section id="scene" className="wrap py-20 sm:py-32">
+          <h2 className="heading text-center">{c.scene.title}</h2>
+          <ol className="said mx-auto mt-10 max-w-[52rem] sm:mt-14">
+            {c.scene.lines.map((l) => (
+              <li key={l}>{l}</li>
+            ))}
+          </ol>
+          <p className="mx-auto mt-10 max-w-[42rem] text-center text-2xl leading-snug font-semibold text-balance text-emerald [font-stretch:92%] sm:mt-14 sm:text-4xl bn:text-[1.45rem] bn:leading-normal bn:sm:text-3xl">{c.scene.end}</p>
+        </section>
+
+        <section aria-labelledby="app" className="focus panel relative overflow-clip text-white">
+          <div className="star-pattern" />
+          <div className="relative grid items-center gap-x-20 gap-y-12 lg:grid-cols-[1fr_1.45fr]">
+            <div>
+              <h2 id="app" className="heading">
+                {c.app.title}
+              </h2>
+              <p className="mt-6 max-w-[32rem] text-haze">{c.app.text}</p>
+              <Steps lang={t.lang} steps={c.app.steps} className="mt-9 max-w-[32rem]" dark />
+            </div>
+            <GateDemo t={t.focus.demo} />
+          </div>
+        </section>
+
+        <section aria-labelledby="why" className="wrap py-20 sm:py-32">
+          <h2 id="why" className="heading max-w-[18ch]">
+            {c.why.title}
+          </h2>
           <Points items={c.why.items} />
+        </section>
+
+        <section aria-labelledby="doubts" className="panel bg-tonal">
+          <div className="grid gap-x-16 gap-y-10 lg:grid-cols-[1fr_1.35fr]">
+            <h2 id="doubts" className="heading">
+              {c.doubts.title}
+            </h2>
+            <div className="space-y-9">
+              {c.doubts.list.map(({ q, a }) => (
+                <div key={q}>
+                  <h3 className="text-xl font-semibold text-emerald sm:text-2xl">{q}</h3>
+                  <p className="mt-2 max-w-[38rem]">{a}</p>
+                </div>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        <section id="start" className="wrap py-20 sm:py-32">
+          <h2 className="heading">{c.start.title}</h2>
+          <Steps lang={t.lang} steps={c.start.steps} className="mt-10 max-w-[46rem] sm:mt-14" />
+        </section>
+
+        <section aria-labelledby="ideas" className="wrap pb-20 sm:pb-32">
+          <h2 id="ideas" className="heading max-w-[18ch]">
+            {c.ideas.title}
+          </h2>
+          <Points items={c.ideas.list} />
         </section>
 
         <section aria-labelledby="scripts" className="panel bg-tonal">
@@ -102,13 +181,6 @@ export function CreatorsPage({ t }: { t: Content }) {
               );
             })}
           </div>
-        </section>
-
-        <section aria-labelledby="ideas" className="wrap pb-20 sm:pb-32">
-          <h2 id="ideas" className="heading max-w-[18ch]">
-            {c.ideas.title}
-          </h2>
-          <Points items={c.ideas.list} />
         </section>
 
         <section aria-labelledby="permission" className="panel bg-tonal">

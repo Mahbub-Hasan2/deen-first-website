@@ -11,7 +11,12 @@ type Creators = {
   note: string;
   alt: string;
   invite: { title: string; text: string; button: string };
+  /** What one video can do, told as a small scene. It is a wish, not a promise. */
+  scene: { title: string; lines: string[]; end: string };
+  app: { title: string; text: string; steps: { name: string; text: string }[] };
   why: { title: string; items: { name: string; text: string }[] };
+  start: { title: string; steps: { name: string; text: string; link: string; href: string }[] };
+  doubts: { title: string; list: { q: string; a: string }[] };
   scripts: { title: string; text: string; list: { name: string; text: string }[] };
   ideas: { title: string; list: { name: string; text: string }[] };
   kit: { title: string; text: string; posters: string[]; post: string; story: string; all: string; allText: string; logo: string; icon: string };
@@ -29,21 +34,57 @@ export const creators: Record<Lang, Creators> = {
     description: "Make a video or a post about Deen First, the free Islamic app without ads. Ready scripts, captions, posters, screenshots and logo, free to use in your content.",
     heading: "Your voice can bring someone back to the Quran",
     lead: "Deen First has no ads and nothing to sell, so it grows only when people tell each other. If you make videos or write posts, you can carry it further than we ever could.",
-    button: "Get the pictures",
-    note: "Free to use, also in videos that earn money.",
+    button: "First, see what it does",
+    note: "Everything is ready for you. It is all free to use.",
     alt: "The lock screen of the app: the Quran goal stands in the door with 2 pages left, and below it the button “Read now”.",
     invite: {
       title: "Do you make videos or write posts?",
-      text: "Scripts, captions and pictures are ready for you. Take them, make them your own, and help this app reach someone who needs it.",
-      button: "See what is ready for you",
+      text: "Someone scrolling tonight may open the Quran again because of one video of yours. We explain the app to you, and everything you need for the video is ready.",
+      button: "See how you can help",
+    },
+    scene: {
+      title: "Imagine someone tonight",
+      lines: [
+        "It is late. Someone is lying in bed, scrolling from one video to the next.",
+        "Then yours comes. You ask, very calmly: “When did you last open the Quran?”",
+        "The thumb stops. Perhaps they have been asking themselves the same thing for a long time.",
+        "They put the phone down and pick up the Mushaf. Just one page.",
+      ],
+      end: "You may never know their name. But it began with your video.",
+    },
+    app: {
+      title: "What does Deen First do?",
+      text: "In one sentence: it puts today’s Quran and Amal ahead of the apps that take your time. Try it here, then you can explain it to anyone.",
+      steps: [
+        { name: "You decide for today", text: "Perhaps two pages of Quran and a hundred Istighfar. As much as you can manage." },
+        { name: "You choose the apps that wait", text: "Facebook, YouTube, games. Phone calls and SMS always stay open." },
+        { name: "Your goal comes first", text: "Open one of them, and today’s goal stands before it. When it is done, your apps are open." },
+      ],
     },
     why: {
-      title: "Something you can recommend with a clear heart",
+      title: "Why make a video about it?",
       items: [
-        { name: "Nobody earns from it", text: "No ads, no subscription, nothing to buy. You are not selling anything to the people who trust you." },
-        { name: "It respects them", text: "No account and no tracking. What people record stays on their own phone." },
-        { name: "Everything is open", text: "The whole code can be read by anyone. You don’t have to take our word for it." },
-        { name: "Almost everyone knows the feeling", text: "You meant to read Quran, and an hour went by on the phone. Your viewers will know what you are talking about." },
+        { name: "Everyone knows this feeling", text: "You meant to read Quran, and an hour went by on the phone. You don’t have to explain it. Your viewers live it, and they will have something to say." },
+        { name: "You can recommend it with a clear heart", text: "No ads, no subscription, no tracking, and all of the code is open. You are not selling anything to the people who trust you." },
+        { name: "The work is half done", text: "Ideas, scripts, captions and pictures are ready below. Bring your voice and your own way of telling it." },
+        { name: "Your work stays yours", text: "Say what you honestly think. You may use everything here for free, even if your video earns money." },
+      ],
+    },
+    start: {
+      title: "Three steps to your video",
+      steps: [
+        { name: "Choose an idea", text: "Four ideas that need nothing but your phone.", link: "See the ideas", href: "#ideas" },
+        { name: "Take a script and the pictures", text: "Change the words until they sound like you.", link: "Go to the scripts", href: "#scripts" },
+        { name: "Publish it with the link", text: "Copy a caption, the link is already in it.", link: "Copy a caption", href: "#captions" },
+      ],
+    },
+    doubts: {
+      title: "Perhaps you are thinking",
+      list: [
+        { q: "“My channel is small.”", a: "That is fine. The people who follow you know you, and a word from someone they know counts for a lot." },
+        { q: "“I don’t want to show my face.”", a: "You don’t have to. Your voice over the screenshots is enough, or just a poster with a caption." },
+        { q: "“Will I be paid?”", a: "No. The app earns nothing, so we cannot pay, and we would rather say so now. If you help, it is because you believe in it." },
+        { q: "“The app isn’t out yet. Why now?”", a: "Because the question already matters: how much of our day does the phone take? You can speak about that today. Or prepare your video now and publish it when the app is out." },
       ],
     },
     scripts: {
@@ -115,21 +156,57 @@ export const creators: Record<Lang, Creators> = {
     description: "বিজ্ঞাপনমুক্ত ফ্রি ইসলামিক অ্যাপ Deen First নিয়ে ভিডিও বা পোস্ট বানান। তৈরি স্ক্রিপ্ট, ক্যাপশন, পোস্টার, স্ক্রিনশট ও লোগো, সবই ফ্রিতে ব্যবহার করতে পারবেন।",
     heading: "আপনার একটা ভিডিওতে কেউ হয়তো আবার কুরআন খুলবে",
     lead: "Deen First-এ বিজ্ঞাপন নেই, বিক্রি করার কিছুও নেই। তাই এটি ছড়ায় শুধু মানুষের মুখে মুখে। আপনি ভিডিও বানান বা লেখেন? তাহলে আমরা যেখানে পৌঁছাতে পারি না, আপনি পারবেন।",
-    button: "ছবিগুলো নিন",
-    note: "ব্যবহার একদম ফ্রি, ভিডিও থেকে আয় হলেও।",
+    button: "আগে অ্যাপটা বুঝে নিন",
+    note: "আপনার জন্য সব তৈরি আছে, একদম ফ্রি।",
     alt: "অ্যাপের লক স্ক্রিন: দরজায় কুরআনের লক্ষ্য, আর ২ পৃষ্ঠা বাকি, নিচে “এখন পড়ি” বোতাম।",
     invite: {
       title: "আপনি কি ভিডিও বানান বা লেখেন?",
-      text: "স্ক্রিপ্ট, ক্যাপশন আর ছবি আপনার জন্য তৈরি করে রেখেছি। নিন, নিজের মতো সাজান, আর অ্যাপটা পৌঁছে দিন এমন কারও কাছে, যার এটা দরকার।",
-      button: "আপনার জন্য কী আছে দেখুন",
+      text: "আজ রাতে ফোনে ডুবে থাকা কেউ হয়তো আপনার একটা ভিডিও দেখেই আবার কুরআন খুলবে। অ্যাপটা আমরা সহজ করে বুঝিয়ে দেব, ভিডিওর জন্য যা লাগে তা-ও তৈরি আছে।",
+      button: "কীভাবে পাশে থাকবেন, দেখুন",
+    },
+    scene: {
+      title: "আজ রাতের কথা ভাবুন",
+      lines: [
+        "অনেক রাত। কেউ একজন বিছানায় শুয়ে একটার পর একটা ভিডিও দেখে যাচ্ছে।",
+        "হঠাৎ আপনার ভিডিওটা এল। আপনি খুব শান্ত গলায় বললেন, “শেষ কবে কুরআন খুলেছেন?”",
+        "আঙুলটা থেমে গেল। এই প্রশ্নটা হয়তো সে নিজেকেও অনেকদিন ধরে করছে।",
+        "ফোনটা রেখে সে মুসহাফটা হাতে নিল। মাত্র একটা পৃষ্ঠা।",
+      ],
+      end: "তার নাম হয়তো কোনোদিন জানবেন না। কিন্তু শুরুটা হয়েছিল আপনার ভিডিও থেকে।",
+    },
+    app: {
+      title: "Deen First আসলে কী করে?",
+      text: "এক কথায়: যে অ্যাপগুলো আপনার সময় নিয়ে নেয়, তাদের আগে রাখে আজকের কুরআন ও আমল। এখানেই চাপ দিয়ে দেখুন, তারপর যে কাউকে সহজেই বোঝাতে পারবেন।",
+      steps: [
+        { name: "আজ কতটুকু, আপনিই ঠিক করেন", text: "হতে পারে দুই পৃষ্ঠা কুরআন আর একশ বার ইস্তিগফার। যতটুকু আপনি পারবেন।" },
+        { name: "কোন অ্যাপ অপেক্ষা করবে, বেছে দেন", text: "ফেসবুক, ইউটিউব, গেম। ফোনকল আর এসএমএস সব সময় খোলা থাকে।" },
+        { name: "আগে আসে আপনার লক্ষ্য", text: "ওই অ্যাপ খুলতে গেলে সামনে আসে আজকের লক্ষ্য। শেষ হলেই অ্যাপ খোলা।" },
+      ],
     },
     why: {
-      title: "যা নিশ্চিন্ত মনে মানুষকে বলতে পারেন",
+      title: "এটা নিয়ে ভিডিও বানাবেন কেন?",
       items: [
-        { name: "কারও ব্যবসা নয়", text: "বিজ্ঞাপন নেই, সাবস্ক্রিপশন নেই, কেনার কিছু নেই। যাঁরা আপনাকে বিশ্বাস করেন, তাঁদের কাছে আপনি কিছু বিক্রি করছেন না।" },
-        { name: "মানুষকে সম্মান করে", text: "অ্যাকাউন্ট লাগে না, কেউ ট্র্যাক করে না। যে যা লিখে রাখেন, তা তাঁর নিজের ফোনেই থাকে।" },
-        { name: "সবকিছু খোলা", text: "পুরো কোড যে কেউ দেখতে পারেন। শুধু আমাদের মুখের কথায় বিশ্বাস করতে হবে না।" },
-        { name: "এই কষ্টটা সবার চেনা", text: "কুরআন পড়ব ভেবেছিলাম, এক ঘণ্টা চলে গেল ফোনে। আপনি কী বলছেন, দর্শক এক কথাতেই বুঝবেন।" },
+        { name: "এই কষ্টটা সবার চেনা", text: "কুরআন পড়ব ভেবেছিলাম, এক ঘণ্টা চলে গেল ফোনে। এটা কাউকে বোঝাতে হয় না। দর্শক নিজেই এর ভেতর দিয়ে যান, তাই তাঁদেরও বলার কিছু থাকবে।" },
+        { name: "নিশ্চিন্ত মনে বলতে পারবেন", text: "বিজ্ঞাপন নেই, সাবস্ক্রিপশন নেই, কেউ ট্র্যাক করে না, পুরো কোডও খোলা। যাঁরা আপনাকে বিশ্বাস করেন, তাঁদের কাছে আপনি কিছু বিক্রি করছেন না।" },
+        { name: "অর্ধেক কাজ করাই আছে", text: "আইডিয়া, স্ক্রিপ্ট, ক্যাপশন, ছবি, সব নিচে তৈরি। আপনি শুধু আপনার কণ্ঠ আর বলার ধরনটা নিয়ে আসুন।" },
+        { name: "ভিডিও আপনার, কথাও আপনার", text: "মন থেকে যা মনে হয়, তা-ই বলুন। এখানকার সবকিছু ফ্রিতে ব্যবহার করতে পারবেন, ভিডিও থেকে আয় হলেও।" },
+      ],
+    },
+    start: {
+      title: "তিন ধাপেই আপনার ভিডিও",
+      steps: [
+        { name: "একটা আইডিয়া বেছে নিন", text: "চারটি আইডিয়া আছে, লাগবে শুধু হাতের ফোনটা।", link: "আইডিয়াগুলো দেখুন", href: "#ideas" },
+        { name: "স্ক্রিপ্ট ও ছবি নিন", text: "কথাগুলো বদলে নিন, যতক্ষণ না নিজের মতো শোনায়।", link: "স্ক্রিপ্টে যান", href: "#scripts" },
+        { name: "লিংকসহ পোস্ট করুন", text: "ক্যাপশন কপি করলেই হবে, লিংক ভেতরেই আছে।", link: "ক্যাপশন নিন", href: "#captions" },
+      ],
+    },
+    doubts: {
+      title: "হয়তো ভাবছেন",
+      list: [
+        { q: "“আমার চ্যানেল তো ছোট”", a: "তাতে কী! যাঁরা আপনাকে দেখেন, তাঁরা আপনাকে চেনেন। আর চেনা মানুষের একটা কথার দাম অনেক।" },
+        { q: "“ক্যামেরার সামনে আসতে চাই না”", a: "আসতে হবে না। স্ক্রিনশটের ওপর আপনার কণ্ঠই যথেষ্ট, অথবা শুধু একটা পোস্টার আর ক্যাপশন।" },
+        { q: "“এর জন্য কি টাকা পাব?”", a: "না। অ্যাপটা থেকে কোনো আয় নেই, তাই আমরা টাকা দিতে পারি না। কথাটা আগেই বলে রাখা ভালো। পাশে থাকলে থাকবেন মন থেকে।" },
+        { q: "“অ্যাপ তো এখনো আসেনি, এখন কেন?”", a: "কারণ প্রশ্নটা আজকেরই: আমাদের দিনের কতটুকু ফোনে চলে যায়? এ নিয়ে আজই বলা যায়। চাইলে ভিডিওটা এখন বানিয়ে রাখুন, অ্যাপ এলে প্রকাশ করবেন।" },
       ],
     },
     scripts: {
