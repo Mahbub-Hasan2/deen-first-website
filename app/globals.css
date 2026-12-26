@@ -102,26 +102,27 @@
   background: linear-gradient(#0a4635, #0a6b4f);
 }
 
-/* The day. How far it is, components/day.tsx tells with the scroll; without it this is the sky before sunrise. */
-.day {
+/* The first screen: the sky before sunrise. */
+.hero {
+  --back: #3a4a63;
+  --front: #1c3247;
   position: relative;
-  height: 590svh;
-}
-.stage {
-  position: sticky;
-  top: 0;
-  height: 100lvh;
+  min-height: min(100svh, 64rem);
   overflow: clip;
 }
-.window,
-.skies,
+.hero-words {
+  position: relative;
+  padding-block: clamp(6.5rem, 17svh, 11rem) max(12.5rem, 33svh);
+}
+.hero-land {
+  position: absolute;
+  inset: auto 0 -1px;
+  width: 100%;
+  height: clamp(8rem, 26svh, 17rem);
+}
 .sky {
   position: absolute;
   inset: 0;
-}
-.skies {
-  transform-origin: 0 0;
-  will-change: transform;
 }
 .sky + .sky {
   opacity: 0;
@@ -147,28 +148,15 @@
   inset: 0;
   width: 100%;
   height: 100%;
-  transform-origin: 0 0;
-  opacity: 0.45;
-}
-.day-land {
-  --back: #3a4a63;
-  --front: #1c3247;
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  transform-origin: 0 0;
-  transform: translateY(73lvh) scaleY(0.27);
+  opacity: var(--stars, 0.45);
 }
 .land-path {
   opacity: calc(0.15 + 0.85 * var(--share, 0));
 }
 .day-sun {
   position: absolute;
-  left: 0;
-  top: 0;
-  width: 0;
-  transform: translate(50vw, 82.2lvh);
+  left: 50%;
+  bottom: clamp(5.5rem, 17svh, 11.5rem);
 }
 .day-sun::before {
   content: "";
@@ -178,19 +166,50 @@
   background: #ffd9a0;
   box-shadow: 0 0 0 1.75rem rgb(255 185 138 / 0.22), 0 0 9rem 3rem rgb(255 185 138 / 0.4);
 }
-.hero {
-  position: absolute;
-  inset: 0 0 auto;
-  z-index: 10;
-  padding-top: clamp(6rem, 16svh, 10rem);
-}
 
-/* The door in its place, on the app's canvas of 390 by 392 units; --u is one of them. */
+/* The door and the list beside it. The door stands on the app's canvas of 390 by 392 units; --u is one of them. */
+.day {
+  display: grid;
+  gap: 1rem 5rem;
+}
 .door-box {
+  --u: calc(min(100vw - 2.5rem, 25rem, 50svh) / 390);
+  --back: #3a4a63;
+  --front: #1c3247;
+  position: relative;
+  width: calc(390 * var(--u));
+  height: calc(392 * var(--u));
+  margin-inline: auto;
+}
+.door-view {
   position: absolute;
-  width: calc(390 * var(--u, 1px));
-  height: calc(392 * var(--u, 1px));
+  left: calc(80 * var(--u));
+  top: calc(46 * var(--u));
+  width: calc(230 * var(--u));
+  height: calc(282 * var(--u));
+  overflow: hidden;
+  clip-path: url(#door);
+}
+.door-land {
+  position: absolute;
+  inset: auto 0 0;
+  width: 100%;
+  height: calc(60 * var(--u));
+}
+.way-light {
+  stroke-dasharray: 0 999;
+}
+.way-sun,
+.way-moon {
   opacity: 0;
+}
+.point {
+  position: absolute;
+  width: 3rem;
+  height: 3rem;
+  translate: -50% -50%;
+  border-radius: 50%;
+  cursor: pointer;
 }
 .spill {
   opacity: calc(0.18 + 0.82 * var(--share, 0));
@@ -263,59 +282,96 @@
   color: var(--color-glow);
 }
 
+.in-door {
+  opacity: 0;
+  pointer-events: none;
+}
+.in-door[data-now] {
+  opacity: 1;
+}
+
 .moments {
-  position: absolute;
-  inset: 59svh 1.25rem 0;
+  align-self: center;
+  border-top: 1px solid var(--color-line);
 }
 .moments li {
-  position: absolute;
-  inset: 0 0 auto;
+  border-bottom: 1px solid var(--color-line);
 }
-.moments .heading {
-  font-size: clamp(1.75rem, min(7.4vw, 4.4svh), 2.5rem);
+.moments button {
+  width: 100%;
+  padding-block: 0.85rem;
+  text-align: left;
+  cursor: pointer;
+  font-size: 1.3rem;
+  line-height: 1.3;
+  font-weight: 600;
+  font-stretch: 92%;
+  color: var(--color-soft);
 }
-html:lang(bn) .moments .heading {
-  font-size: clamp(1.5rem, min(6.2vw, 3.7svh), 2.1rem);
+html:lang(bn) .moments button {
+  font-size: 1.2rem;
+  line-height: 1.45;
+}
+.moments button:hover,
+.moments [data-now] button {
+  color: var(--color-emerald);
+}
+.moment-text {
+  display: grid;
+  grid-template-rows: 0fr;
+  visibility: hidden;
+}
+.moment-text p {
+  overflow: hidden;
+  max-width: 34rem;
+  color: var(--color-soft);
+}
+.moment-text p::after {
+  content: "";
+  display: block;
+  height: 1.25rem;
+}
+[data-now] > .moment-text {
+  grid-template-rows: 1fr;
+  visibility: visible;
 }
 @media (min-width: 64rem), (min-width: 40rem) and (max-height: 32rem) {
-  .moments {
-    inset: 0 auto 0 max(1.25rem, calc(50% - 38rem));
-    width: min(40%, 34rem);
+  .day {
+    grid-template-columns: minmax(0, 1fr) auto;
   }
-  .moments li {
-    top: 50%;
-    translate: 0 -50%;
-  }
-  .moments .heading {
-    font-size: clamp(2.75rem, min(4.4vw, 9svh), 4.5rem);
-  }
-  html:lang(bn) .moments .heading {
-    font-size: clamp(2.2rem, min(3.5vw, 7svh), 3.4rem);
+  .door-box {
+    order: 1;
   }
 }
-/* A phone held sideways. */
-@media (min-width: 40rem) and (max-height: 32rem) {
-  .hero {
-    padding-top: 4.75rem;
+@media (min-width: 64rem) {
+  .door-box {
+    --u: calc(min(42vw, 34rem, 80svh) / 390);
   }
-  .hero h1 {
+  .moments button {
+    padding-block: 1.2rem;
+    font-size: 1.9rem;
+  }
+  html:lang(bn) .moments button {
+    font-size: 1.6rem;
+  }
+}
+@media (min-width: 40rem) and (max-height: 32rem) {
+  .door-box {
+    --u: calc(min(42vw, 80svh) / 390);
+  }
+  .hero-words {
+    padding-block: 5rem 5.5rem;
+  }
+  .day-sun {
+    bottom: 2rem;
+  }
+  .hero-words h1 {
     max-width: none;
     font-size: clamp(2.25rem, 13svh, 4rem);
   }
-  .hero h1 ~ * {
+  .hero-words h1 ~ * {
     margin-top: 0.75rem;
   }
-  .moments .heading,
-  html:lang(bn) .moments .heading {
-    font-size: clamp(1.6rem, 8svh, 2.5rem);
-  }
-}
-.moments li,
-.in-door {
-  opacity: 0;
-}
-[data-now] {
-  opacity: 1 !important;
 }
 
 /* The night at the end of the page. */
@@ -363,7 +419,8 @@ html:lang(bn) .moments .heading {
 }
 /* On phones and tablets a row to swipe, with the next screen looking in from the side. */
 .screens {
-  --slide: min(76vw, 21rem);
+  --phone: clamp(13rem, 29svh, 17rem);
+  --slide: max(var(--phone) + 1.5rem, 17rem);
   position: relative;
   display: flex;
   margin: 2rem -1.25rem 0;
@@ -382,7 +439,7 @@ html:lang(bn) .moments .heading {
   outline-offset: -4px;
 }
 .phone {
-  width: min(100% - 1rem, clamp(13rem, 29svh, 17rem));
+  width: var(--phone);
   height: auto;
   margin-inline: auto;
   border-radius: 1.9rem;
@@ -432,53 +489,25 @@ html:lang(bn) .moments .heading {
   stroke-dashoffset: 0;
 }
 
-.arrival {
-  display: none;
-}
-
 @media (prefers-reduced-motion: no-preference) {
-  /* Arrival, once: the door opens, the sun comes up behind the hills, the words follow. */
-  .arrival {
-    display: block;
-    position: absolute;
-    inset: 0;
-    width: 100%;
-    height: 100%;
-    pointer-events: none;
-    animation: door-opens 1.5s 0.15s cubic-bezier(0.7, 0, 0.25, 1) both;
-  }
-  .hill {
-    animation: hill-rises 1.5s 0.5s cubic-bezier(0.2, 0.7, 0.2, 1) both;
-  }
-  .hill-near {
-    animation-delay: 0.62s;
-  }
+  /* Once, when the page opens: the sun comes up behind the hills. The words are there from the start. */
   .day-sun::before {
-    animation: sun-rises 2.4s 0.9s cubic-bezier(0.2, 0.6, 0.2, 1) both;
-  }
-  .hero > * {
-    animation: words 0.9s 0.85s cubic-bezier(0.2, 0.7, 0.2, 1) both;
-  }
-  .hero > :nth-child(2) {
-    animation-delay: 1s;
-  }
-  .hero > :nth-child(n + 3) {
-    animation-delay: 1.15s;
+    animation: sun-rises 1.6s cubic-bezier(0.2, 0.6, 0.2, 1) both;
   }
 
-  .moments li,
   .in-door {
-    transform: translateY(1.1rem);
-    transition:
-      opacity 0.25s,
-      transform 0s 0.25s;
+    transition: opacity 0.25s;
   }
-  .moments [data-now],
   .in-door[data-now] {
-    transform: none;
+    transition: opacity 0.4s 0.2s;
+  }
+  .moments button {
+    transition: color 0.25s;
+  }
+  .moment-text {
     transition:
-      opacity 0.5s 0.18s,
-      transform 0.7s 0.18s cubic-bezier(0.2, 0.7, 0.2, 1);
+      grid-template-rows 0.4s cubic-bezier(0.3, 0, 0.1, 1),
+      visibility 0.4s;
   }
 
   .tabs button {
@@ -493,32 +522,16 @@ html:lang(bn) .moments .heading {
         transform 0.6s cubic-bezier(0.2, 0.7, 0.2, 1);
     }
     .screen[data-side] {
-      transform: translateX(3.5rem) scale(0.96);
+      transform: translateX(2rem);
       transition:
         opacity 0.2s,
         transform 0.6s cubic-bezier(0.2, 0.7, 0.2, 1),
         visibility 0s 0.2s;
     }
     .screen[data-side="before"] {
-      transform: translateX(-3.5rem) scale(0.96);
+      transform: translateX(-2rem);
     }
   }
-  /* The screens grow to the middle and shrink from it under the finger. */
-  @media (max-width: 63.99rem) {
-    .screen > p {
-      transition: opacity 0.3s;
-    }
-    .screen[data-side] > p {
-      opacity: 0;
-    }
-    @supports (animation-timeline: view(inline)) {
-      .phone {
-        animation: passes linear both;
-        animation-timeline: view(inline);
-      }
-    }
-  }
-
   .gate-level {
     transition: transform 1s cubic-bezier(0.3, 0, 0.15, 1);
   }
@@ -544,31 +557,6 @@ html:lang(bn) .moments .heading {
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
-  }
-}
-@keyframes door-opens {
-  99% {
-    visibility: visible;
-  }
-  to {
-    transform: scale(14);
-    visibility: hidden;
-  }
-}
-@keyframes passes {
-  0% {
-    transform: translateX(-16%) scale(0.84);
-  }
-  50% {
-    transform: none;
-  }
-  100% {
-    transform: translateX(16%) scale(0.84);
-  }
-}
-@keyframes hill-rises {
-  from {
-    transform: translateY(26px);
   }
 }
 @keyframes sun-rises {

@@ -1,6 +1,6 @@
 import type { Content } from "@/content/en";
 import { repo, sections } from "@/lib/site";
-import { GitHubMark, Wordmark } from "./marks";
+import { GitHubMark, Land, Stars, Wordmark } from "./marks";
 
 export function SiteHeader({ t }: { t: Content }) {
   return (
@@ -30,7 +30,14 @@ export function SiteHeader({ t }: { t: Content }) {
 
 export function Hero({ t }: { t: Content }) {
   return (
-    <div className="hero wrap text-center text-white">
+    <div className="hero sky-dawn">
+      <div aria-hidden="true">
+        <div className="star-pattern" />
+        <Stars className="day-stars" />
+        <div className="day-sun" />
+        <Land className="hero-land" />
+      </div>
+      <div className="hero-words wrap text-center text-white">
       <h1 className="display mx-auto max-w-[11ch] text-[clamp(3.3rem,min(14vw,15svh),8rem)] sm:max-w-[16ch] bn:max-w-[13ch] bn:text-[clamp(2.5rem,min(10.5vw,12.5svh),6.4rem)] bn:sm:max-w-[9em]">
         {t.hero.title}
       </h1>
@@ -40,6 +47,7 @@ export function Hero({ t }: { t: Content }) {
         {t.hero.button}
       </a>
       <p className="mx-auto mt-3 max-w-[22rem] text-base text-balance sm:max-w-none">{t.hero.status}</p>
+      </div>
     </div>
   );
 }

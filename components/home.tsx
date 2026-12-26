@@ -58,9 +58,7 @@ export function Home({ t }: { t: Content }) {
       <SiteHeader t={t} />
 
       <main>
-        <Day t={t.day}>
-          <Hero t={t} />
-        </Day>
+        <Hero t={t} />
 
         <section id="about" className="wrap py-20 sm:py-36">
           <h2 className="heading max-w-[20ch] text-[2.4rem] sm:text-[3.75rem] lg:text-[4.75rem] bn:max-w-[23ch] bn:text-[2rem] bn:sm:text-[3rem] bn:lg:text-[3.6rem]">{t.about.title}</h2>
@@ -71,6 +69,13 @@ export function Home({ t }: { t: Content }) {
               </p>
             ))}
           </div>
+        </section>
+
+        <section id="features" aria-labelledby="day" className="wrap pb-20 sm:pb-36">
+          <h2 id="day" className="heading mb-8 max-w-[18ch] lg:mb-14">
+            {t.day.label}
+          </h2>
+          <Day t={t.day} />
         </section>
 
         <section aria-labelledby="focus" className="focus relative overflow-clip py-24 text-white sm:py-36">
