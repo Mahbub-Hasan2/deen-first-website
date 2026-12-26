@@ -28,7 +28,7 @@ Built with Next.js (App Router), TypeScript and Tailwind CSS. There are no other
 | `components/day.tsx` | What the app does, beside its living door: choosing a moment moves the day in the door |
 | `components/hero.tsx` | The header and the first screen with its sky |
 | `components/gate-demo.tsx` | The door that fills with light as goals are ticked |
-| `components/screens.tsx` | The app's screens behind its round tabs |
+| `components/screens.tsx` | The app's screens in a row to swipe, under its round tabs |
 | `components/marks.tsx` | Door, hills, stars and logo, with the shapes of the app's `design/SPEC.md` |
 | `lib/site.ts` | Links and metadata |
 | `app/globals.css` | Colours and type, taken from the app |
@@ -37,7 +37,7 @@ Built with Next.js (App Router), TypeScript and Tailwind CSS. There are no other
 ## Motion
 
 - The page scrolls as any page does: nothing is tied to the scroll, held in place or faded in on the way.
-- The sun rises once behind the hills when the page opens. Everything else moves only as an answer to a tap: the day in the door, the goals, the tabs. Nothing loops.
+- The app and the sun rise once behind the hills when the page opens. Everything else moves only as an answer to a tap: the day in the door, the goals, the tabs. Nothing loops.
 - With `prefers-reduced-motion` all of it changes at once. Without JavaScript every text can still be read.
 - The colours of the hours, the hills and the way of the sun are the app's. No prayer is shown as marked because its time has passed: only the user marks a prayer.
 

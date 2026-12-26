@@ -1,13 +1,15 @@
 "use client";
 
 import Image, { type StaticImageData } from "next/image";
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
+
+const first = 2;
 
 type Screen = { name: string; text: string; alt: string; image: StaticImageData };
 
-/** The screens of the app behind the app's own round tabs. */
+/** The screens of the app in a row to swipe, under the app's own round tabs. It begins in the middle, with a screen on both sides. */
 export function Screens({ label, list }: { label: string; list: Screen[] }) {
-  const [now, setNow] = useState(0);
+  const [now, setNow] = useState(first);
   const [near, setNear] = useState(false);
   const tabs = useRef<(HTMLButtonElement | null)[]>([]);
   const row = useRef<HTMLDivElement>(null);
@@ -25,7 +27,6 @@ export function Screens({ label, list }: { label: string; list: Screen[] }) {
     const box = row.current!;
     show(i);
     tabs.current[i]!.focus({ preventScroll: true });
-    if (box.scrollWidth <= box.clientWidth) return;
     goal.current = i;
     middle(box, box.children[i] as HTMLElement);
   };
@@ -38,6 +39,16 @@ export function Screens({ label, list }: { label: string; list: Screen[] }) {
     if (goal.current === i) goal.current = null;
     if (goal.current === null && i !== now) show(i);
   };
+  /** A tap on a screen at the side brings it to the middle. */
+  const tapped = (x: number) => {
+    const i = [...row.current!.children].findIndex((c) => x > c.getBoundingClientRect().left && x < c.getBoundingClientRect().right);
+    if (i >= 0 && i !== now) choose(i);
+  };
+  useEffect(() => {
+    const box = row.current!;
+    const start = box.children[first] as HTMLElement;
+    box.scrollLeft = start.offsetLeft - (box.clientWidth - start.offsetWidth) / 2;
+  }, []);
   const keys: Record<string, number> = { ArrowRight: now + 1, ArrowLeft: now - 1, Home: 0, End: list.length - 1 };
 
   return (
@@ -58,11 +69,11 @@ export function Screens({ label, list }: { label: string; list: Screen[] }) {
           </button>
         ))}
       </div>
-      <div ref={row} className="screens" onScroll={swiped} onTouchStart={() => (goal.current = null)} onWheel={() => (goal.current = null)}>
+      <div ref={row} className="screens" onScroll={swiped} onTouchStart={() => (goal.current = null)} onWheel={() => (goal.current = null)} onClick={(e) => tapped(e.clientX)}>
         {list.map((s, i) => (
-          <div key={s.name} role="tabpanel" id={`screen-${i}`} aria-labelledby={`tab-${i}`} className="screen" tabIndex={i === now ? 0 : -1} data-side={i === now ? undefined : i < now ? "before" : "after"} inert={i !== now}>
-            <Image src={s.image} alt={s.alt} sizes="(min-width: 64rem) 21rem, 17rem" className="phone" loading={near ? "eager" : "lazy"} onLoad={() => setNear(true)} />
-            <p className="mt-6 text-center text-balance text-soft lg:text-left lg:text-pretty lg:mt-0 lg:text-2xl lg:leading-relaxed">{s.text}</p>
+          <div key={s.name} role="tabpanel" id={`screen-${i}`} aria-labelledby={`tab-${i}`} className="screen" tabIndex={i === now ? 0 : -1} data-side={i !== now || undefined} inert={i !== now}>
+            <Image src={s.image} alt={s.alt} sizes="(min-width: 64rem) 20rem, 17rem" className="phone" loading={near ? "eager" : "lazy"} onLoad={() => setNear(true)} />
+            <p className="mt-8 px-2 text-center text-balance text-soft">{s.text}</p>
           </div>
         ))}
       </div>

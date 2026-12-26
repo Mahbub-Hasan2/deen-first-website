@@ -21,7 +21,7 @@
 @layer base {
   html {
     scroll-behavior: smooth;
-    scroll-padding-top: 2rem;
+    scroll-padding-top: 6rem;
     -webkit-tap-highlight-color: transparent;
     background: #fff;
   }
@@ -102,23 +102,81 @@
   background: linear-gradient(#0a4635, #0a6b4f);
 }
 
-/* The first screen: the sky before sunrise. */
+/* The menu floats over every part of the page. */
+.bar {
+  position: fixed;
+  z-index: 40;
+  top: 0.75rem;
+  left: 50%;
+  translate: -50% 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: min(100% - 1.5rem, 58rem);
+  padding: 0.4rem 0.4rem 0.4rem 0.75rem;
+  border-radius: 99px;
+  color: #fff;
+  background: rgb(10 38 40 / 0.82);
+  box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.12), 0 0.75rem 2rem -0.75rem rgb(6 26 44 / 0.45);
+  backdrop-filter: blur(18px) saturate(1.5);
+}
+
+/* Large parts of the page stand in rounded panels. */
+.panel {
+  width: min(100% - 1.5rem, 88rem);
+  margin-inline: auto;
+  padding: clamp(3.5rem, 8vw, 7.5rem) clamp(1.25rem, 6vw, 6rem);
+  border-radius: clamp(1.75rem, 3.5vw, 3rem);
+}
+
+/* The first screen: the app stands in the sky before sunrise, between the hills. */
 .hero {
   --back: #3a4a63;
   --front: #1c3247;
+  --share: 0.75;
   position: relative;
+  display: flex;
+  flex-direction: column;
   min-height: min(100svh, 64rem);
   overflow: clip;
 }
 .hero-words {
   position: relative;
-  padding-block: clamp(6.5rem, 17svh, 11rem) max(12.5rem, 33svh);
+  z-index: 1;
+  padding-top: clamp(6.25rem, 14svh, 9rem);
+}
+.hero-stage {
+  --phone: clamp(14.5rem, 60vw, 19rem);
+  position: relative;
+  flex: 1 0 clamp(17rem, 42svh, 27rem);
+  margin-top: 2.25rem;
+}
+.phone.hero-phone {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  margin-left: calc(var(--phone) / -2);
+}
+.hero-sun {
+  position: absolute;
+  left: 50%;
+  top: 1.5rem;
+  width: calc(var(--phone) * 1.5);
+  aspect-ratio: 1;
+  margin-left: calc(var(--phone) * -0.75);
+  border-radius: 50%;
+  background: radial-gradient(#ffe2b0, #ffc98c 70%);
+  box-shadow: 0 0 0 2.5rem rgb(255 185 138 / 0.16), 0 0 10rem 4rem rgb(255 185 138 / 0.35);
 }
 .hero-land {
   position: absolute;
   inset: auto 0 -1px;
   width: 100%;
-  height: clamp(8rem, 26svh, 17rem);
+  height: clamp(8rem, 24svh, 15rem);
+}
+.hero-land-back .hill-near,
+.hero-land-front .hill:not(.hill-near) {
+  display: none;
 }
 .sky {
   position: absolute;
@@ -153,23 +211,10 @@
 .land-path {
   opacity: calc(0.15 + 0.85 * var(--share, 0));
 }
-.day-sun {
-  position: absolute;
-  left: 50%;
-  bottom: clamp(5.5rem, 17svh, 11.5rem);
-}
-.day-sun::before {
-  content: "";
-  position: absolute;
-  inset: -3.25rem;
-  border-radius: 50%;
-  background: #ffd9a0;
-  box-shadow: 0 0 0 1.75rem rgb(255 185 138 / 0.22), 0 0 9rem 3rem rgb(255 185 138 / 0.4);
-}
-
 /* The door and the list beside it. The door stands on the app's canvas of 390 by 392 units; --u is one of them. */
 .day {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: 1rem 5rem;
 }
 .door-box {
@@ -179,7 +224,7 @@
   position: relative;
   width: calc(390 * var(--u));
   height: calc(392 * var(--u));
-  margin-inline: auto;
+  justify-self: center;
 }
 .door-view {
   position: absolute;
@@ -291,11 +336,16 @@
 }
 
 .moments {
+  --in: clamp(0.75rem, 2vw, 1.5rem);
   align-self: center;
-  border-top: 1px solid var(--color-line);
+  margin-inline: calc(-1 * var(--in));
 }
 .moments li {
-  border-bottom: 1px solid var(--color-line);
+  border-radius: 1.5rem;
+  padding-inline: var(--in);
+}
+.moments li[data-now] {
+  background: #fff;
 }
 .moments button {
   width: 100%;
@@ -360,10 +410,7 @@ html:lang(bn) .moments button {
     --u: calc(min(42vw, 80svh) / 390);
   }
   .hero-words {
-    padding-block: 5rem 5.5rem;
-  }
-  .day-sun {
-    bottom: 2rem;
+    padding-top: 5.25rem;
   }
   .hero-words h1 {
     max-width: none;
@@ -394,7 +441,8 @@ html:lang(bn) .moments button {
   position: relative;
   display: flex;
   width: fit-content;
-  max-width: 100%;
+  max-width: calc(100% - 2.5rem);
+  margin-inline: auto;
   overflow-x: auto;
   scrollbar-width: none;
   padding: 0.3rem;
@@ -417,18 +465,23 @@ html:lang(bn) .moments button {
   background: var(--color-emerald);
   color: #fff;
 }
-/* On phones and tablets a row to swipe, with the next screen looking in from the side. */
 .screens {
   --phone: clamp(13rem, 29svh, 17rem);
   --slide: max(var(--phone) + 1.5rem, 17rem);
   position: relative;
   display: flex;
-  margin: 2rem -1.25rem 0;
-  padding-inline: calc(50% + 1.25rem - var(--slide) / 2);
+  padding: 2.25rem calc(50% - var(--slide) / 2) 1rem;
   overflow-x: auto;
   overscroll-behavior-x: contain;
   scroll-snap-type: x mandatory;
   scrollbar-width: none;
+}
+@media (min-width: 64rem) {
+  .screens {
+    --phone: clamp(15rem, 36svh, 20rem);
+    --slide: calc(var(--phone) + 5rem);
+    cursor: pointer;
+  }
 }
 .screen {
   flex: none;
@@ -438,38 +491,20 @@ html:lang(bn) .moments button {
 .screen:focus-visible {
   outline-offset: -4px;
 }
+.screen[data-side] > p {
+  opacity: 0;
+}
+.screen[data-side] .phone {
+  transform: scale(0.92);
+}
 .phone {
   width: var(--phone);
+  max-width: none;
   height: auto;
   margin-inline: auto;
-  border-radius: 1.9rem;
-  border: 6px solid var(--color-ink);
-}
-@media (min-width: 64rem) {
-  .screens {
-    display: grid;
-    margin: 3rem 0 0;
-    padding: 0;
-    overflow: clip;
-  }
-  .screen[data-side] {
-    visibility: hidden;
-    opacity: 0;
-  }
-  .phone {
-    width: 21rem;
-    border-radius: 2.25rem;
-    border-width: 7px;
-  }
-  .screen {
-    grid-area: 1 / 1;
-    width: auto;
-    display: grid;
-    grid-template-columns: 21rem minmax(0, 32rem);
-    align-items: center;
-    gap: 6rem;
-    justify-content: center;
-  }
+  border-radius: 2.4rem;
+  border: 7px solid #0d1a15;
+  box-shadow: 0 0 0 1.5px #52635b, 0 2.25rem 3.5rem -1.75rem rgb(11 48 41 / 0.5);
 }
 
 /* The gate. */
@@ -490,9 +525,10 @@ html:lang(bn) .moments button {
 }
 
 @media (prefers-reduced-motion: no-preference) {
-  /* Once, when the page opens: the sun comes up behind the hills. The words are there from the start. */
-  .day-sun::before {
-    animation: sun-rises 1.6s cubic-bezier(0.2, 0.6, 0.2, 1) both;
+  /* Once, when the page opens: the app and the sun come up behind the hills. The words are there from the start. */
+  .hero-phone,
+  .hero-sun {
+    animation: rises 1.3s cubic-bezier(0.2, 0.7, 0.2, 1) both;
   }
 
   .in-door {
@@ -515,22 +551,14 @@ html:lang(bn) .moments button {
       background-color 0.3s,
       color 0.3s;
   }
-  @media (min-width: 64rem) {
-    .screen {
-      transition:
-        opacity 0.45s 0.08s,
-        transform 0.6s cubic-bezier(0.2, 0.7, 0.2, 1);
-    }
-    .screen[data-side] {
-      transform: translateX(2rem);
-      transition:
-        opacity 0.2s,
-        transform 0.6s cubic-bezier(0.2, 0.7, 0.2, 1),
-        visibility 0s 0.2s;
-    }
-    .screen[data-side="before"] {
-      transform: translateX(-2rem);
-    }
+  .screen .phone {
+    transition: transform 0.5s cubic-bezier(0.2, 0.7, 0.2, 1);
+  }
+  .screen > p {
+    transition: opacity 0.3s;
+  }
+  .moments li {
+    transition: background-color 0.3s;
   }
   .gate-level {
     transition: transform 1s cubic-bezier(0.3, 0, 0.15, 1);
@@ -559,9 +587,9 @@ html:lang(bn) .moments button {
     scroll-behavior: auto;
   }
 }
-@keyframes sun-rises {
+@keyframes rises {
   from {
-    transform: translateY(9rem);
+    transform: translateY(5rem);
   }
 }
 @keyframes words {

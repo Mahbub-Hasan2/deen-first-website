@@ -100,8 +100,8 @@ export function Day({ t }: { t: Content["day"] }) {
             </linearGradient>
           </defs>
           <path className="spill" d="M96 330H294L346 390H44Z" fill="url(#spill)" />
-          <path d={wayPath} stroke="#fff" strokeWidth="11" />
-          <path d={wayPath} stroke="#E1EADC" strokeWidth="3" strokeLinecap="round" />
+          <path d={wayPath} className="stroke-tonal" strokeWidth="11" />
+          <path d={wayPath} stroke="#D3DFCD" strokeWidth="3" strokeLinecap="round" />
           <path className="way-light" d={wayPath} stroke="#FFB843" strokeWidth="3" strokeLinecap="round" />
           {prayers.map(([x, y]) => (
             <circle key={x} cx={x} cy={y} r="8" fill="#fff" stroke="#0A6B4F" strokeWidth="2.5" />

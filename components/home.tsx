@@ -58,9 +58,9 @@ export function Home({ t }: { t: Content }) {
       <SiteHeader t={t} />
 
       <main>
-        <Hero t={t} />
+        <Hero t={t} screen={images[t.lang as keyof typeof images][0]} alt={t.screens.list[0].alt} />
 
-        <section id="about" className="wrap py-20 sm:py-36">
+        <section id="about" className="wrap py-20 sm:py-32">
           <h2 className="heading max-w-[20ch] text-[2.4rem] sm:text-[3.75rem] lg:text-[4.75rem] bn:max-w-[23ch] bn:text-[2rem] bn:sm:text-[3rem] bn:lg:text-[3.6rem]">{t.about.title}</h2>
           <div className="mt-10 grid gap-x-16 gap-y-5 sm:mt-16 lg:grid-cols-2 lg:text-xl lg:leading-relaxed">
             {t.about.text.map((p) => (
@@ -71,16 +71,16 @@ export function Home({ t }: { t: Content }) {
           </div>
         </section>
 
-        <section id="features" aria-labelledby="day" className="wrap pb-20 sm:pb-36">
-          <h2 id="day" className="heading mb-8 max-w-[18ch] lg:mb-14">
+        <section id="features" aria-labelledby="day" className="panel bg-tonal">
+          <h2 id="day" className="heading mb-8 max-w-[18ch] lg:mb-12">
             {t.day.label}
           </h2>
           <Day t={t.day} />
         </section>
 
-        <section aria-labelledby="focus" className="focus relative overflow-clip py-24 text-white sm:py-36">
+        <section aria-labelledby="focus" className="focus panel relative mt-3 overflow-clip text-white sm:mt-4">
           <div className="star-pattern" />
-          <div className="wrap relative grid items-center gap-x-20 gap-y-12 lg:grid-cols-[1fr_1.45fr]">
+          <div className="relative grid items-center gap-x-20 gap-y-12 lg:grid-cols-[1fr_1.45fr]">
             <div>
               <h2 id="focus" className="heading">
                 {t.focus.title}
@@ -95,8 +95,8 @@ export function Home({ t }: { t: Content }) {
           </div>
         </section>
 
-        <section aria-labelledby="screens" className="wrap py-20 sm:py-36">
-          <h2 id="screens" className="heading mb-10 max-w-[18ch] sm:mb-14">
+        <section aria-labelledby="screens" className="overflow-clip py-20 sm:py-32">
+          <h2 id="screens" className="heading wrap mb-8 text-center sm:mb-10">
             {t.screens.title}
           </h2>
           <Screens label={t.screens.title} list={t.screens.list.map((s, i) => ({ ...s, image: images[t.lang as keyof typeof images][i] }))} />
@@ -106,11 +106,11 @@ export function Home({ t }: { t: Content }) {
           <h2 id="promises" className="heading max-w-[16ch]">
             {t.promises.title}
           </h2>
-          <dl className="mt-10 border-t border-line sm:mt-16">
+          <dl className="mt-10 grid gap-x-16 sm:mt-16 sm:grid-cols-2 sm:gap-y-6">
             {t.promises.list.map(({ name, text }) => (
-              <div key={name} className="grid gap-x-16 gap-y-1 border-b border-line py-6 sm:grid-cols-[1fr_1.35fr] sm:items-baseline sm:py-9">
-                <dt className="text-3xl font-semibold text-emerald [font-stretch:92%] sm:text-4xl bn:text-2xl bn:sm:text-3xl">{name}</dt>
-                <dd className="max-w-[38rem] text-soft">{text}</dd>
+              <div key={name} className="border-t border-line-strong py-6 sm:pt-7 sm:pb-10">
+                <dt className="text-3xl font-semibold text-emerald [font-stretch:92%] sm:text-[2.75rem] sm:leading-tight bn:text-2xl bn:sm:text-4xl">{name}</dt>
+                <dd className="mt-1 max-w-[30rem] text-soft sm:mt-3 lg:text-xl lg:leading-relaxed">{text}</dd>
               </div>
             ))}
           </dl>
@@ -119,8 +119,8 @@ export function Home({ t }: { t: Content }) {
           </p>
         </section>
 
-        <section id="open-source" className="bg-tonal py-20 sm:py-36">
-          <div className="wrap grid gap-x-16 gap-y-10 lg:grid-cols-[1fr_1.35fr]">
+        <section id="open-source" className="panel mb-3 bg-tonal sm:mb-4">
+          <div className="grid gap-x-16 gap-y-10 lg:grid-cols-[1fr_1.35fr]">
             <h2 className="heading">{t.source.title}</h2>
             <div className="max-w-[38rem]">
               <div className="space-y-4">
