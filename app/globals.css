@@ -271,7 +271,126 @@
     top: 13rem;
   }
 }
-/* What readers may have said to themselves, one line after another. */
+/* What readers may have said to themselves, and the answer beside it with the app in its light. */
+.about {
+  display: grid;
+  gap: 2.75rem;
+  width: min(100% - 1.5rem, 88rem);
+  margin-inline: auto;
+  padding-block: clamp(4.5rem, 9vw, 7rem) 0.75rem;
+}
+.about-words {
+  padding-inline: 0.75rem;
+}
+.thoughts {
+  margin-top: clamp(1.25rem, 3vw, 2.5rem);
+}
+.thoughts li {
+  padding-block: clamp(1.1rem, 2vw, 1.6rem);
+  font-size: clamp(1.3rem, 1.9vw, 1.65rem);
+  line-height: 1.35;
+  font-stretch: 94%;
+}
+.thoughts li + li {
+  border-top: 1px solid var(--color-line-strong);
+}
+html:lang(bn) .thoughts li {
+  font-size: clamp(1.25rem, 1.75vw, 1.5rem);
+  line-height: 1.55;
+}
+.thoughts span {
+  display: block;
+  text-wrap: balance;
+}
+.thoughts span:first-child {
+  font-weight: 600;
+}
+.thoughts span + span {
+  margin-top: 0.15rem;
+  color: var(--color-soft);
+}
+.answer {
+  --phone: clamp(14rem, 58vw, 15rem);
+  position: relative;
+  display: grid;
+  overflow: clip;
+  border-radius: clamp(1.75rem, 3.5vw, 3rem);
+  color: #fff;
+}
+.answer-words {
+  position: relative;
+  padding: clamp(2.25rem, 5vw, 4rem) clamp(1.5rem, 5vw, 4rem) 0;
+}
+.answer-title {
+  font-size: clamp(1.9rem, 3.4vw, 2.9rem);
+  font-stretch: 90%;
+  font-weight: 600;
+  line-height: 1.12;
+  text-wrap: balance;
+}
+html:lang(bn) .answer-title {
+  font-size: clamp(1.7rem, 2.9vw, 2.4rem);
+  line-height: 1.36;
+}
+.answer-stage {
+  position: relative;
+  height: 21rem;
+  margin-top: 2.5rem;
+}
+.answer-stage::before {
+  content: "";
+  position: absolute;
+  top: -8rem;
+  left: 50%;
+  width: 38rem;
+  aspect-ratio: 1;
+  translate: -50% 0;
+  background: radial-gradient(closest-side, rgb(255 231 179 / 0.45), transparent);
+}
+.answer-stage .phone {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  translate: -50% 0;
+}
+@media (min-width: 40rem) and (max-width: 63.99rem) {
+  .about-words {
+    padding-inline: clamp(0.75rem, 4vw, 2.5rem);
+  }
+  .answer {
+    --phone: 17rem;
+    grid-template-columns: 1.15fr 1fr;
+  }
+  .answer-words {
+    z-index: 1;
+    align-self: center;
+    padding-block: 3rem;
+    padding-right: 0;
+  }
+  .answer-stage {
+    height: 24rem;
+  }
+}
+@media (min-width: 64rem) {
+  .about {
+    grid-template-columns: 1fr 1fr;
+    gap: clamp(2rem, 4vw, 4.5rem);
+  }
+  .about-words {
+    align-self: center;
+    padding-left: clamp(1.25rem, 6vw, 6rem);
+    padding-block: 1rem;
+  }
+  .answer {
+    --phone: 17rem;
+    grid-template-rows: auto 1fr;
+  }
+  .answer-stage {
+    height: auto;
+    min-height: 24rem;
+  }
+}
+/* A scene, one line after another. */
 .said li {
   padding-block: clamp(1.1rem, 2.4vw, 1.75rem);
   border-top: 1px solid var(--color-line);

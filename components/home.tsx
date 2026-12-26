@@ -1,3 +1,4 @@
+import Image from "next/image";
 import type { Content } from "@/content/en";
 import { creators } from "@/content/creators";
 import { topics, type Lang } from "@/content/topics";
@@ -48,16 +49,26 @@ export function Home({ t }: { t: Content }) {
       <main>
         <Hero t={t} screen={shown.today} alt={t.screens.list[0].alt} />
 
-        <section id="about" className="wrap py-20 sm:py-32">
-          <h2 className="heading text-center">{t.about.title}</h2>
-          <ul className="said mx-auto mt-10 max-w-[52rem] sm:mt-14">
-            {t.about.moments.map((m) => (
-              <li key={m}>{m}</li>
-            ))}
-          </ul>
-          <div className="mx-auto mt-10 max-w-[42rem] text-center sm:mt-14">
-            <p className="text-3xl leading-tight font-semibold text-balance text-emerald [font-stretch:92%] sm:text-[2.75rem] bn:text-[1.7rem] bn:leading-snug bn:sm:text-4xl">{t.about.answer}</p>
-            <p className="mt-5 text-balance text-soft lg:text-xl lg:leading-relaxed">{t.about.text}</p>
+        <section id="about" className="about">
+          <div className="about-words">
+            <h2 className="heading">{t.about.title}</h2>
+            <ul className="thoughts">
+              {t.about.moments.map(([thought, then]) => (
+                <li key={thought}>
+                  <span>{thought}</span> <span>{then}</span>
+                </li>
+              ))}
+            </ul>
+          </div>
+          <div className="answer focus">
+            <div className="star-pattern" />
+            <div className="answer-words">
+              <p className="answer-title">{t.about.answer}</p>
+              <p className="mt-4 text-haze">{t.about.text}</p>
+            </div>
+            <div className="answer-stage">
+              <Image src={shown.quran} alt={t.screens.list[1].alt} sizes="(min-width: 100rem) 28rem, 20rem" className="phone" />
+            </div>
           </div>
         </section>
 

@@ -28,12 +28,12 @@ export const en = {
   },
   about: {
     title: "Does this sound like you?",
-    /** Moments in which readers know themselves, without blame. */
+    /** Moments in which readers know themselves, without blame: the thought, then how it goes on. */
     moments: [
-      "I promise myself to read Quran every day. It lasts a few days, and then I lose hold of it.",
-      "I want to sit a little after prayer and make Dhikr. My hand is on the phone before I notice.",
-      "The light is off, and I realise I never opened the Mushaf today.",
-      "I can’t do without my phone. I only want the time for Allah to come first.",
+      ["I promise myself to read Quran every day.", "It lasts a few days, and then I lose hold of it."],
+      ["I want to sit a little after prayer and make Dhikr.", "My hand is on the phone before I notice."],
+      ["The light is off,", "and I realise I never opened the Mushaf today."],
+      ["I can’t do without my phone.", "I only want the time for Allah to come first."],
     ],
     answer: "Then this app was made for you.",
     text: "Your heart is already in the right place. What helps is a companion. Let it begin today with two pages. You decide how much, and Deen First puts it ahead of everything that keeps you busy.",
