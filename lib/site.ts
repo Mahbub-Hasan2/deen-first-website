@@ -10,18 +10,30 @@ export const doc = (path: string) => `${repo}/blob/main/${path}`;
 const host = process.env.NEXT_PUBLIC_SITE_URL ?? process.env.VERCEL_PROJECT_PRODUCTION_URL ?? "http://localhost:3000";
 export const siteUrl = host.startsWith("http") ? host : `https://${host}`;
 
-export const sections = ({ nav }: Content) => [
-  { href: "#about", label: nav.about },
-  { href: "#features", label: nav.features },
-  { href: "#open-source", label: nav.openSource },
-];
+/** The parts of the home page, as links from there or from another page. */
+export const sections = ({ nav, path }: Content, home = true) =>
+  [
+    { href: "#about", label: nav.about },
+    { href: "#features", label: nav.features },
+    { href: "#open-source", label: nav.openSource },
+  ].map((s) => (home ? s : { ...s, href: path + s.href }));
 
-export const pageMetadata = (t: Content): Metadata => ({
-  metadataBase: new URL(siteUrl),
-  title: t.title,
-  description: t.description,
-  applicationName: "Deen First",
-  alternates: { canonical: t.path, languages: { en: "/", bn: "/bn", "x-default": "/" } },
-  openGraph: { type: "website", url: t.path, siteName: "Deen First", title: t.title, description: t.description, locale: t.locale },
-  twitter: { card: "summary_large_image", title: t.title, description: t.description },
-});
+/** The address of a topic page below the home page of its language. */
+export const topicPath = (home: string, slug: string) => `${home === "/" ? "" : home}/${slug}`;
+
+export const pageMetadata = (t: Content, page: { slug?: string; title: string; description: string } = t): Metadata => {
+  const at = (home: string) => (page.slug ? topicPath(home, page.slug) : home);
+  const { title, description } = page;
+  // The home pages have theirs beside them, as `opengraph-image.png`.
+  const images = page.slug && [{ url: `/share/${page.slug}${t.lang === "bn" ? "-bn" : ""}.jpg`, width: 1200, height: 630, alt: page.title }];
+  return {
+    metadataBase: new URL(siteUrl),
+    title,
+    description,
+    applicationName: "Deen First",
+    alternates: { canonical: at(t.path), languages: { en: at("/"), bn: at("/bn"), "x-default": at("/") } },
+    robots: { index: true, follow: true, "max-image-preview": "large", "max-snippet": -1 },
+    openGraph: { type: "website", url: at(t.path), siteName: "Deen First", title, description, locale: t.locale, ...(images && { images }) },
+    twitter: { card: "summary_large_image", title, description, ...(images && { images }) },
+  };
+};

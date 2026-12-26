@@ -23,14 +23,19 @@ Built with Next.js (App Router), TypeScript and Tailwind CSS. There are no other
 | Path | What |
 | --- | --- |
 | `content/en.ts`, `content/bn.ts` | All the text, one file per language |
+| `content/topics.ts` | A page for each thing people search for, such as `/quran` and `/bn/quran`: texts in both languages, titles and descriptions for search results |
 | `app/(en)/`, `app/(bn)/bn/` | The two addresses, `/` and `/bn`, each with its own language, font and share image |
 | `components/home.tsx` | The page both languages share |
 | `components/day.tsx` | What the app does, beside its living door: choosing a moment moves the day in the door |
+| `components/topic.tsx` | The page all topics share, and the list of links to them |
+| `components/footer.tsx` | The night at the end of every page |
 | `components/hero.tsx` | The header and the first screen with its sky |
 | `components/gate-demo.tsx` | The door that fills with light as goals are ticked |
 | `components/screens.tsx` | The app's screens in a row to swipe, under its round tabs |
 | `components/marks.tsx` | Door, hills, stars and logo, with the shapes of the app's `design/SPEC.md` |
 | `lib/site.ts` | Links and metadata |
+| `app/sitemap.ts` | All pages in both languages, for search engines |
+| `public/share/` | The share pictures of the topic pages. Draw them again when a heading or a screen changes |
 | `app/globals.css` | Colours and type, taken from the app |
 | `components/screens/` | Screens drawn from the app's own code with example data |
 
@@ -47,6 +52,7 @@ Built with Next.js (App Router), TypeScript and Tailwind CSS. There are no other
 - The app is not published yet, so there is no download button or store badge. When it is, add the link in `components/hero.tsx`.
 - No analytics, cookies, trackers or files from other servers.
 - Speak as a friend would: a moment people know first, then what the app does in it, in everyday words. The day section follows the hours from Fajr to night.
+- A topic page also says what the app does not have yet, such as a bundled Adhan or the adhkar from the hadith. Nobody should come for something that is not there.
 - No religious teaching, reward or hadith without a source and a scholar's review.
 - No Quran text as decoration, and no guilt, scores or urgency in the wording.
 - Change both languages together; the types make sure that no text is missing. The Bengali follows the words of the app's own `values-bn/strings.xml`.

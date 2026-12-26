@@ -2,8 +2,8 @@ export const en = {
   lang: "en",
   path: "/",
   locale: "en",
-  title: "Deen First: your Deen before your screen",
-  description: "You want to read Quran, but your phone takes the time? Deen First is for you. Today’s Quran and Amal come first, then everything else. A free Android app for Muslims.",
+  title: "Deen First: Quran, prayer times and Islamic app lock",
+  description: "You want to read Quran, but your phone takes the time? Deen First is for you. Quran, prayer times, Tasbih, Qibla and an app lock in one free Android app. No ads.",
   /** The other language, named in its own words. */
   other: { lang: "bn", href: "/bn", label: "বাংলা" },
   nav: {
@@ -128,6 +128,12 @@ export const en = {
         alt: "The lock screen: the Quran goal stands in the door with 2 pages left, and below it the button “Read now”.",
       },
     ],
+  },
+  /** The links to the pages of `content/topics.ts`. */
+  topics: {
+    title: "What are you looking for?",
+    questions: "What people ask",
+    more: "There is more in the app",
   },
   promises: {
     title: "A clean place for your worship",

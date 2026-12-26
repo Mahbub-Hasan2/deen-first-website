@@ -3,21 +3,21 @@ import type { Content } from "@/content/en";
 import { repo, sections } from "@/lib/site";
 import { GitHubMark, Land, Stars, Wordmark } from "./marks";
 
-export function SiteHeader({ t }: { t: Content }) {
+export function SiteHeader({ t, home = true, otherHref = t.other.href }: { t: Content; home?: boolean; otherHref?: string }) {
   return (
     <header className="bar">
-      <a href="#top" aria-label={t.nav.top} className="rounded-full p-2 max-sm:[&_span>span]:hidden">
+      <a href={home ? "#top" : t.path} aria-label={t.nav.top} className="rounded-full p-2 max-sm:[&_span>span]:hidden">
         <Wordmark light />
       </a>
       <nav aria-label={t.nav.main} className="flex items-center text-base max-[25rem]:text-sm">
-        {sections(t).map((s) => (
+        {sections(t, home).map((s) => (
           <a key={s.href} href={s.href} className="px-2 py-3 whitespace-nowrap underline-offset-8 hover:underline max-[25rem]:px-1 sm:px-4">
             {s.label}
           </a>
         ))}
         {/* A plain link: each language is a document of its own, with its own lang and font. */}
         <a
-          href={t.other.href}
+          href={otherHref}
           lang={t.other.lang}
           hrefLang={t.other.lang}
           className="ml-1 inline-flex min-h-11 items-center rounded-full bg-white/15 px-4 whitespace-nowrap max-[25rem]:px-2.5 transition-colors hover:bg-white hover:text-ink sm:ml-3"
