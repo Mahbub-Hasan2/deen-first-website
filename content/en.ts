@@ -45,6 +45,8 @@ export const en = {
       "Which apps wait behind the door, and how firmly it holds, is up to you. Phone, SMS, Settings and emergency calls are always open. The door only reminds you. The step is yours.",
     ],
     demo: {
+      waits: "This app is waiting",
+      opened: "This app is open now",
       closed: "First what you intended for today, then this app.",
       open: "Alhamdulillah, today’s goals are done. Your apps are open until midnight.",
       hint: "Touch one and watch the light come in.",

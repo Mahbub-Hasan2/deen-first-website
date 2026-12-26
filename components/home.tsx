@@ -78,16 +78,13 @@ export function Home({ t }: { t: Content }) {
 
         <section aria-labelledby="focus" className="focus panel relative mt-3 overflow-clip text-white sm:mt-4">
           <div className="star-pattern" />
-          <div className="relative grid items-center gap-x-20 gap-y-12 lg:grid-cols-[1fr_1.45fr]">
+          <div className="relative isolate grid items-center gap-x-20 gap-y-12 md:grid-cols-[1.15fr_1fr] md:gap-x-10 lg:gap-x-20">
             <div>
               <h2 id="focus" className="heading">
                 {t.focus.title}
               </h2>
-              <div className="mt-6 max-w-[32rem] space-y-4 text-haze">
-                {t.focus.text.map((p) => (
-                  <p key={p}>{p}</p>
-                ))}
-              </div>
+              <p className="mt-6 max-w-[34rem] text-haze lg:mt-8">{t.focus.text[0]}</p>
+              <p className="mt-6 max-w-[34rem] border-t border-white/20 pt-6 text-haze">{t.focus.text[1]}</p>
             </div>
             <GateDemo t={t.focus.demo} />
           </div>

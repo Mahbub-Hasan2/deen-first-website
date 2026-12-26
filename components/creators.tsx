@@ -70,7 +70,7 @@ export function CreatorsPage({ t }: { t: Content }) {
 
         <section aria-labelledby="app" className="focus panel relative overflow-clip text-white">
           <div className="star-pattern" />
-          <div className="relative grid items-center gap-x-20 gap-y-12 lg:grid-cols-[1fr_1.45fr]">
+          <div className="relative isolate grid items-center gap-x-20 gap-y-12 md:grid-cols-[1.15fr_1fr] md:gap-x-10 lg:gap-x-20">
             <div>
               <h2 id="app" className="heading">
                 {c.app.title}

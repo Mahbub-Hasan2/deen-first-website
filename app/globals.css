@@ -875,7 +875,102 @@ html:lang(bn) .said li {
   box-shadow: 0 0 0 1.5px #52635b, 0 2.25rem 3.5rem -1.75rem rgb(11 48 41 / 0.5);
 }
 
-/* The gate. */
+/* The gate: a phone to try, with the light behind it growing as the goals are done. */
+.gate-phone {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: min(100%, 23.5rem);
+  margin-inline: auto;
+  padding: 1.25rem 1rem 1rem;
+  border: 7px solid #0d1a15;
+  border-radius: 2.75rem;
+  background: linear-gradient(#0b3529, #0c4334);
+  box-shadow: 0 0 0 1.5px #52635b, 0 2.5rem 4rem -1.75rem rgb(3 24 18 / 0.7);
+}
+.gate-phone::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: -22%;
+  background: radial-gradient(closest-side, rgb(255 207 115 / 0.75), transparent);
+  opacity: calc(0.22 + 0.78 * var(--lit, 0));
+}
+.gate-app-name {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.35rem 1rem 0.35rem 0.35rem;
+  border-radius: 99px;
+  background: rgb(255 255 255 / 0.1);
+  font-size: 1rem;
+  line-height: 1.5;
+}
+/* Room for the longer of its two texts, so nothing below moves. */
+.gate-says {
+  display: grid;
+  place-items: center;
+  min-height: 4.75rem;
+  margin-top: 0.75rem;
+  padding-inline: 0.5rem;
+  font-size: 1.25rem;
+  line-height: 1.25;
+  font-weight: 600;
+  font-stretch: 92%;
+  text-align: center;
+  text-wrap: balance;
+}
+html:lang(bn) .gate-says {
+  min-height: 5rem;
+  font-size: 1.125rem;
+  line-height: 1.45;
+}
+.gate {
+  position: relative;
+  width: 10.5rem;
+  margin-top: 0.75rem;
+}
+.gate-goals {
+  position: relative;
+  display: grid;
+  gap: 0.5rem;
+  width: 100%;
+}
+.gate-goals legend {
+  margin-bottom: 0.6rem;
+  width: 100%;
+  font-size: 1rem;
+  line-height: 1.5;
+  text-align: center;
+  text-wrap: balance;
+  color: var(--color-haze);
+}
+.gate-goals label {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  min-height: 3.25rem;
+  padding: 0.4rem 1rem 0.4rem 0.6rem;
+  border-radius: 1.25rem;
+  background: rgb(255 255 255 / 0.09);
+  box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.14);
+  font-size: 1.125rem;
+  line-height: 1.4;
+  cursor: pointer;
+}
+.gate-goals label:hover {
+  background: rgb(255 255 255 / 0.15);
+}
+.gate-goals label:has(:checked) {
+  background: rgb(143 217 188 / 0.16);
+  box-shadow: inset 0 0 0 1px rgb(143 217 188 / 0.5);
+}
+.gate-goals label:has(:focus-visible) {
+  outline: 3px solid var(--color-mint);
+  outline-offset: 2px;
+}
 .gate-spill,
 .goal-tick {
   opacity: 0;
@@ -928,6 +1023,12 @@ html:lang(bn) .said li {
   }
   .moments li {
     transition: background-color 0.3s;
+  }
+  .gate-phone::before {
+    transition: opacity 1s;
+  }
+  .gate-goals label {
+    transition: background-color 0.25s;
   }
   .gate-level {
     transition: transform 1s cubic-bezier(0.3, 0, 0.15, 1);
