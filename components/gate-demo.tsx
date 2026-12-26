@@ -2,68 +2,71 @@
 
 import { useId, useState } from "react";
 import type { Content } from "@/content/en";
+import { AppTile } from "./marks";
 
 const outer = "M3 113V48C3 28 20 15 42 4C64 15 81 28 81 48V113Z";
-const inner = "M9 107V49C9 32 23 22 42 11C61 22 75 32 75 49V107Z";
+const inner = "M7 109V48.5C7 31 22 20 42 9.5C62 20 77 31 77 48.5V109Z";
 
-/** The lock screen of the app in small: light rises in the door as the day's goals are done. */
+/** The lock screen of the app: the next goal stands in the door, and light rises as the goals are done. */
 export function GateDemo({ t }: { t: Content["focus"]["demo"] }) {
   const goals = t.goals;
   const [done, setDone] = useState([false, false, false]);
-  const clip = useId();
+  const id = useId();
   const count = done.filter(Boolean).length;
   const open = count === goals.length;
+  const next = goals.find((_, i) => !done[i]);
 
   return (
-    <div className="grid items-center gap-10 sm:grid-cols-[minmax(0,15rem)_minmax(0,1fr)] sm:gap-14">
-      <svg viewBox="0 0 84 116" className="mx-auto w-44 sm:w-full" aria-hidden="true">
-        <defs>
-          <clipPath id={clip}>
-            <path d={inner} />
-          </clipPath>
-          <linearGradient id={`${clip}l`} x1="0" y1="0" x2="0" y2="1">
-            <stop stopColor="#FFF6DF" />
-            <stop offset="1" stopColor="#FFD98A" />
-          </linearGradient>
-        </defs>
-        <path d={inner} fill="#8FD9BC" opacity=".09" />
-        <g clipPath={`url(#${clip})`}>
-          <rect
-            className="door-level"
-            x="9"
-            y="11"
-            width="66"
-            height="96"
-            fill={`url(#${clip}l)`}
-            style={{ transform: `translateY(${96 * (1 - count / goals.length)}px)` }}
-          />
-        </g>
-        <path d={outer} fill="none" stroke="#8FD9BC" strokeWidth="2.4" strokeLinejoin="round" />
-      </svg>
+    <div className="grid items-center gap-x-14 gap-y-8 sm:grid-cols-[minmax(0,17rem)_minmax(0,1fr)]" data-open={open || undefined}>
+      <div className="gate relative mx-auto w-56 sm:w-full" aria-hidden="true">
+        <svg viewBox="0 0 84 136" className="w-full overflow-visible">
+          <defs>
+            <clipPath id={`${id}c`}>
+              <path d={inner} />
+            </clipPath>
+            <linearGradient id={`${id}l`} x1="0" y1="0" x2="0" y2="1">
+              <stop stopColor="#FFF4D9" />
+              <stop offset="1" stopColor="#FFB843" />
+            </linearGradient>
+            <linearGradient id={`${id}s`} x1="0" y1="0" x2="0" y2="1">
+              <stop stopColor="#FFCF73" stopOpacity=".7" />
+              <stop offset="1" stopColor="#FFCF73" stopOpacity="0" />
+            </linearGradient>
+          </defs>
+          <path className="gate-spill" d="M4 114H80L104 136H-20Z" fill={`url(#${id}s)`} />
+          <path d={inner} fill="#06291F" />
+          <g clipPath={`url(#${id}c)`}>
+            <rect className="gate-level" x="6" y="9" width="72" height="101" fill={`url(#${id}l)`} style={{ transform: `translateY(${101 * (1 - (0.06 + (0.94 * count) / goals.length))}px)` }} />
+          </g>
+          <path d={outer} fill="none" stroke="#8FD9BC" strokeWidth="2.2" strokeLinejoin="round" />
+        </svg>
+        <div className={`absolute inset-x-0 top-[34%] text-center transition-colors duration-500 ${count > 1 ? "text-ink" : "text-white"}`}>
+          {next ? (
+            <div key={next.name} className="gate-goal">
+              <p className="text-3xl leading-tight font-semibold [font-stretch:90%] bn:text-2xl">{next.name}</p>
+              <p className={count > 1 ? "" : "text-glow"}>{next.detail}</p>
+            </div>
+          ) : (
+            <AppTile className="gate-app mx-auto w-[34%]" />
+          )}
+        </div>
+      </div>
 
       <div>
-        <p role="status" className="min-h-[3.8em] sm:min-h-[3.75em] sm:content-end text-3xl leading-tight font-semibold text-balance [font-stretch:86%] sm:text-4xl bn:min-h-[3em] bn:lg:max-xl:min-h-[6em] bn:text-[1.6rem] bn:leading-normal bn:sm:text-3xl bn:sm:leading-normal">
+        <p role="status" className="min-h-[2.4em] text-3xl leading-tight font-semibold text-balance [font-stretch:92%] sm:content-end bn:min-h-[2.9em] bn:text-[1.6rem] bn:leading-[1.45]">
           {open ? t.open : t.closed}
         </p>
-        <fieldset className="mt-6">
+        <fieldset className="mt-5">
           <legend className="text-haze">{t.hint}</legend>
           <div className="mt-2 divide-y divide-white/15">
             {goals.map((g, i) => (
-              <label
-                key={g.name}
-                className="flex cursor-pointer items-center gap-4 py-4 has-focus-visible:outline-3 has-focus-visible:outline-offset-2 has-focus-visible:outline-mint"
-              >
-                <input
-                  type="checkbox"
-                  className="peer sr-only"
-                  checked={done[i]}
-                  onChange={() => setDone(done.map((d, j) => (j === i ? !d : d)))}
-                />
-                <span className="grid size-8 shrink-0 place-items-center rounded-full border-2 border-mint text-deep transition-colors peer-checked:bg-mint">
-                  <svg viewBox="0 0 16 16" className={`size-4 ${done[i] ? "" : "opacity-0"}`} aria-hidden="true">
-                    <path d="m3 8.5 3.2 3.2L13 5" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" />
-                  </svg>
-                </span>
+              <label key={g.name} className="flex cursor-pointer items-center gap-4 py-4 has-focus-visible:outline-3 has-focus-visible:outline-offset-2 has-focus-visible:outline-mint">
+                <input type="checkbox" className="peer sr-only" checked={done[i]} onChange={() => setDone(done.map((d, j) => (j === i ? !d : d)))} />
+                <svg viewBox="0 0 40 40" className="goal-ring size-10 shrink-0" data-done={done[i] || undefined} aria-hidden="true">
+                  <circle cx="20" cy="20" r="17" fill="none" stroke="#2D6852" strokeWidth="3.5" />
+                  <circle className="goal-fill" cx="20" cy="20" r="17" fill="none" stroke="#8FD9BC" strokeWidth="3.5" strokeLinecap="round" pathLength="1" transform="rotate(-90 20 20)" />
+                  <path className="goal-tick" d="m13 20.5 4.800 4.800L27.500 15.5" fill="none" stroke="#8FD9BC" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" pathLength="1" />
+                </svg>
                 <span className="text-xl font-medium">{g.name}</span>
                 <span className="ml-auto text-haze">{g.detail}</span>
               </label>

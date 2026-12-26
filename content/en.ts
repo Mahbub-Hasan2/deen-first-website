@@ -19,8 +19,10 @@ export const en = {
     privacy: "Privacy",
   },
   hero: {
-    title: ["Your Deen", "before your", "screen."],
+    title: "Your Deen before your screen",
     text: "Deen First puts the Quran and Amal you set for the day ahead of the apps that pull you away.",
+    button: "View it on GitHub",
+    status: "A free Android app, still being built in the open. Not in the stores yet.",
   },
   about: {
     title: "Most of us mean to read, to pray on time, to remember. Then we pick up the phone.",
@@ -48,23 +50,79 @@ export const en = {
       ],
     },
   },
-  features: {
-    title: "What you keep up, in one quiet place",
-    quran: {
-      title: "Read the Quran, a little every day",
-      text: "Unchanged Arabic text from Tanzil, ayah by ayah or in the lines of the Madinah Mushaf, with English and Bengali translations. Your place is kept, and a Khatm plan tells you how much to read today.",
-      alt: "The Quran reader in the app, on the page where sura Al-Kahf begins.",
-    },
-    prayer: {
-      title: "Prayer times that explain themselves",
-      text: "Calculated on your phone with the usual method of your country, and the page says which one. Reminders, a Qibla compass and a Ramadan timetable stand beside them.",
-      alt: "The prayer times page in the app: a line from Fajr to Isha for Dhaka, with Fajr next.",
-    },
-    amal: {
-      title: "Your own Amal, counted calmly",
-      text: "Make a list of what you want to keep up, with a counter you can use without looking at it. Pause whenever you need to. There is no streak to lose.",
-      alt: "The Amal page in the app: 40 of 100 Istighfar counted, Durood done, Morning Adhkar still open.",
-    },
+  /** The day in the living door. Times: Dhaka, 26 December 2026, as the app calculates them. */
+  day: {
+    label: "A day with Deen First",
+    next: "Next prayer",
+    prayers: [
+      { name: "Fajr", time: "5:18" },
+      { name: "Dhuhr", time: "12:00" },
+      { name: "Asr", time: "3:43" },
+      { name: "Maghrib", time: "5:19" },
+      { name: "Isha", time: "6:40" },
+    ],
+    moments: [
+      {
+        left: "6 h 20 min left",
+        title: "Prayer times that explain themselves",
+        text: "Calculated on your phone with the usual method of your country, and the page says which one. A reminder comes when you want it.",
+      },
+      {
+        left: "3 h 13 min left",
+        title: "The Quran, a little every day",
+        text: "Unchanged Arabic text from Tanzil, ayah by ayah or in the lines of the Madinah Mushaf, with English and Bengali translations. Your place is kept, and a Khatm plan tells you how much to read today.",
+      },
+      {
+        left: "1 h 19 min left",
+        title: "Your own Amal, counted calmly",
+        text: "Make a list of what you want to keep up, with a counter you can use without looking at it. Pause whenever you need to. There is no streak to lose.",
+      },
+      {
+        left: "1 h left",
+        title: "Suhoor, Iftar and the Qibla",
+        text: "In Ramadan the door shows the time left until Iftar, with the whole month behind it. All year there is a Hijri calendar, a record of your fasts, and a compass that says how far it can be trusted.",
+      },
+      {
+        left: "9 h 18 min left",
+        title: "What you finish lights the way",
+        text: "Each goal you complete adds light to the path out of the door. It follows the list you made for today. It never measures what your worship is worth.",
+      },
+    ],
+  },
+  screens: {
+    title: "The app, as it looks today",
+    list: [
+      {
+        name: "Today",
+        text: "The next prayer stands in the door, and the sky behind it is the sky of that hour. Below it are your goals for the day, each with one button.",
+        alt: "The Today page: Maghrib is next in the door, one of five prayers is marked, and one of four goals is done.",
+      },
+      {
+        name: "Quran",
+        text: "The Mushaf lies open at your place. One touch and you read on from there. A bar for each juz shows how far your Khatm has come.",
+        alt: "The Quran page: the Mushaf open at sura Al-Kahf, with the button “Read from here” and the Khatm at 34 %.",
+      },
+      {
+        name: "Prayer times",
+        text: "The whole day on one line, and below it what the times are based on: the method, the source and the place.",
+        alt: "The prayer times page: the times for Dhaka from Fajr to Isha stand in a large door, with Maghrib next.",
+      },
+      {
+        name: "Amal",
+        text: "The count fills a small door with light. Add your own Amal, or begin with one of the suggestions.",
+        alt: "The Amal page: 40 of 100 Istighfar counted, Durood done, Morning Adhkar still open.",
+      },
+      {
+        name: "Progress",
+        text: "Thirty doors for the thirty juz. The light in each shows how much of it you have read in this Khatm.",
+        alt: "The Progress page: 34 % of the Khatm read, with 14 of the 30 doors full of light.",
+      },
+      {
+        name: "Deen Focus",
+        text: "This is what you see when you open an app that waits: the next goal, and one button that takes you to it.",
+        alt: "The lock screen: the Quran goal stands in the door with 2 pages left, and below it the button “Read now”.",
+      },
+    ],
   },
   promises: {
     title: "What you will not find in it",

@@ -1,10 +1,26 @@
 import { Fragment } from "react";
 import type { Content } from "@/content/en";
 import { doc, repo, sections, siteRepo, siteUrl } from "@/lib/site";
-import { Features } from "./features";
+import { Day } from "./day";
 import { GateDemo } from "./gate-demo";
 import { Hero, SiteHeader } from "./hero";
-import { GitHubMark, Wordmark } from "./marks";
+import { GitHubMark, Land, Stars, Wordmark } from "./marks";
+import { Screens } from "./screens";
+import amalBn from "./screens/amal-bn.png";
+import amal from "./screens/amal.png";
+import focusBn from "./screens/focus-bn.png";
+import focus from "./screens/focus.png";
+import prayerBn from "./screens/prayer-bn.png";
+import prayer from "./screens/prayer.png";
+import progressBn from "./screens/progress-bn.png";
+import progress from "./screens/progress.png";
+import quranBn from "./screens/quran-bn.png";
+import quran from "./screens/quran.png";
+import todayBn from "./screens/today-bn.png";
+import today from "./screens/today.png";
+
+/** In the order of `screens.list` in the texts. */
+const images = { en: [today, quran, prayer, amal, progress, focus], bn: [todayBn, quranBn, prayerBn, amalBn, progressBn, focusBn] };
 
 /** Turns each [part in brackets] into a link, in the order of `links`. */
 function Linked({ text, links, className }: { text: string; links: string[]; className?: string }) {
@@ -42,28 +58,26 @@ export function Home({ t }: { t: Content }) {
       <SiteHeader t={t} />
 
       <main>
-        <Hero t={t} />
+        <Day t={t.day}>
+          <Hero t={t} />
+        </Day>
 
-        <section id="about" className="wrap grid gap-x-16 gap-y-10 py-20 sm:py-32 lg:grid-cols-[1.25fr_1fr]">
-          <h2 className="max-w-[19ch] text-4xl leading-[1.08] [font-stretch:82%] sm:text-6xl bn:max-w-[21ch] bn:text-[2rem] bn:leading-[1.35] bn:sm:text-5xl bn:sm:leading-[1.35]">
-            {t.about.title}
-          </h2>
-          <div className="max-w-[34rem] space-y-5 lg:pt-3">
+        <section id="about" className="wrap py-24 sm:py-36">
+          <h2 className="heading max-w-[20ch] text-[2.4rem] sm:text-[3.75rem] lg:text-[4.75rem] bn:max-w-[23ch] bn:text-[2rem] bn:sm:text-[3rem] bn:lg:text-[3.6rem]">{t.about.title}</h2>
+          <div className="mt-10 grid gap-x-16 gap-y-5 sm:mt-16 lg:grid-cols-2 lg:text-xl lg:leading-relaxed">
             {t.about.text.map((p) => (
-              <p key={p}>{p}</p>
-            ))}
-            {t.about.slogan && (
-              <p lang="bn" className="text-2xl leading-relaxed font-semibold text-emerald">
-                {t.about.slogan}
+              <p key={p} className="max-w-[36rem] text-soft">
+                {p}
               </p>
-            )}
+            ))}
           </div>
         </section>
 
-        <section aria-labelledby="focus" className="bg-deep py-24 text-white sm:py-32">
-          <div className="wrap grid items-center gap-16 lg:grid-cols-[1fr_1.35fr] lg:gap-20">
+        <section aria-labelledby="focus" className="focus relative overflow-clip py-24 text-white sm:py-36">
+          <div className="star-pattern" />
+          <div className="wrap relative grid items-center gap-x-20 gap-y-16 lg:grid-cols-[1fr_1.45fr]">
             <div>
-              <h2 id="focus" className="display text-5xl sm:text-7xl bn:text-[2.6rem] bn:sm:text-[3.75rem]">
+              <h2 id="focus" className="heading">
                 {t.focus.title}
               </h2>
               <div className="mt-6 max-w-[32rem] space-y-4 text-haze">
@@ -76,44 +90,44 @@ export function Home({ t }: { t: Content }) {
           </div>
         </section>
 
-        <Features t={t} />
-
-        <section aria-labelledby="promises" className="bg-sage py-24 sm:py-32">
-          <div className="wrap">
-            <h2 id="promises" className="display max-w-[14ch] text-5xl sm:text-7xl bn:text-[2.6rem] bn:sm:text-[3.75rem]">
-              {t.promises.title}
-            </h2>
-            <dl className="mt-14 border-t border-ink/20 sm:mt-20">
-              {t.promises.list.map(({ name, text }) => (
-                <div key={name} className="grid gap-x-16 gap-y-1 border-b border-ink/20 py-6 sm:grid-cols-[1fr_1.35fr] sm:items-baseline sm:py-8">
-                  <dt className="text-3xl font-semibold text-emerald [font-stretch:84%] sm:text-4xl">{name}</dt>
-                  <dd className="max-w-[36rem]">{text}</dd>
-                </div>
-              ))}
-            </dl>
-            <p className="mt-10 max-w-[46rem] text-soft">
-              <Linked text={t.promises.internet} links={[doc(t.promises.privacyPath)]} className="text-emerald" />
-            </p>
-          </div>
+        <section aria-labelledby="screens" className="wrap py-24 sm:py-36">
+          <h2 id="screens" className="heading mb-10 max-w-[18ch] sm:mb-14">
+            {t.screens.title}
+          </h2>
+          <Screens label={t.screens.title} list={t.screens.list.map((s, i) => ({ ...s, image: images[t.lang as keyof typeof images][i] }))} />
         </section>
 
-        <section id="open-source" className="wrap py-24 sm:py-36">
-          <div className="grid gap-x-16 gap-y-10 lg:grid-cols-[1fr_1.35fr]">
-            <h2 className="display text-5xl sm:text-7xl bn:text-[2.6rem] bn:sm:text-[3.75rem]">{t.source.title}</h2>
+        <section aria-labelledby="promises" className="wrap pb-24 sm:pb-36">
+          <h2 id="promises" className="heading max-w-[16ch]">
+            {t.promises.title}
+          </h2>
+          <dl className="mt-10 border-t border-line sm:mt-16">
+            {t.promises.list.map(({ name, text }) => (
+              <div key={name} className="grid gap-x-16 gap-y-1 border-b border-line py-6 sm:grid-cols-[1fr_1.35fr] sm:items-baseline sm:py-9">
+                <dt className="text-3xl font-semibold text-emerald [font-stretch:92%] sm:text-4xl bn:text-2xl bn:sm:text-3xl">{name}</dt>
+                <dd className="max-w-[38rem] text-soft">{text}</dd>
+              </div>
+            ))}
+          </dl>
+          <p className="mt-10 max-w-[46rem] text-soft">
+            <Linked text={t.promises.internet} links={[doc(t.promises.privacyPath)]} className="text-emerald" />
+          </p>
+        </section>
+
+        <section id="open-source" className="bg-tonal py-24 sm:py-36">
+          <div className="wrap grid gap-x-16 gap-y-10 lg:grid-cols-[1fr_1.35fr]">
+            <h2 className="heading">{t.source.title}</h2>
             <div className="max-w-[38rem]">
               <div className="space-y-4">
                 {t.source.text.map((p) => (
                   <p key={p}>{p}</p>
                 ))}
               </div>
-              <a
-                href={repo}
-                className="mt-8 inline-flex items-center gap-3 rounded-full bg-emerald px-7 py-4 font-semibold text-white transition-colors hover:bg-deep focus-visible:outline-emerald"
-              >
+              <a href={repo} className="mt-8 inline-flex items-center gap-3 rounded-full bg-emerald px-7 py-4 font-semibold text-white transition-colors hover:bg-deep focus-visible:outline-emerald">
                 <GitHubMark className="size-5" />
                 {t.source.button}
               </a>
-              <ul className="mt-14 divide-y divide-line border-y border-line">
+              <ul className="mt-14 divide-y divide-line-strong border-y border-line-strong">
                 {t.source.help.map((h) => (
                   <li key={h.path} className="py-5">
                     <a href={doc(h.path)} className="link text-xl font-semibold text-emerald">
@@ -128,26 +142,38 @@ export function Home({ t }: { t: Content }) {
         </section>
       </main>
 
-      <footer className="bg-night py-14 text-haze">
-        <div className="wrap">
-          <div className="flex flex-wrap items-start justify-between gap-x-16 gap-y-8">
-            <div>
-              <a href="#top" aria-label={t.nav.top} className="inline-block text-white">
-                <Wordmark />
-              </a>
-              <p className="mt-3 max-w-[24rem]">{t.footer.text}</p>
-            </div>
+      {/* The day ends as it began, under the same sky. */}
+      <footer className="night-end relative overflow-clip text-white">
+        <div className="relative pt-28 pb-[clamp(14rem,24vw,24rem)] sm:pt-40">
+          <Stars className="absolute inset-0 size-full opacity-90" />
+          <Land fade className="night-land" />
+          <div className="wrap relative text-center">
+            <p className="display mx-auto max-w-[11ch] text-[clamp(3rem,8vw,6.5rem)] sm:max-w-[16ch] bn:max-w-[13ch] bn:text-[clamp(2.3rem,6vw,4.8rem)] bn:sm:max-w-[9em]">{t.hero.title}</p>
+            {t.about.slogan && (
+              <p lang="bn" className="mt-5 text-2xl font-semibold text-glow">
+                {t.about.slogan}
+              </p>
+            )}
+          </div>
+        </div>
+        <div className="night-ground">
+          <div className="wrap pb-12">
+          <div className="flex flex-wrap items-start justify-between gap-x-16 gap-y-6 pt-4">
+            <a href="#top" aria-label={t.nav.top} className="-m-2 p-2">
+              <Wordmark light />
+            </a>
             <nav aria-label={t.nav.footer} className="-mx-3 flex flex-wrap">
               {[...sections(t), { href: doc(t.promises.privacyPath), label: t.nav.privacy }, { href: repo, label: "GitHub" }].map((l) => (
-                <a key={l.label} href={l.href} className="px-3 py-2 transition-colors hover:text-white">
+                <a key={l.label} href={l.href} className="px-3 py-2 underline-offset-8 hover:underline">
                   {l.label}
                 </a>
               ))}
             </nav>
           </div>
-          <p className="mt-12 text-base">
-            <Linked text={t.footer.note} links={["https://tanzil.net", siteRepo]} />
+          <p className="mt-6 max-w-[46rem] text-base text-haze">
+            {t.footer.text} <Linked text={t.footer.note} links={["https://tanzil.net", siteRepo]} />
           </p>
+          </div>
         </div>
       </footer>
 

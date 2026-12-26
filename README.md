@@ -25,12 +25,20 @@ Built with Next.js (App Router), TypeScript and Tailwind CSS. There are no other
 | `content/en.ts`, `content/bn.ts` | All the text, one file per language |
 | `app/(en)/`, `app/(bn)/bn/` | The two addresses, `/` and `/bn`, each with its own language, font and share image |
 | `components/home.tsx` | The page both languages share |
-| `components/hero.tsx` | The open door; its light becomes the page below |
-| `components/gate-demo.tsx` | The door that fills with light. The only client component |
-| `components/features.tsx` | The three features with their screens |
+| `components/day.tsx` | The opening sky that closes to the living door, and the day that passes in it with the scroll |
+| `components/hero.tsx` | The header and the first words |
+| `components/gate-demo.tsx` | The door that fills with light as goals are ticked |
+| `components/screens.tsx` | The app's screens behind its round tabs |
+| `components/marks.tsx` | Door, hills, stars and logo, with the shapes of the app's `design/SPEC.md` |
 | `lib/site.ts` | Links and metadata |
 | `app/globals.css` | Colours and type, taken from the app |
 | `components/screens/` | Screens drawn from the app's own code with example data |
+
+## Motion
+
+- One arrival when the page opens, one scene that follows the scroll, and answers to what the visitor does. Nothing else moves, and nothing loops.
+- With `prefers-reduced-motion` the scene steps from one moment to the next without zooming. Without JavaScript the texts stand below each other.
+- The colours of the hours, the hills and the way of the sun are the app's. No prayer is shown as marked because its time has passed: only the user marks a prayer.
 
 ## Rules for the content
 

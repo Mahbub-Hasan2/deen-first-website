@@ -13,7 +13,7 @@ const anekBangla = localFont({
 });
 
 export const metadata = pageMetadata(bn);
-export const viewport: Viewport = { themeColor: "#06332a" };
+export const viewport: Viewport = { themeColor: "#0d2140" };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
