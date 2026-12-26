@@ -36,7 +36,7 @@ export function Hero({ t, screen, alt }: { t: Content; screen: StaticImageData; 
       <div className="star-pattern" />
       <Stars className="day-stars" />
       <div className="hero-words wrap text-center text-white">
-        <h1 className="display mx-auto whitespace-pre-line text-[clamp(2.6rem,min(13.2vw,11.5svh),7rem)] sm:text-[clamp(2.9rem,min(11vw,11.5svh),7rem)] bn:text-[clamp(2rem,min(10.4vw,11.5svh),6.2rem)] bn:sm:text-[clamp(2rem,min(10vw,11.5svh),6.2rem)]">
+        <h1 className="display mx-auto whitespace-pre-line text-[clamp(2.1rem,min(10.8vw,11.5svh),7rem)] bn:text-[clamp(2rem,min(10.4vw,11.5svh),6.2rem)] bn:sm:text-[clamp(2rem,min(10vw,11.5svh),6.2rem)]">
           {t.hero.title}
         </h1>
         <p className="mx-auto mt-5 max-w-[35rem] text-lg text-balance sm:mt-6 sm:text-xl">{t.hero.text}</p>

@@ -21,7 +21,7 @@ export const en = {
   slogan: "Your Deen before your screen",
   hero: {
     /** Speaks to the people the app is for. The hard spaces keep the lines whole where it breaks. */
-    title: "Your phone, all\u00a0day.\nThe Quran,\u00a0when?",
+    title: "You want to read\u00a0Quran.\nYour phone takes\u00a0over.",
     text: "Deen First is made for you. Before Facebook or YouTube opens, it gently reminds you that today’s Quran is still waiting.",
     button: "View it on GitHub",
     status: "A free Android app for Muslims. Still being built, not in the stores yet.",

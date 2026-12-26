@@ -23,7 +23,7 @@ export const bn: Content = {
   slogan: "আপনার স্ক্রিনের\u00a0আগে আপনার\u00a0দ্বীন",
   hero: {
     /** Speaks to the people the app is for. The hard spaces keep the lines whole where it breaks. */
-    title: "সারাদিন ফোন\u00a0হাতে,\nকুরআন খুলেছেন\u00a0কবে?",
+    title: "কুরআন পড়তে\u00a0চান,\nসময় চলে\u00a0যায়\u00a0ফোনে?",
     text: "Deen First আপনার জন্যই। ফেসবুক, ইউটিউব খোলার আগে সে আলতো করে মনে করিয়ে দেয়, আজকের কুরআনটুকু এখনো আপনার অপেক্ষায়।",
     button: "GitHub-এ দেখুন",
     status: "মুসলিমদের জন্য ফ্রি অ্যান্ড্রয়েড অ্যাপ। এখনো তৈরি হচ্ছে, স্টোরে আসেনি।",
