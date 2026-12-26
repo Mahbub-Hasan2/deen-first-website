@@ -61,13 +61,15 @@ export function Home({ t }: { t: Content }) {
         <Hero t={t} screen={images[t.lang as keyof typeof images][0]} alt={t.screens.list[0].alt} />
 
         <section id="about" className="wrap py-20 sm:py-32">
-          <h2 className="heading max-w-[20ch] text-[2.4rem] sm:text-[3.75rem] lg:text-[4.75rem] bn:max-w-[23ch] bn:text-[2rem] bn:sm:text-[3rem] bn:lg:text-[3.6rem]">{t.about.title}</h2>
-          <div className="mt-10 grid gap-x-16 gap-y-5 sm:mt-16 lg:grid-cols-2 lg:text-xl lg:leading-relaxed">
-            {t.about.text.map((p) => (
-              <p key={p} className="max-w-[36rem] text-soft">
-                {p}
-              </p>
+          <h2 className="heading text-center">{t.about.title}</h2>
+          <ul className="said mx-auto mt-10 max-w-[52rem] sm:mt-14">
+            {t.about.moments.map((m) => (
+              <li key={m}>{m}</li>
             ))}
+          </ul>
+          <div className="mx-auto mt-10 max-w-[42rem] text-center sm:mt-14">
+            <p className="text-3xl leading-tight font-semibold text-balance text-emerald [font-stretch:92%] sm:text-[2.75rem] bn:text-[1.7rem] bn:leading-snug bn:sm:text-4xl">{t.about.answer}</p>
+            <p className="mt-5 text-balance text-soft lg:text-xl lg:leading-relaxed">{t.about.text}</p>
           </div>
         </section>
 
@@ -153,7 +155,7 @@ export function Home({ t }: { t: Content }) {
           <Stars className="absolute inset-0 size-full opacity-90" />
           <Land fade className="night-land" />
           <div className="wrap relative text-center">
-            <p className="display mx-auto max-w-[11ch] text-[clamp(3rem,8vw,6.5rem)] sm:max-w-[16ch] bn:max-w-[13ch] bn:text-[clamp(2.3rem,6vw,4.8rem)] bn:sm:max-w-[9em]">{t.hero.title}</p>
+            <p className="display mx-auto max-w-[11ch] text-[clamp(3rem,8vw,6.5rem)] sm:max-w-[16ch] bn:max-w-[13ch] bn:text-[clamp(2.3rem,6vw,4.8rem)] bn:sm:max-w-[9em]">{t.slogan}</p>
             <p className="mx-auto mt-6 max-w-[26rem] text-xl text-balance text-glow sm:text-2xl">{t.footer.wish}</p>
           </div>
         </div>

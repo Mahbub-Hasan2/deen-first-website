@@ -36,10 +36,10 @@ export function Hero({ t, screen, alt }: { t: Content; screen: StaticImageData; 
       <div className="star-pattern" />
       <Stars className="day-stars" />
       <div className="hero-words wrap text-center text-white">
-        <h1 className="display mx-auto max-w-[11ch] text-[clamp(3.3rem,min(14vw,14svh),7.75rem)] sm:max-w-[16ch] bn:max-w-[13ch] bn:text-[clamp(2.5rem,min(10.5vw,11.5svh),6.2rem)] bn:sm:max-w-[9em]">
+        <h1 className="display mx-auto whitespace-pre-line text-[clamp(2.6rem,min(13.2vw,11.5svh),7rem)] sm:text-[clamp(2.9rem,min(11vw,11.5svh),7rem)] bn:text-[clamp(2rem,min(10.4vw,11.5svh),6.2rem)] bn:sm:text-[clamp(2rem,min(10vw,11.5svh),6.2rem)]">
           {t.hero.title}
         </h1>
-        <p className="mx-auto mt-5 max-w-[31rem] text-lg text-balance sm:mt-6 sm:text-xl">{t.hero.text}</p>
+        <p className="mx-auto mt-5 max-w-[35rem] text-lg text-balance sm:mt-6 sm:text-xl">{t.hero.text}</p>
         <a href={repo} className="mt-7 inline-flex items-center gap-3 rounded-full bg-white px-6 py-3.5 font-semibold text-deep transition hover:bg-glow active:scale-[0.97] focus-visible:outline-white">
           <GitHubMark className="size-5" />
           {t.hero.button}

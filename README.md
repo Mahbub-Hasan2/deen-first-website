@@ -48,6 +48,7 @@ Built with Next.js (App Router), TypeScript and Tailwind CSS. There are no other
 - No analytics, cookies, trackers or files from other servers.
 - Speak as a friend would: a moment people know first, then what the app does in it, in everyday words. The day section follows the hours from Fajr to night.
 - No religious teaching, reward or hadith without a source and a scholar's review.
+- The headline asks a blunt question on purpose, as the owner wishes. Everything after it is on the reader's side.
 - No Quran text as decoration, and no guilt, scores or urgency in the wording.
 - Change both languages together; the types make sure that no text is missing. The Bengali follows the words of the app's own `values-bn/strings.xml`.
 - Replace the screens when the app changes, in both languages (`-bn.png`).

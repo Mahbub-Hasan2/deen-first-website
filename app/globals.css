@@ -211,6 +211,25 @@
 .land-path {
   opacity: calc(0.15 + 0.85 * var(--share, 0));
 }
+/* What readers may have said to themselves, one line after another. */
+.said li {
+  padding-block: clamp(1.1rem, 2.4vw, 1.75rem);
+  border-top: 1px solid var(--color-line);
+  font-size: clamp(1.3rem, 2.5vw, 1.9rem);
+  line-height: 1.4;
+  font-weight: 500;
+  font-stretch: 94%;
+  text-align: center;
+  text-wrap: balance;
+}
+.said li:first-child {
+  border-top: 0;
+}
+html:lang(bn) .said li {
+  font-size: clamp(1.2rem, 2.2vw, 1.65rem);
+  line-height: 1.6;
+}
+
 /* The door and the list beside it. The door stands on the app's canvas of 390 by 392 units; --u is one of them. */
 .day {
   display: grid;
