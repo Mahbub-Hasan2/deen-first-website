@@ -13,7 +13,7 @@ export function TopicLinks({ t, except }: { t: Content; except?: string }) {
       {topics
         .filter((x) => x.slug !== except)
         .map((x) => (
-          <li key={x.slug} className="relative border-t border-line-strong py-5 sm:py-7">
+          <li key={x.slug} className="relative border-t border-line-strong py-5 last:odd:col-span-full sm:py-7">
             <a href={topicPath(t.path, x.slug)} className="text-2xl leading-snug font-semibold text-emerald underline-offset-8 [font-stretch:92%] after:absolute after:inset-0 hover:underline sm:text-3xl bn:text-xl bn:sm:text-2xl">
               {x[t.lang as Lang].name}
             </a>
@@ -46,18 +46,18 @@ const jsonLd = (t: Content, topic: Topic) => {
 /** The first screen of every page but the home page. */
 export function PageHero({ title, lead, image, alt, children }: { title: string; lead: string; image: StaticImageData; alt: string; children: React.ReactNode }) {
   return (
-    <div className="hero topic sky-dawn">
+    <div className="hero beside sky-dawn">
       <div className="star-pattern" />
       <Stars className="day-stars" />
       <div className="hero-words wrap text-white">
         <h1 className="display text-[clamp(2.4rem,min(10.4vw,10svh),5rem)] bn:text-[clamp(2rem,min(8.8vw,9svh),4rem)]">{title}</h1>
-        <p className="mt-5 text-lg sm:mt-6 sm:text-xl">{lead}</p>
+        <p className="mt-5 text-lg sm:mt-6 sm:text-xl lg:text-[1.35rem]">{lead}</p>
         {children}
       </div>
       <div className="hero-stage">
         <div className="hero-sun" />
         <Land className="hero-land hero-land-back" />
-        <Image src={image} alt={alt} sizes="20rem" loading="eager" fetchPriority="high" className="phone hero-phone" />
+        <Image src={image} alt={alt} sizes="(min-width: 100rem) 28rem, 20rem" loading="eager" fetchPriority="high" className="phone hero-phone" />
         <Land className="hero-land hero-land-front" />
       </div>
     </div>

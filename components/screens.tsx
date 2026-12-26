@@ -72,7 +72,7 @@ export function Screens({ label, list }: { label: string; list: Screen[] }) {
       <div ref={row} className="screens" onScroll={swiped} onTouchStart={() => (goal.current = null)} onWheel={() => (goal.current = null)} onClick={(e) => tapped(e.clientX)}>
         {list.map((s, i) => (
           <div key={s.name} role="tabpanel" id={`screen-${i}`} aria-labelledby={`tab-${i}`} className="screen" tabIndex={i === now ? 0 : -1} data-side={i !== now || undefined} inert={i !== now}>
-            <Image src={s.image} alt={s.alt} sizes="(min-width: 64rem) 20rem, 17rem" className="phone" loading={near ? "eager" : "lazy"} onLoad={() => setNear(true)} />
+            <Image src={s.image} alt={s.alt} sizes="(min-width: 100rem) 28rem, (min-width: 64rem) 20rem, 17rem" className="phone" loading={near ? "eager" : "lazy"} onLoad={() => setNear(true)} />
             <p className="mt-8 px-2 text-center text-balance text-soft">{s.text}</p>
           </div>
         ))}

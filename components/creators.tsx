@@ -17,7 +17,7 @@ const quiet = "inline-flex min-h-12 cursor-pointer items-center justify-center r
 /** Steps that follow one another, each with its number and, where there is more, a way there. */
 function Steps({ lang, steps, className, dark = false }: { lang: string; steps: { name: string; text: string; link?: string; href?: string }[]; className: string; dark?: boolean }) {
   return (
-    <ol className={`space-y-7 ${className}`}>
+    <ol className={className}>
       {steps.map(({ name, text, link, href }, i) => (
         <li key={name} className="flex gap-4 sm:gap-6">
           <span aria-hidden="true" className={`grid size-11 flex-none place-items-center rounded-full text-xl font-semibold ${dark ? "bg-glow text-deep" : "bg-emerald text-white"}`}>
@@ -76,7 +76,7 @@ export function CreatorsPage({ t }: { t: Content }) {
                 {c.app.title}
               </h2>
               <p className="mt-6 max-w-[32rem] text-haze">{c.app.text}</p>
-              <Steps lang={t.lang} steps={c.app.steps} className="mt-9 max-w-[32rem]" dark />
+              <Steps lang={t.lang} steps={c.app.steps} className="mt-9 max-w-[32rem] space-y-7" dark />
             </div>
             <GateDemo t={t.focus.demo} />
           </div>
@@ -107,7 +107,7 @@ export function CreatorsPage({ t }: { t: Content }) {
 
         <section id="start" className="wrap py-20 sm:py-32">
           <h2 className="heading">{c.start.title}</h2>
-          <Steps lang={t.lang} steps={c.start.steps} className="mt-10 max-w-[46rem] sm:mt-14" />
+          <Steps lang={t.lang} steps={c.start.steps} className="mt-10 grid gap-x-12 gap-y-7 sm:mt-14 lg:grid-cols-3" />
         </section>
 
         <section aria-labelledby="ideas" className="wrap pb-20 sm:pb-32">
@@ -175,7 +175,7 @@ export function CreatorsPage({ t }: { t: Content }) {
               const text = raw.replace("{link}", link);
               return (
                 <div key={raw} className="border-t border-line-strong py-8">
-                  <p className="whitespace-pre-line [overflow-wrap:anywhere]">{text}</p>
+                  <p className="max-w-[36rem] whitespace-pre-line [overflow-wrap:anywhere]">{text}</p>
                   <Copy text={text} label={c.copy} done={c.copied} about={raw.split("\n")[0]} className={`mt-6 ${quiet}`} />
                 </div>
               );

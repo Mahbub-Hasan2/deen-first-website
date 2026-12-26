@@ -34,6 +34,20 @@
   html:lang(bn) body {
     line-height: 1.75;
   }
+  @media (min-width: 64rem) {
+    body {
+      font-size: 1.2rem;
+    }
+    html:lang(bn) body {
+      font-size: 1.25rem;
+    }
+  }
+  /* On large monitors the whole page grows, so that it is not a small island in the middle. */
+  @media (min-width: 100rem) {
+    html {
+      font-size: clamp(100%, 100% + (min(100vw, 178svh) - 100rem) * 0.00625, 150%);
+    }
+  }
   h1,
   h2,
   h3 {
@@ -119,6 +133,12 @@
   background: rgb(10 38 40 / 0.82);
   box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.12), 0 0.75rem 2rem -0.75rem rgb(6 26 44 / 0.45);
   backdrop-filter: blur(18px) saturate(1.5);
+}
+
+@media (min-width: 64rem) {
+  .bar {
+    width: min(100% - 2.5rem, 78rem);
+  }
 }
 
 /* Large parts of the page stand in rounded panels. */
@@ -211,43 +231,43 @@
 .land-path {
   opacity: calc(0.15 + 0.85 * var(--share, 0));
 }
-/* The first screen of a topic: on wide screens the words stand beside the app, which then shows more of itself. */
-.topic .hero-words > * {
+/* The first screen: on wide screens the words stand beside the app, which then shows more of itself. */
+.beside .hero-words > :not(.whole-lines) {
   max-width: 36rem;
 }
 @media (max-width: 63.99rem) {
-  .topic .hero-words {
+  .beside .hero-words {
     text-align: center;
   }
-  .topic .hero-words > :not(a) {
+  .beside .hero-words > :not(a) {
     margin-inline: auto;
     text-wrap: balance;
   }
 }
 @media (min-width: 64rem) {
-  .topic {
+  .beside {
     justify-content: center;
     min-height: clamp(38rem, 100svh, 56rem);
   }
-  .topic .hero-words {
+  .beside .hero-words {
     padding-block: 7rem 12rem;
   }
-  .topic .hero-words > * {
+  .beside .hero-words > :not(.whole-lines) {
     max-width: min(36rem, 42vw);
   }
-  .topic .hero-stage {
+  .beside .hero-stage {
     position: static;
     flex: none;
     margin: 0;
   }
-  .topic .hero-phone,
-  .topic .hero-sun {
+  .beside .hero-phone,
+  .beside .hero-sun {
     left: min(76%, 50% + 22rem);
   }
-  .topic .hero-phone {
+  .beside .hero-phone {
     top: 7rem;
   }
-  .topic .hero-sun {
+  .beside .hero-sun {
     top: 13rem;
   }
 }

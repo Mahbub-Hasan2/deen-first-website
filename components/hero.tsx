@@ -32,24 +32,24 @@ export function SiteHeader({ t, home = true, otherHref = t.other.href }: { t: Co
 /** The app rises behind the hills where the sun does. */
 export function Hero({ t, screen, alt }: { t: Content; screen: StaticImageData; alt: string }) {
   return (
-    <div className="hero sky-dawn">
+    <div className="hero beside sky-dawn">
       <div className="star-pattern" />
       <Stars className="day-stars" />
-      <div className="hero-words wrap text-center text-white">
-        <h1 className="display mx-auto whitespace-pre-line text-[clamp(2.1rem,min(10.8vw,11.5svh),7rem)] bn:text-[clamp(2rem,min(10.4vw,11.5svh),6.2rem)] bn:sm:text-[clamp(2rem,min(10vw,11.5svh),6.2rem)]">
+      <div className="hero-words wrap text-white">
+        <h1 className="display whole-lines whitespace-pre-line text-[clamp(2.1rem,min(10.8vw,11.5svh),7rem)] bn:text-[clamp(2rem,min(10.4vw,11.5svh),6.2rem)] bn:sm:text-[clamp(2rem,min(10vw,11.5svh),6.2rem)] lg:text-[min(5.6vw,5.25rem)] bn:lg:text-[min(5.6vw,5.25rem)]">
           {t.hero.title}
         </h1>
-        <p className="mx-auto mt-5 max-w-[35rem] text-lg text-balance sm:mt-6 sm:text-xl">{t.hero.text}</p>
+        <p className="mt-5 text-lg sm:mt-6 sm:text-xl lg:text-[1.35rem]">{t.hero.text}</p>
         <a href={repo} className="mt-7 inline-flex items-center gap-3 rounded-full bg-white px-6 py-3.5 font-semibold text-deep transition hover:bg-glow active:scale-[0.97] focus-visible:outline-white">
           <GitHubMark className="size-5" />
           {t.hero.button}
         </a>
-        <p className="mx-auto mt-3 max-w-[22rem] text-base text-balance sm:max-w-none">{t.hero.status}</p>
+        <p className="mt-3 text-base">{t.hero.status}</p>
       </div>
       <div className="hero-stage">
         <div className="hero-sun" />
         <Land className="hero-land hero-land-back" />
-        <Image src={screen} alt={alt} sizes="20rem" loading="eager" fetchPriority="high" className="phone hero-phone" />
+        <Image src={screen} alt={alt} sizes="(min-width: 100rem) 28rem, 20rem" loading="eager" fetchPriority="high" className="phone hero-phone" />
         <Land className="hero-land hero-land-front" />
       </div>
     </div>
