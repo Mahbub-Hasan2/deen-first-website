@@ -46,6 +46,8 @@ Built with Next.js (App Router), TypeScript and Tailwind CSS. There are no other
 - Say only what the app does today. The app's repository is the source of truth, above all its `PRIVACY.md`.
 - The app is not published yet, so there is no download button or store badge. When it is, add the link in `components/hero.tsx`.
 - No analytics, cookies, trackers or files from other servers.
+- Speak as a friend would: a moment people know first, then what the app does in it, in everyday words. The day section follows the hours from Fajr to night.
+- No religious teaching, reward or hadith without a source and a scholar's review.
 - No Quran text as decoration, and no guilt, scores or urgency in the wording.
 - Change both languages together; the types make sure that no text is missing. The Bengali follows the words of the app's own `values-bn/strings.xml`.
 - Replace the screens when the app changes, in both languages (`-bn.png`).
@@ -58,5 +60,5 @@ Made for Vercel without any settings. Set `NEXT_PUBLIC_SITE_URL` (for example `h
 
 - Code: GPL-3.0-or-later, see [LICENSE](LICENSE).
 - Logo, artwork and screens: CC BY-NC-SA 4.0. The name and the logo identify the official project, see the app's [TRADEMARK.md](https://github.com/Mahbub-Hasan2/deen-first/blob/main/TRADEMARK.md).
-- Anek Latin and Anek Bangla: SIL Open Font License 1.1, see [licenses/Anek-OFL.txt](licenses/Anek-OFL.txt). The files are reduced: the Bengali page has all Bengali letters, the English page only those of its Bengali slogan and language link.
+- Anek Latin and Anek Bangla: SIL Open Font License 1.1, see [licenses/Anek-OFL.txt](licenses/Anek-OFL.txt). The files are reduced: the Bengali page has all Bengali letters, the English page only those it needs, such as its language link.
 - Quran text in the screens: [Tanzil Project](https://tanzil.net).

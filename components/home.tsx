@@ -154,11 +154,7 @@ export function Home({ t }: { t: Content }) {
           <Land fade className="night-land" />
           <div className="wrap relative text-center">
             <p className="display mx-auto max-w-[11ch] text-[clamp(3rem,8vw,6.5rem)] sm:max-w-[16ch] bn:max-w-[13ch] bn:text-[clamp(2.3rem,6vw,4.8rem)] bn:sm:max-w-[9em]">{t.hero.title}</p>
-            {t.about.slogan && (
-              <p lang="bn" className="mt-5 text-2xl font-semibold text-glow">
-                {t.about.slogan}
-              </p>
-            )}
+            <p className="mx-auto mt-6 max-w-[26rem] text-xl text-balance text-glow sm:text-2xl">{t.footer.wish}</p>
           </div>
         </div>
         <div className="night-ground">

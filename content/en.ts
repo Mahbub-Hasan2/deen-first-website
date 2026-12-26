@@ -3,8 +3,7 @@ export const en = {
   path: "/",
   locale: "en",
   title: "Deen First: your Deen before your screen",
-  description:
-    "A free, open-source Android app for Muslims. The Quran and Amal you set for the day come first, then the apps that pull you away. No ads, no account.",
+  description: "You mean to read, then the phone takes the day. Deen First puts today’s Quran and Amal first and everything else after. A free Android app for Muslims, with no ads and no account.",
   /** The other language, named in its own words. */
   other: { lang: "bn", href: "/bn", label: "বাংলা" },
   nav: {
@@ -20,29 +19,27 @@ export const en = {
   },
   hero: {
     title: "Your Deen before your screen",
-    text: "Deen First puts the Quran and Amal you set for the day ahead of the apps that pull you away.",
+    text: "Don’t let the day slip away into your phone. First a little Quran, a little Dhikr. Everything else can come after.",
     button: "View it on GitHub",
-    status: "A free Android app, still being built in the open. Not in the stores yet.",
+    status: "A free Android app for Muslims. Still being built, not in the stores yet.",
   },
   about: {
-    title: "Most of us mean to read, to pray on time, to remember. Then we pick up the phone.",
+    title: "You meant to read a little Quran today. Then you picked up your phone, and somehow it was night.",
     text: [
-      "Deen First does not ask you to give up your phone. It asks for an order. You decide what your day should hold, and that comes first. Everything else can wait a little.",
-      "It is an Android app for Muslims, made so that good tools for daily worship belong to everyone: free, open, and gentle in how they speak to you.",
+      "We all have days like that. The heart wants to turn back to Allah, and still one video leads to the next until the time is gone.",
+      "Deen First looks after that good intention. You don’t have to give up your phone, and you don’t have to start big. Just decide what today should hold, even if it is only two pages. That comes first, and then the rest.",
     ],
-    /** The slogan in Bengali; the Bengali page already opens with it. */
-    slogan: "আপনার স্ক্রিনের আগে আপনার দ্বীন",
   },
   focus: {
-    title: "The door before the app",
+    title: "Pause for a moment and remember why",
     text: [
-      "This is what sets Deen First apart. Choose the apps that take your time. When you open one, a door stands in front of it, and light rises as you finish what you set for today.",
-      "You choose how firm it is, from a short pause to strict. Phone, SMS, Settings and emergency calls are never held back. It is there to help your own intention; it is not a guarantee.",
+      "Your thumb goes to that familiar app out of habit. Today a door appears first, and on it is the goal you chose yourself. You read a little, you make some Dhikr, and the door fills with light.",
+      "Which apps wait behind the door, and how firmly it holds, is up to you. Phone, SMS, Settings and emergency calls are always open. The door reminds you. The step is yours.",
     ],
     demo: {
-      closed: "Your own goals for today come first, then this app.",
-      open: "Today’s goals are done. Your apps are open until midnight.",
-      hint: "Try it: tick what is done.",
+      closed: "First what you intended for today, then this app.",
+      open: "Alhamdulillah, today’s goals are done. Your apps are open until midnight.",
+      hint: "Touch one and watch the light come in.",
       goals: [
         { name: "Quran", detail: "2 pages" },
         { name: "Istighfar", detail: "100 times" },
@@ -52,7 +49,7 @@ export const en = {
   },
   /** The day in the living door. Times: Dhaka, 26 December 2026, as the app calculates them. */
   day: {
-    label: "A day with Deen First",
+    label: "From Fajr to night, by your side",
     next: "Next prayer",
     prayers: [
       { name: "Fajr", time: "5:18" },
@@ -64,94 +61,95 @@ export const en = {
     moments: [
       {
         left: "6 h 20 min left",
-        title: "Prayer times that explain themselves",
-        text: "Calculated on your phone with the usual method of your country, and the page says which one. A reminder comes when you want it.",
+        title: "After dawn, the next prayer in mind",
+        text: "Open the app and you see which prayer is next and how much time you have. It is worked out the way your country usually does it, even without internet. If you like, it reminds you when the time comes.",
       },
       {
         left: "3 h 13 min left",
-        title: "The Quran, a little every day",
-        text: "Unchanged Arabic text from Tanzil, ayah by ayah or in the lines of the Madinah Mushaf, with English and Bengali translations. Your place is kept, and a Khatm plan tells you how much to read today.",
+        title: "A little Quran between two tasks",
+        text: "The Mushaf is open at the ayah where you stopped yesterday, with English and Bengali translations so you can follow the meaning. Planning a Khatm? The app tells you how much to read today.",
       },
       {
         left: "1 h 19 min left",
-        title: "Your own Amal, counted calmly",
-        text: "Make a list of what you want to keep up, with a counter you can use without looking at it. Pause whenever you need to. There is no streak to lose.",
+        title: "Dhikr while you walk",
+        text: "Keep Istighfar, Durood or any Amal you love on your own list. You can count without looking at the screen, so your mind stays with the words. If you miss a day, begin again the next. Nothing is lost.",
       },
       {
         left: "1 h left",
-        title: "Suhoor, Iftar and the Qibla",
-        text: "In Ramadan the door shows the time left until Iftar, with the whole month behind it. All year there is a Hijri calendar, a record of your fasts, and a compass that says how far it can be trusted.",
+        title: "In Ramadan, from Suhoor to Iftar",
+        text: "See at a glance how long it is until Iftar, with the whole month’s times and a record of your fasts beside it. All year round there is a Hijri calendar and a Qibla compass that tells you when not to rely on it.",
       },
       {
         left: "9 h 18 min left",
-        title: "What you finish lights the way",
-        text: "Each goal you complete adds light to the path out of the door. It follows the list you made for today. It never measures what your worship is worth.",
+        title: "At the end of the day, a path full of light",
+        text: "Everything you finished today has lit a little more of the path. It is a good thing to see before you sleep. The light only follows your own list. What worship is truly worth, Allah knows.",
       },
     ],
   },
   screens: {
-    title: "The app, as it looks today",
+    title: "Come in and look around",
     list: [
       {
         name: "Today",
-        text: "The next prayer stands in the door, and the sky behind it is the sky of that hour. Below it are your goals for the day, each with one button.",
+        text: "The next prayer in the door, and behind it the sky of this very hour. Below are today’s small goals.",
         alt: "The Today page: Maghrib is next in the door, one of five prayers is marked, and one of four goals is done.",
       },
       {
         name: "Quran",
-        text: "The Mushaf lies open at your place. One touch and you read on from there. A bar for each juz shows how far your Khatm has come.",
+        text: "Open where you left off. One touch, and you are back among the ayahs.",
         alt: "The Quran page: the Mushaf open at sura Al-Kahf, with the button “Read from here” and the Khatm at 34 %.",
       },
       {
         name: "Prayer times",
-        text: "The whole day on one line, and below it what the times are based on: the method, the source and the place.",
+        text: "Fajr to Isha, the whole day at a glance, with a note on how the times were worked out.",
         alt: "The prayer times page: the times for Dhaka from Fajr to Isha stand in a large door, with Maghrib next.",
       },
       {
         name: "Amal",
-        text: "The count fills a small door with light. Add your own Amal, or begin with one of the suggestions.",
+        text: "With every count, the small door fills with a little more light.",
         alt: "The Amal page: 40 of 100 Istighfar counted, Durood done, Morning Adhkar still open.",
       },
       {
         name: "Progress",
-        text: "Thirty doors for the thirty juz. The light in each shows how much of it you have read in this Khatm.",
+        text: "Thirty juz, thirty doors. As you read, they light up one after another.",
         alt: "The Progress page: 34 % of the Khatm read, with 14 of the 30 doors full of light.",
       },
       {
         name: "Deen Focus",
-        text: "This is what you see when you open an app that waits: the next goal, and one button that takes you to it.",
+        text: "A short pause before that familiar app. Today’s goal, and one button to begin.",
         alt: "The lock screen: the Quran goal stands in the door with 2 pages left, and below it the button “Read now”.",
       },
     ],
   },
   promises: {
-    title: "What you will not find in it",
+    title: "What we left out on purpose",
     list: [
-      { name: "No price", text: "No ads, subscriptions or paid version. That is a rule of the project, not an offer for now." },
-      { name: "No account", text: "Nothing to sign up for, no analytics and no tracking. What you read, count and pray stays on your phone." },
-      { name: "No scores", text: "No points, no lost streaks, no comparing yourself with others. A missed day is not a failure." },
-      { name: "No pretending", text: "The app never claims that you have read or prayed. Only you can say that, and it trusts you." },
+      { name: "No price", text: "Ads don’t belong next to a page of Quran. So there are none, and no subscription and nothing to buy. There never will be." },
+      { name: "No watching", text: "Your worship is between you and Allah. There is no account and no tracking. Everything you record stays on your phone." },
+      { name: "No contest", text: "No points, and nobody to compare yourself with. If a day is missed, don’t be hard on yourself. Begin again tomorrow." },
+      { name: "No false praise", text: "The app never claims that you have read or prayed. It takes your word for it." },
     ],
     /** Text in [brackets] becomes the link to the privacy policy. */
-    internet:
-      "To be exact: the app works offline. When there is internet, it reads two public files to keep Hijri dates and prayer times correct, one from this project on GitHub and Google’s holiday calendar of your country. You can turn that off. The [privacy policy] says what each of them can see.",
+    internet: "One more thing, plainly said. The app works without internet. When there is a connection, it reads just two public files to keep Hijri dates and prayer times correct: one from this project on GitHub, and Google’s holiday calendar of your country. You can turn that off. The [privacy policy] says what each of them can see.",
     privacyPath: "PRIVACY.md",
   },
   source: {
-    title: "Open to everyone, and open to read",
+    title: "This app belongs to all of us",
     text: [
-      "Trust should not depend on our word. All the code is public under the GNU General Public License, version 3 or later: anyone may use it, study it, change it and share it, and what grows from it stays free as well.",
-      "The app is still being built, in the open. The Quran text and its translations are kept exactly as published, and no religious content is written by AI.",
+      "It began with a wish: that a good app for our Deen should reach everyone. So all of its code is open. Anyone may read it, use it, change it and pass it on (GNU GPL, version 3 or later).",
+      "The Arabic text of the Quran comes from Tanzil. The text and its translations are kept exactly as published, and no religious content in the app is written by AI.",
     ],
     button: "View the source on GitHub",
     help: [
-      { path: "docs/ADDING_A_LANGUAGE.md", label: "Add a language", text: "The app speaks English, Bengali and Arabic. More can follow." },
-      { path: "docs/REMAINING_EXTERNAL_REQUIREMENTS.md", label: "Share your knowledge", text: "Religious content needs a source and a scholar’s review. This is what is still open." },
-      { path: "CONTRIBUTING.md", label: "Improve the app", text: "Code, design and bug reports are welcome. Start with the ground rules." },
+      { path: "docs/ADDING_A_LANGUAGE.md", label: "Bring it to your language", text: "It speaks English, Bengali and Arabic. With your help it can reach more people." },
+      { path: "docs/REMAINING_EXTERNAL_REQUIREMENTS.md", label: "Share your knowledge", text: "Religious content needs a source and a scholar’s review. See what is still open." },
+      { path: "CONTRIBUTING.md", label: "Help build it", text: "Code, design, or just pointing out a small mistake: all of it helps a lot." },
     ],
   },
   footer: {
-    text: "Helping Muslims put their Deen first, every day. Free for everyone.",
+    /** The last words of the page: a wish, not a teaching. */
+    wish: "May Allah accept our small efforts.",
+    text: "With you as you try to put your Deen first, every day. Free for everyone.",
     /** Text in [brackets] becomes a link: first Tanzil, then the source of this site. */
     note: "© 2026 Munir Uddin Mahbub and contributors. Quran text from [Tanzil]. This page uses no cookies or trackers, and [its source is open] too.",
   },
