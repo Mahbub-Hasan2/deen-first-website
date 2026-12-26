@@ -62,7 +62,7 @@ export function Home({ t }: { t: Content }) {
           <Hero t={t} />
         </Day>
 
-        <section id="about" className="wrap py-24 sm:py-36">
+        <section id="about" className="wrap py-20 sm:py-36">
           <h2 className="heading max-w-[20ch] text-[2.4rem] sm:text-[3.75rem] lg:text-[4.75rem] bn:max-w-[23ch] bn:text-[2rem] bn:sm:text-[3rem] bn:lg:text-[3.6rem]">{t.about.title}</h2>
           <div className="mt-10 grid gap-x-16 gap-y-5 sm:mt-16 lg:grid-cols-2 lg:text-xl lg:leading-relaxed">
             {t.about.text.map((p) => (
@@ -75,7 +75,7 @@ export function Home({ t }: { t: Content }) {
 
         <section aria-labelledby="focus" className="focus relative overflow-clip py-24 text-white sm:py-36">
           <div className="star-pattern" />
-          <div className="wrap relative grid items-center gap-x-20 gap-y-16 lg:grid-cols-[1fr_1.45fr]">
+          <div className="wrap relative grid items-center gap-x-20 gap-y-12 lg:grid-cols-[1fr_1.45fr]">
             <div>
               <h2 id="focus" className="heading">
                 {t.focus.title}
@@ -90,14 +90,14 @@ export function Home({ t }: { t: Content }) {
           </div>
         </section>
 
-        <section aria-labelledby="screens" className="wrap py-24 sm:py-36">
+        <section aria-labelledby="screens" className="wrap py-20 sm:py-36">
           <h2 id="screens" className="heading mb-10 max-w-[18ch] sm:mb-14">
             {t.screens.title}
           </h2>
           <Screens label={t.screens.title} list={t.screens.list.map((s, i) => ({ ...s, image: images[t.lang as keyof typeof images][i] }))} />
         </section>
 
-        <section aria-labelledby="promises" className="wrap pb-24 sm:pb-36">
+        <section aria-labelledby="promises" className="wrap pb-20 sm:pb-36">
           <h2 id="promises" className="heading max-w-[16ch]">
             {t.promises.title}
           </h2>
@@ -114,7 +114,7 @@ export function Home({ t }: { t: Content }) {
           </p>
         </section>
 
-        <section id="open-source" className="bg-tonal py-24 sm:py-36">
+        <section id="open-source" className="bg-tonal py-20 sm:py-36">
           <div className="wrap grid gap-x-16 gap-y-10 lg:grid-cols-[1fr_1.35fr]">
             <h2 className="heading">{t.source.title}</h2>
             <div className="max-w-[38rem]">
@@ -123,14 +123,14 @@ export function Home({ t }: { t: Content }) {
                   <p key={p}>{p}</p>
                 ))}
               </div>
-              <a href={repo} className="mt-8 inline-flex items-center gap-3 rounded-full bg-emerald px-7 py-4 font-semibold text-white transition-colors hover:bg-deep focus-visible:outline-emerald">
+              <a href={repo} className="mt-8 inline-flex items-center gap-3 rounded-full bg-emerald px-7 py-4 font-semibold text-white transition hover:bg-deep active:scale-[0.97] focus-visible:outline-emerald">
                 <GitHubMark className="size-5" />
                 {t.source.button}
               </a>
               <ul className="mt-14 divide-y divide-line-strong border-y border-line-strong">
                 {t.source.help.map((h) => (
-                  <li key={h.path} className="py-5">
-                    <a href={doc(h.path)} className="link text-xl font-semibold text-emerald">
+                  <li key={h.path} className="relative py-5">
+                    <a href={doc(h.path)} className="link text-xl font-semibold text-emerald after:absolute after:inset-0">
                       {h.label}
                     </a>
                     <p className="mt-1 text-soft">{h.text}</p>
@@ -164,7 +164,7 @@ export function Home({ t }: { t: Content }) {
             </a>
             <nav aria-label={t.nav.footer} className="-mx-3 flex flex-wrap">
               {[...sections(t), { href: doc(t.promises.privacyPath), label: t.nav.privacy }, { href: repo, label: "GitHub" }].map((l) => (
-                <a key={l.label} href={l.href} className="px-3 py-2 underline-offset-8 hover:underline">
+                <a key={l.label} href={l.href} className="px-3 py-2.5 underline-offset-8 hover:underline">
                   {l.label}
                 </a>
               ))}

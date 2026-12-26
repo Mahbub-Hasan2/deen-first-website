@@ -8,14 +8,35 @@ type Screen = { name: string; text: string; alt: string; image: StaticImageData 
 /** The screens of the app behind the app's own round tabs. */
 export function Screens({ label, list }: { label: string; list: Screen[] }) {
   const [now, setNow] = useState(0);
+  const [near, setNear] = useState(false);
   const tabs = useRef<(HTMLButtonElement | null)[]>([]);
+  const row = useRef<HTMLDivElement>(null);
+  /** The screen a tab is moving to, so that the ones it passes are not chosen on the way. */
+  const goal = useRef<number | null>(null);
 
-  const choose = (i: number) => {
+  const middle = (box: HTMLElement, child: HTMLElement) =>
+    box.scrollTo({ left: child.offsetLeft - (box.clientWidth - child.offsetWidth) / 2, behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
+
+  const show = (i: number) => {
     setNow(i);
-    const tab = tabs.current[i]!;
-    tab.focus({ preventScroll: true });
-    const row = tab.parentElement!;
-    row.scrollTo({ left: tab.offsetLeft - (row.clientWidth - tab.offsetWidth) / 2, behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
+    middle(tabs.current[i]!.parentElement!, tabs.current[i]!);
+  };
+  const choose = (i: number) => {
+    const box = row.current!;
+    show(i);
+    tabs.current[i]!.focus({ preventScroll: true });
+    if (box.scrollWidth <= box.clientWidth) return;
+    goal.current = i;
+    middle(box, box.children[i] as HTMLElement);
+  };
+  /** On phones and tablets the screens are swiped, and the tabs follow the finger. */
+  const swiped = () => {
+    const box = row.current!;
+    const centre = box.scrollLeft + box.clientWidth / 2;
+    const away = [...box.children].map((c) => Math.abs((c as HTMLElement).offsetLeft + (c as HTMLElement).offsetWidth / 2 - centre));
+    const i = away.indexOf(Math.min(...away));
+    if (goal.current === i) goal.current = null;
+    if (goal.current === null && i !== now) show(i);
   };
   const keys: Record<string, number> = { ArrowRight: now + 1, ArrowLeft: now - 1, Home: 0, End: list.length - 1 };
 
@@ -37,11 +58,11 @@ export function Screens({ label, list }: { label: string; list: Screen[] }) {
           </button>
         ))}
       </div>
-      <div className="screens">
+      <div ref={row} className="screens" onScroll={swiped} onTouchStart={() => (goal.current = null)} onWheel={() => (goal.current = null)}>
         {list.map((s, i) => (
-          <div key={s.name} role="tabpanel" id={`screen-${i}`} aria-labelledby={`tab-${i}`} className="screen" data-side={i === now ? undefined : i < now ? "before" : "after"} inert={i !== now}>
-            <Image src={s.image} alt={s.alt} sizes="(min-width: 40rem) 21rem, 72vw" className="phone" />
-            <p className="mt-7 text-soft lg:mt-0 lg:text-2xl lg:leading-relaxed">{s.text}</p>
+          <div key={s.name} role="tabpanel" id={`screen-${i}`} aria-labelledby={`tab-${i}`} className="screen" tabIndex={i === now ? 0 : -1} data-side={i === now ? undefined : i < now ? "before" : "after"} inert={i !== now}>
+            <Image src={s.image} alt={s.alt} sizes="(min-width: 64rem) 21rem, 17rem" className="phone" loading={near ? "eager" : "lazy"} onLoad={() => setNear(true)} />
+            <p className="mt-6 text-center text-balance text-soft lg:text-left lg:text-pretty lg:mt-0 lg:text-2xl lg:leading-relaxed">{s.text}</p>
           </div>
         ))}
       </div>

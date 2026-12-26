@@ -17,8 +17,8 @@ export function GateDemo({ t }: { t: Content["focus"]["demo"] }) {
   const next = goals.find((_, i) => !done[i]);
 
   return (
-    <div className="grid items-center gap-x-14 gap-y-8 sm:grid-cols-[minmax(0,17rem)_minmax(0,1fr)]" data-open={open || undefined}>
-      <div className="gate relative mx-auto w-56 sm:w-full" aria-hidden="true">
+    <div className="grid grid-cols-[8.75rem_minmax(0,1fr)] items-center gap-x-6 gap-y-6 sm:grid-cols-[minmax(0,17rem)_minmax(0,1fr)] sm:gap-x-14 sm:gap-y-5" data-open={open || undefined}>
+      <div className="gate relative w-full sm:row-span-2" aria-hidden="true">
         <svg viewBox="0 0 84 136" className="w-full overflow-visible">
           <defs>
             <clipPath id={`${id}c`}>
@@ -40,23 +40,22 @@ export function GateDemo({ t }: { t: Content["focus"]["demo"] }) {
           </g>
           <path d={outer} fill="none" stroke="#8FD9BC" strokeWidth="2.2" strokeLinejoin="round" />
         </svg>
-        <div className={`absolute inset-x-0 top-[34%] text-center transition-colors duration-500 ${count > 1 ? "text-ink" : "text-white"}`}>
+        <div className={`absolute inset-x-0 top-[27%] text-center sm:top-[34%] transition-colors duration-500 ${count > 1 ? "text-ink" : "text-white"}`}>
           {next ? (
             <div key={next.name} className="gate-goal">
-              <p className="text-3xl leading-tight font-semibold [font-stretch:90%] bn:text-2xl">{next.name}</p>
-              <p className={count > 1 ? "" : "text-glow"}>{next.detail}</p>
+              <p className="text-xl leading-tight font-semibold [font-stretch:90%] sm:text-3xl bn:text-lg bn:sm:text-2xl">{next.name}</p>
+              <p className={`max-sm:text-base ${count > 1 ? "" : "text-glow"}`}>{next.detail}</p>
             </div>
           ) : (
-            <AppTile className="gate-app mx-auto w-[34%]" />
+            <AppTile className="gate-app mx-auto w-[34%] max-sm:mt-3" />
           )}
         </div>
       </div>
 
-      <div>
-        <p role="status" className="min-h-[2.4em] text-3xl leading-tight font-semibold text-balance [font-stretch:92%] sm:content-end bn:min-h-[2.9em] bn:text-[1.6rem] bn:leading-[1.45]">
-          {open ? t.open : t.closed}
-        </p>
-        <fieldset className="mt-5">
+      <p role="status" className="text-2xl leading-tight font-semibold text-balance [font-stretch:92%] sm:min-h-[2.4em] sm:self-end sm:text-3xl sm:content-end bn:text-xl bn:leading-[1.45] bn:sm:min-h-[2.9em] bn:sm:text-[1.6rem]">
+        {open ? t.open : t.closed}
+      </p>
+        <fieldset className="max-sm:col-span-2 sm:self-start">
           <legend className="text-haze">{t.hint}</legend>
           <div className="mt-2 divide-y divide-white/15">
             {goals.map((g, i) => (
@@ -73,7 +72,6 @@ export function GateDemo({ t }: { t: Content["focus"]["demo"] }) {
             ))}
           </div>
         </fieldset>
-      </div>
     </div>
   );
 }

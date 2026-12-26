@@ -24,6 +24,9 @@ const hills = [
 const sunrise = 0.063;
 const maghrib = 0.682;
 
+/** Where the words stand beside the door and not below it: on wide screens, and on a phone held sideways. As in globals.css. */
+const beside = "(min-width: 64rem), (min-width: 40rem) and (max-height: 32rem)";
+
 const clamp = (v: number, a = 0, b = 1) => Math.min(b, Math.max(a, v));
 const mix = (a: number, b: number, t: number) => a + (b - a) * t;
 const smooth = (v: number) => {
@@ -52,6 +55,8 @@ export function Day({ t, children }: { t: Content["day"]; children: React.ReactN
     const amber = get<SVGPathElement>(".way-light");
     const sun = get<SVGGElement>(".way-sun");
     const words = get(".hero");
+    const texts = get(".moments");
+    const items = [...texts.children] as HTMLElement[];
     const rising = get(".day-sun");
     const moon = get<SVGElement>(".way-moon");
     const length = amber.getTotalLength();
@@ -62,10 +67,14 @@ export function Day({ t, children }: { t: Content["day"]; children: React.ReactN
     const measure = () => {
       w = stage.clientWidth;
       h = stage.clientHeight;
-      const wide = w >= 1024;
-      u = wide ? Math.min((w * 0.46) / 390, (h * 0.88) / 392) : Math.min((w * 0.98) / 390, (h * 0.52) / 370);
+      // The sky fills the screen also when a phone's browser hides its bars; the door and the words stay in what is always seen.
+      const seen = el.offsetHeight / 5.9;
+      const wide = matchMedia(beside).matches;
+      u = wide ? Math.min((w * 0.46) / 390, (seen * 0.88) / 392) : Math.min((w * 0.98) / 390, (seen * 0.52) / 370);
       ox = w * (wide ? 0.71 : 0.5) - 195 * u;
-      oy = wide ? h / 2 - 206 * u : h * 0.045;
+      const free = seen - 392 * u - Math.max(...items.map((n) => n.offsetHeight));
+      oy = wide ? seen / 2 - 206 * u : Math.max(seen * 0.02, free * 0.42);
+      texts.style.top = wide ? "" : `${oy + 392 * u}px`;
       // On a low screen the sun stays further down, so that it is never behind the words.
       clear = words.offsetTop + words.offsetHeight + 88;
       box.style.cssText = `--u:${u}px;left:${ox}px;top:${oy}px`;

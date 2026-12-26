@@ -19,7 +19,7 @@ export function SiteHeader({ t }: { t: Content }) {
           href={t.other.href}
           lang={t.other.lang}
           hrefLang={t.other.lang}
-          className="ml-1 rounded-full border border-white/45 px-3.5 py-1.5 whitespace-nowrap max-[22rem]:px-2.5 transition-colors hover:bg-white hover:text-ink sm:ml-3"
+          className="ml-1 inline-flex min-h-11 items-center rounded-full border border-white/45 px-3.5 whitespace-nowrap max-[22rem]:px-2.5 transition-colors hover:bg-white hover:text-ink sm:ml-3"
         >
           {t.other.label}
         </a>
@@ -35,11 +35,11 @@ export function Hero({ t }: { t: Content }) {
         {t.hero.title}
       </h1>
       <p className="mx-auto mt-5 max-w-[31rem] text-lg text-balance sm:mt-7 sm:text-xl">{t.hero.text}</p>
-      <a href={repo} className="mt-7 inline-flex items-center gap-3 rounded-full bg-white px-6 py-3.5 font-semibold text-deep transition-colors hover:bg-glow focus-visible:outline-white sm:mt-9">
+      <a href={repo} className="mt-7 inline-flex items-center gap-3 rounded-full bg-white px-6 py-3.5 font-semibold text-deep transition hover:bg-glow active:scale-[0.97] focus-visible:outline-white sm:mt-9">
         <GitHubMark className="size-5" />
         {t.hero.button}
       </a>
-      <p className="mt-3 text-base">{t.hero.status}</p>
+      <p className="mx-auto mt-3 max-w-[22rem] text-base text-balance sm:max-w-none">{t.hero.status}</p>
     </div>
   );
 }

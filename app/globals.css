@@ -22,6 +22,7 @@
   html {
     scroll-behavior: smooth;
     scroll-padding-top: 2rem;
+    -webkit-tap-highlight-color: transparent;
     background: #fff;
   }
   body {
@@ -109,7 +110,7 @@
 .stage {
   position: sticky;
   top: 0;
-  height: 100svh;
+  height: 100lvh;
   overflow: clip;
 }
 .window,
@@ -157,7 +158,7 @@
   width: 100%;
   height: 100%;
   transform-origin: 0 0;
-  transform: translateY(73svh) scaleY(0.27);
+  transform: translateY(73lvh) scaleY(0.27);
 }
 .land-path {
   opacity: calc(0.15 + 0.85 * var(--share, 0));
@@ -167,7 +168,7 @@
   left: 0;
   top: 0;
   width: 0;
-  transform: translate(50vw, 82.2svh);
+  transform: translate(50vw, 82.2lvh);
 }
 .day-sun::before {
   content: "";
@@ -276,7 +277,7 @@
 html:lang(bn) .moments .heading {
   font-size: clamp(1.5rem, min(6.2vw, 3.7svh), 2.1rem);
 }
-@media (min-width: 64rem) {
+@media (min-width: 64rem), (min-width: 40rem) and (max-height: 32rem) {
   .moments {
     inset: 0 auto 0 max(1.25rem, calc(50% - 38rem));
     width: min(40%, 34rem);
@@ -290,6 +291,23 @@ html:lang(bn) .moments .heading {
   }
   html:lang(bn) .moments .heading {
     font-size: clamp(2.2rem, min(3.5vw, 7svh), 3.4rem);
+  }
+}
+/* A phone held sideways. */
+@media (min-width: 40rem) and (max-height: 32rem) {
+  .hero {
+    padding-top: 4.75rem;
+  }
+  .hero h1 {
+    max-width: none;
+    font-size: clamp(2.25rem, 13svh, 4rem);
+  }
+  .hero h1 ~ * {
+    margin-top: 0.75rem;
+  }
+  .moments .heading,
+  html:lang(bn) .moments .heading {
+    font-size: clamp(1.6rem, 8svh, 2.5rem);
   }
 }
 .moments li,
@@ -343,29 +361,53 @@ html:lang(bn) .moments .heading {
   background: var(--color-emerald);
   color: #fff;
 }
+/* On phones and tablets a row to swipe, with the next screen looking in from the side. */
 .screens {
-  display: grid;
-  overflow: clip;
-  margin-top: 3rem;
+  --slide: min(76vw, 21rem);
+  position: relative;
+  display: flex;
+  margin: 2rem -1.25rem 0;
+  padding-inline: calc(50% + 1.25rem - var(--slide) / 2);
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
 }
 .screen {
-  grid-area: 1 / 1;
-  max-width: 24rem;
+  flex: none;
+  width: var(--slide);
+  scroll-snap-align: center;
+}
+.screen:focus-visible {
+  outline-offset: -4px;
 }
 .phone {
-  width: min(21rem, 74vw);
+  width: min(100% - 1rem, clamp(13rem, 29svh, 17rem));
   height: auto;
-  border-radius: 2.25rem;
-  border: 7px solid var(--color-ink);
-}
-.screen[data-side] {
-  visibility: hidden;
-  opacity: 0;
+  margin-inline: auto;
+  border-radius: 1.9rem;
+  border: 6px solid var(--color-ink);
 }
 @media (min-width: 64rem) {
-  .screen {
+  .screens {
     display: grid;
-    max-width: none;
+    margin: 3rem 0 0;
+    padding: 0;
+    overflow: clip;
+  }
+  .screen[data-side] {
+    visibility: hidden;
+    opacity: 0;
+  }
+  .phone {
+    width: 21rem;
+    border-radius: 2.25rem;
+    border-width: 7px;
+  }
+  .screen {
+    grid-area: 1 / 1;
+    width: auto;
+    display: grid;
     grid-template-columns: 21rem minmax(0, 32rem);
     align-items: center;
     gap: 6rem;
@@ -444,20 +486,37 @@ html:lang(bn) .moments .heading {
       background-color 0.3s,
       color 0.3s;
   }
-  .screen {
-    transition:
-      opacity 0.45s 0.08s,
-      transform 0.6s cubic-bezier(0.2, 0.7, 0.2, 1);
+  @media (min-width: 64rem) {
+    .screen {
+      transition:
+        opacity 0.45s 0.08s,
+        transform 0.6s cubic-bezier(0.2, 0.7, 0.2, 1);
+    }
+    .screen[data-side] {
+      transform: translateX(3.5rem) scale(0.96);
+      transition:
+        opacity 0.2s,
+        transform 0.6s cubic-bezier(0.2, 0.7, 0.2, 1),
+        visibility 0s 0.2s;
+    }
+    .screen[data-side="before"] {
+      transform: translateX(-3.5rem) scale(0.96);
+    }
   }
-  .screen[data-side] {
-    transform: translateX(3.5rem) scale(0.96);
-    transition:
-      opacity 0.2s,
-      transform 0.6s cubic-bezier(0.2, 0.7, 0.2, 1),
-      visibility 0s 0.2s;
-  }
-  .screen[data-side="before"] {
-    transform: translateX(-3.5rem) scale(0.96);
+  /* The screens grow to the middle and shrink from it under the finger. */
+  @media (max-width: 63.99rem) {
+    .screen > p {
+      transition: opacity 0.3s;
+    }
+    .screen[data-side] > p {
+      opacity: 0;
+    }
+    @supports (animation-timeline: view(inline)) {
+      .phone {
+        animation: passes linear both;
+        animation-timeline: view(inline);
+      }
+    }
   }
 
   .gate-level {
@@ -494,6 +553,17 @@ html:lang(bn) .moments .heading {
   to {
     transform: scale(14);
     visibility: hidden;
+  }
+}
+@keyframes passes {
+  0% {
+    transform: translateX(-16%) scale(0.84);
+  }
+  50% {
+    transform: none;
+  }
+  100% {
+    transform: translateX(16%) scale(0.84);
   }
 }
 @keyframes hill-rises {
