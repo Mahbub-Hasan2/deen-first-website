@@ -31,6 +31,8 @@ export const pageMetadata = (t: Content, page: { slug?: string; title: string; d
     title,
     description,
     applicationName: "Deen First",
+    // Proves to Google Search Console whose site this is. It is public, and has to stay.
+    verification: { google: "5vwxGlHAJGaXj7QZjHBNHbjWDfFZKLwmsRHaT3eKFcE" },
     alternates: { canonical: at(t.path), languages: { en: at("/"), bn: at("/bn"), "x-default": at("/") } },
     robots: { index: true, follow: true, "max-image-preview": "large", "max-snippet": -1 },
     openGraph: { type: "website", url: at(t.path), siteName: "Deen First", title, description, locale: t.locale, ...(images && { images }) },
