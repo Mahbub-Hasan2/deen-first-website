@@ -7,9 +7,8 @@ export const brand = { en: "Duljah", bn: "দুলজাহ", ar: "الدُّل
 /** The address of this website, and the only place to change it: links, share messages, metadata, sitemap and robots.txt follow. */
 export const siteUrl = process.env.NEXT_PUBLIC_SITE_URL ?? "https://duljah.vercel.app";
 
-// The two repositories on GitHub still have their old names.
-export const repo = "https://github.com/Mahbub-Hasan2/deen-first";
-export const siteRepo = "https://github.com/Mahbub-Hasan2/deen-first-website";
+export const repo = "https://github.com/Mahbub-Hasan2/duljah";
+export const siteRepo = "https://github.com/Mahbub-Hasan2/duljah-website";
 
 /** A page of the app's repository, always as it is on the main branch. */
 export const doc = (path: string) => `${repo}/blob/main/${path}`;
