@@ -1,7 +1,7 @@
 import Image, { type StaticImageData } from "next/image";
 import type { Content } from "@/content/en";
 import { topics, type Lang, type Topic } from "@/content/topics";
-import { repo, siteUrl, topicPath } from "@/lib/site";
+import { brand, repo, siteUrl, topicPath } from "@/lib/site";
 import { SiteFooter } from "./footer";
 import { SiteHeader } from "./hero";
 import { doorPath, GitHubMark, Land, Stars } from "./marks";
@@ -64,11 +64,11 @@ const jsonLd = (t: Content, topic: Topic) => {
   return {
     "@context": "https://schema.org",
     "@graph": [
-      { "@type": "WebPage", name: x.title, description: x.description, url, inLanguage: t.lang, isPartOf: { "@type": "WebSite", name: "Deen First", url: siteUrl } },
+      { "@type": "WebPage", name: x.title, description: x.description, url, inLanguage: t.lang, isPartOf: { "@type": "WebSite", name: brand.en, url: siteUrl } },
       {
         "@type": "BreadcrumbList",
         itemListElement: [
-          { "@type": "ListItem", position: 1, name: "Deen First", item: home },
+          { "@type": "ListItem", position: 1, name: brand[t.lang as Lang], item: home },
           { "@type": "ListItem", position: 2, name: x.name, item: url },
         ],
       },

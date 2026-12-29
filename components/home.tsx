@@ -2,7 +2,7 @@ import Image from "next/image";
 import type { Content } from "@/content/en";
 import { creators } from "@/content/creators";
 import { topics, type Lang } from "@/content/topics";
-import { doc, repo, siteUrl, topicPath } from "@/lib/site";
+import { brand, doc, repo, siteUrl, topicPath } from "@/lib/site";
 import { Day } from "./day";
 import { GateDemo } from "./gate-demo";
 import { Linked, SiteFooter } from "./footer";
@@ -18,10 +18,11 @@ const order = ["today", "quran", "prayer", "amal", "progress", "focus"] as const
 const jsonLd = (t: Content) => ({
   "@context": "https://schema.org",
   "@graph": [
-    { "@type": "WebSite", name: "Deen First", url: siteUrl, inLanguage: ["en", "bn"] },
+    { "@type": "WebSite", name: brand.en, alternateName: Object.values(brand).slice(1), url: siteUrl, inLanguage: ["en", "bn"] },
     {
       "@type": "MobileApplication",
-      name: "Deen First",
+      name: brand[t.lang as Lang],
+      alternateName: Object.values(brand).filter((name) => name !== brand[t.lang as Lang]),
       description: t.description,
       url: new URL(t.path, siteUrl).href,
       inLanguage: t.lang,
@@ -134,7 +135,7 @@ export function Home({ t }: { t: Content }) {
           </div>
           <div className="posts" aria-hidden="true">
             {["quran", "lock", "phone"].map((p) => (
-              <Image key={p} src={`/kit/deen-first-post-${p}${t.lang === "bn" ? "-bn" : ""}.jpg`} alt="" width={1080} height={1350} sizes="(min-width: 64rem) 20rem, 14rem" />
+              <Image key={p} src={`/kit/duljah-post-${p}${t.lang === "bn" ? "-bn" : ""}.jpg`} alt="" width={1080} height={1350} sizes="(min-width: 64rem) 20rem, 14rem" />
             ))}
           </div>
         </section>

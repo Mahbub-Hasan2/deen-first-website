@@ -1,5 +1,7 @@
 /** Shapes of the app: the door from design/SPEC.md and the icon from docs/brand. Artwork: CC BY-NC-SA 4.0. */
 
+import { brand } from "@/lib/site";
+
 /** The living door and the way of the day around it, on the app's canvas of 390 by 392 units. */
 export const wayPath = "M80 242V150.8C80 98.4 130.6 77.4 195 46C259.4 77.4 310 98.4 310 150.8V242";
 export const doorPath = "M96 328C87 328 80 321 80 312V150.8C80 98.4 130.6 77.4 195 46C259.4 77.4 310 98.4 310 150.8V312C310 321 303 328 294 328Z";
@@ -12,7 +14,7 @@ export function Wordmark({ light = false }: { light?: boolean }) {
         <path fill={light ? "#FFC24D" : "#FFB52E"} d="M32.5 31H43.5V77H32.5Z" />
         <path fill={light ? "#fff" : "#0A6B4F"} d="M48 31H52.5A23 23 0 0 1 52.5 77H48V66H52.5A12 12 0 0 0 52.5 42H48Z" />
       </svg>
-      <span>Deen First</span>
+      <span>{brand.en}</span>
     </span>
   );
 }

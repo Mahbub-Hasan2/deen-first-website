@@ -1,6 +1,6 @@
 @import "tailwindcss";
 
-/* Colours of the app: ui/theme/Color.kt in the Deen First repository. Gold stands only for light. */
+/* Colours of the app: ui/theme/Color.kt in the app's repository. Gold stands only for light. */
 @theme {
   --color-deep: #0b3b2e;
   --color-emerald: #0a6b4f;

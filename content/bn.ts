@@ -1,19 +1,20 @@
 import type { Content } from "./en";
 
-/** Religious and app words follow the app's own Bengali: res/values-bn/strings.xml in the Deen First repository. */
+/** Religious and app words follow the app's own Bengali: res/values-bn/strings.xml in the app's repository. */
 export const bn: Content = {
   lang: "bn",
   path: "/bn",
   locale: "bn_BD",
-  title: "Deen First: কুরআন, নামাজের সময় ও ইসলামিক অ্যাপ লক",
-  description: "কুরআন পড়তে চান, অথচ ফোন হাতে নিলেই সময় চলে যায়? Deen First আপনার জন্য। কুরআন, নামাজের সময়, তাসবিহ, কিবলা ও অ্যাপ লক একসাথে, ফ্রি ইসলামিক অ্যাপে।",
+  title: "দুলজাহ: নামাজ ও যিকির",
+  description: "কুরআন পড়তে চান, অথচ ফোন হাতে নিলেই সময় চলে যায়? দুলজাহ আপনার জন্য। কুরআন, নামাজের সময়, তাসবিহ, কিবলা ও অ্যাপ লক একসাথে, ফ্রি ইসলামিক অ্যাপে।",
   other: { lang: "en", href: "/", label: "English" },
   nav: {
     skip: "সরাসরি মূল লেখায় যান",
-    top: "Deen First, পাতার শুরুতে",
+    // As the logo is written, so that people who use voice control can say what they see.
+    top: "Duljah, পাতার শুরুতে",
     main: "প্রধান মেনু",
     footer: "নিচের মেনু",
-    github: "GitHub-এ Deen First",
+    github: "GitHub-এ দুলজাহ",
     about: "পরিচিতি",
     features: "ফিচার",
     openSource: "ওপেন সোর্স",
@@ -24,7 +25,7 @@ export const bn: Content = {
   hero: {
     /** Speaks to the people the app is for. The hard spaces keep the lines whole where it breaks. */
     title: "কুরআন পড়তে\u00a0চান,\nসময় চলে\u00a0যায়\u00a0ফোনে?",
-    text: "Deen First আপনার জন্যই। ফেসবুক, ইউটিউব খোলার আগে সে আলতো করে মনে করিয়ে দেয়, আজকের কুরআনটুকু এখনো আপনার অপেক্ষায়।",
+    text: "দুলজাহ আপনার জন্যই। ফেসবুক, ইউটিউব খোলার আগে সে আলতো করে মনে করিয়ে দেয়, আজকের কুরআনটুকু এখনো আপনার অপেক্ষায়।",
     button: "GitHub-এ দেখুন",
     status: "মুসলিমদের জন্য ফ্রি অ্যান্ড্রয়েড অ্যাপ। এখনো তৈরি হচ্ছে, স্টোরে আসেনি।",
   },
@@ -38,7 +39,7 @@ export const bn: Content = {
       ["ফোন ছাড়া আমার চলে না।", "শুধু চাই, আল্লাহর জন্য সময়টুকু সবার আগে থাকুক।"],
     ],
     answer: "তাহলে এই অ্যাপ আপনার জন্যই বানানো।",
-    text: "আপনার মনটা ঠিক জায়গাতেই আছে, দরকার শুধু পাশে একজন সঙ্গী। আজ দুই পৃষ্ঠা দিয়েই শুরু হোক। আপনি ঠিক করবেন কতটুকু, আর Deen First সেটুকু সব ব্যস্ততার আগে রাখবে।",
+    text: "আপনার মনটা ঠিক জায়গাতেই আছে, দরকার শুধু পাশে একজন সঙ্গী। আজ দুই পৃষ্ঠা দিয়েই শুরু হোক। আপনি ঠিক করবেন কতটুকু, আর দুলজাহ সেটুকু সব ব্যস্ততার আগে রাখবে।",
   },
   focus: {
     title: "হাত ফোনে যাওয়ার আগে, মনটা ফিরুক আল্লাহর দিকে",

@@ -140,7 +140,7 @@ export function CreatorsPage({ t }: { t: Content }) {
             {[1350, 1920].flatMap((height) =>
               posters.map((p, i) => {
                 const kind = height === 1350 ? "post" : "story";
-                const file = `/kit/deen-first-${kind}-${p}${end}.jpg`;
+                const file = `/kit/duljah-${kind}-${p}${end}.jpg`;
                 return (
                   <li key={file}>
                     <a href={file} download className="group block rounded-xl focus-visible:outline-emerald">
@@ -153,13 +153,13 @@ export function CreatorsPage({ t }: { t: Content }) {
             )}
           </ul>
           <div className="mt-12 flex flex-wrap items-center gap-3">
-            <a href={`/kit/deen-first-kit${end}.zip`} download className={solid}>
+            <a href={`/kit/duljah-kit${end}.zip`} download className={solid}>
               {c.kit.all}
             </a>
-            <a href="/kit/deen-first-logo.png" download className={quiet}>
+            <a href="/kit/duljah-logo.png" download className={quiet}>
               {c.kit.logo}
             </a>
-            <a href="/kit/deen-first-icon.png" download className={quiet}>
+            <a href="/kit/duljah-icon.png" download className={quiet}>
               {c.kit.icon}
             </a>
           </div>

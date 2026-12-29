@@ -1,6 +1,6 @@
 /**
  * One page for each thing people look for: /quran, /bn/quran and so on. Each says what the app does today, and
- * also what it does not do yet. Facts: docs/FEATURE_INVENTORY.md in the Deen First repository.
+ * also what it does not do yet. Facts: docs/FEATURE_INVENTORY.md in the app's repository.
  */
 type Text = {
   /** The name in the lists of links, with a line about it. */
@@ -26,7 +26,7 @@ export const topics: Topic[] = [
     en: {
       name: "Quran",
       line: "Arabic with English and Bengali translation, offline",
-      title: "Quran app with translation, offline and without ads | Deen First",
+      title: "Quran app with translation, offline and without ads | Duljah",
       description: "Read the Quran offline on Android: Tanzil’s Arabic text, Madinah Mushaf lines, English and Bengali translation, search, and a Khatm plan. Free, no ads.",
       heading: "The Quran, always open at your place",
       lead: "Read without internet and without ads. Come back after an hour or a week, and the Mushaf is open at the ayah where you stopped.",
@@ -47,7 +47,7 @@ export const topics: Topic[] = [
     bn: {
       name: "কুরআন শরিফ",
       line: "আরবি, বাংলা ও ইংরেজি অনুবাদসহ, অফলাইনে",
-      title: "কুরআন শরিফ অ্যাপ: বাংলা অনুবাদসহ, অফলাইন ও বিজ্ঞাপনমুক্ত | Deen First",
+      title: "কুরআন শরিফ অ্যাপ: বাংলা অনুবাদসহ, অফলাইন ও বিজ্ঞাপনমুক্ত | দুলজাহ",
       description: "অফলাইনে কুরআন শরিফ পড়ুন বাংলা অনুবাদসহ। Tanzil-এর আরবি পাঠ, মদিনা মুসহাফের লাইন, সূরা খোঁজা ও খতমের পরিকল্পনা। ফ্রি অ্যান্ড্রয়েড অ্যাপ, বিজ্ঞাপন নেই।",
       heading: "কুরআন শরিফ, আপনার থামার জায়গাতেই খোলা",
       lead: "ইন্টারনেট ছাড়া, বিজ্ঞাপন ছাড়া পড়ুন। এক ঘণ্টা পরে ফিরুন বা এক সপ্তাহ পরে, মুসহাফ খোলা থাকবে ঠিক সেই আয়াতে।",
@@ -72,7 +72,7 @@ export const topics: Topic[] = [
     en: {
       name: "App lock",
       line: "Quran and Amal before Facebook and YouTube",
-      title: "Islamic app lock: Quran before Facebook and YouTube | Deen First",
+      title: "Islamic app lock: Quran before Facebook and YouTube | Duljah",
       description: "An app lock for Muslims. The apps that take your time wait until today’s Quran and Amal are done. Three modes, focus times and daily limits. Free, no ads.",
       heading: "An app lock that puts the Quran first",
       lead: "Choose the apps that take your time. When you open one, today’s goal stands in front of it, with one button to begin.",
@@ -93,7 +93,7 @@ export const topics: Topic[] = [
     bn: {
       name: "অ্যাপ লক",
       line: "ফেসবুক, ইউটিউবের আগে কুরআন ও আমল",
-      title: "ইসলামিক অ্যাপ লক: ফেসবুক, ইউটিউবের আগে কুরআন | Deen First",
+      title: "ইসলামিক অ্যাপ লক: ফেসবুক, ইউটিউবের আগে কুরআন | দুলজাহ",
       description: "মুসলিমদের জন্য অ্যাপ লক। আজকের কুরআন ও আমল শেষ না হওয়া পর্যন্ত ফেসবুক, ইউটিউবের মতো অ্যাপ অপেক্ষা করে। তিনটি মোড, ফোকাস সময়, দৈনিক সীমা। ফ্রি।",
       heading: "যে অ্যাপ লক কুরআনকে আগে রাখে",
       lead: "যে অ্যাপগুলো আপনার সময় নিয়ে নেয়, সেগুলো বেছে নিন। খুলতে গেলেই সামনে আসবে আজকের লক্ষ্য, আর শুরু করার একটাই বোতাম।",
@@ -118,7 +118,7 @@ export const topics: Topic[] = [
     en: {
       name: "Prayer times and Adhan",
       line: "Five prayers, reminders and your own Adhan",
-      title: "Prayer times app with Adhan reminders, offline | Deen First",
+      title: "Prayer times app with Adhan reminders, offline | Duljah",
       description: "Prayer times for your city, calculated offline with the method your country uses. Reminders, your own Adhan recording, Hanafi Asr and a widget. Free.",
       heading: "Prayer times and Adhan, wherever you are",
       lead: "See which prayer is next and how much time is left. The times are worked out on your phone, even without internet.",
@@ -139,7 +139,7 @@ export const topics: Topic[] = [
     bn: {
       name: "নামাজের সময় ও আজান",
       line: "পাঁচ ওয়াক্তের সময়, রিমাইন্ডার ও নিজের আজান",
-      title: "নামাজের সময়সূচি ও আজান অ্যাপ, অফলাইনে | Deen First",
+      title: "নামাজের সময়সূচি ও আজান অ্যাপ, অফলাইনে | দুলজাহ",
       description: "আপনার শহরের পাঁচ ওয়াক্ত নামাজের সময়সূচি, ইন্টারনেট ছাড়াই। ওয়াক্ত হলে রিমাইন্ডার, নিজের পছন্দের আজান, হানাফি আসর ও হোম স্ক্রিন উইজেট। ফ্রি অ্যাপ।",
       heading: "নামাজের সময় ও আজান, যেখানেই থাকুন",
       lead: "পরের নামাজ কখন, হাতে আর কত সময়, এক নজরেই দেখুন। সময়ের হিসাব হয় আপনার ফোনেই, ইন্টারনেট ছাড়াও।",
@@ -164,7 +164,7 @@ export const topics: Topic[] = [
     en: {
       name: "Dua and Adhkar",
       line: "Duas from the Quran, with their translation",
-      title: "Dua and Adhkar app: duas from the Quran with translation | Deen First",
+      title: "Dua and Adhkar app: duas from the Quran with translation | Duljah",
       description: "Duas from the Quran with Arabic, translation and their exact place, for morning, evening and night. Offline, free and without ads, in English and Bengali.",
       heading: "Duas from the Quran, for morning and night",
       lead: "When you look for words to turn to Allah with, they are here: in Arabic, with their translation and their place in the Quran.",
@@ -185,7 +185,7 @@ export const topics: Topic[] = [
     bn: {
       name: "দোয়া ও আজকার",
       line: "কুরআনের দোয়া, বাংলা অনুবাদসহ",
-      title: "দোয়া ও আজকার অ্যাপ: কুরআনের দোয়া বাংলা অর্থসহ | Deen First",
+      title: "দোয়া ও আজকার অ্যাপ: কুরআনের দোয়া বাংলা অর্থসহ | দুলজাহ",
       description: "কুরআনের দোয়া আরবি ও বাংলা অর্থসহ, কোন সূরার কোন আয়াত তা-ও লেখা। সকাল, সন্ধ্যা ও রাতের জন্য আলাদা অংশ। অফলাইনে চলে, ফ্রি, বিজ্ঞাপন নেই।",
       heading: "কুরআনের দোয়া, সকাল থেকে রাত",
       lead: "আল্লাহর কাছে চাওয়ার ভাষা খুঁজছেন? কুরআনের দোয়াগুলো এখানে একসাথে আছে, আরবি, বাংলা অর্থ আর আয়াতের ঠিকানাসহ।",
@@ -210,7 +210,7 @@ export const topics: Topic[] = [
     en: {
       name: "Tasbih counter",
       line: "Count Dhikr without looking at the screen",
-      title: "Tasbih counter and daily Dhikr app, free and offline | Deen First",
+      title: "Tasbih counter and daily Dhikr app, free and offline | Duljah",
       description: "A digital Tasbih you can use without looking: tap anywhere, feel a light vibration at 33 and 100. Keep Istighfar, Durood and your own Amal. Free, no ads.",
       heading: "A Tasbih you can count on without looking",
       lead: "Tap anywhere on the screen and keep your heart with the words. A light touch tells you when you reach 33 or 100.",
@@ -230,7 +230,7 @@ export const topics: Topic[] = [
     bn: {
       name: "তাসবিহ কাউন্টার",
       line: "পর্দায় না তাকিয়েই যিকির গোনা",
-      title: "ডিজিটাল তাসবিহ কাউন্টার ও যিকির অ্যাপ, ফ্রি | Deen First",
+      title: "ডিজিটাল তাসবিহ কাউন্টার ও যিকির অ্যাপ, ফ্রি | দুলজাহ",
       description: "না তাকিয়েও গোনা যায় এমন ডিজিটাল তাসবিহ। পর্দার যেকোনো জায়গায় চাপ দিন, ৩৩ ও ১০০-তে হালকা কম্পন। ইস্তিগফার, দরুদ ও নিজের আমলের তালিকা। ফ্রি, অফলাইন।",
       heading: "যে তাসবিহ না তাকিয়েও গোনা যায়",
       lead: "পর্দার যেকোনো জায়গায় চাপ দিন, মনটা থাকুক যিকিরে। ৩৩ বা ১০০ হলে হাতেই টের পাবেন হালকা একটা কম্পন।",
@@ -254,7 +254,7 @@ export const topics: Topic[] = [
     en: {
       name: "Qibla compass",
       line: "The direction of the Kaaba, offline",
-      title: "Qibla compass that works offline, free and without ads | Deen First",
+      title: "Qibla compass that works offline, free and without ads | Duljah",
       description: "Find the Qibla without internet. A compass that shows how far to turn, warns you when metal disturbs it, and lets you check with a map and the sun. Free app.",
       heading: "Find the Qibla, wherever you pray",
       lead: "In a new city or at a friend’s house, the compass shows how far to turn, even without internet.",
@@ -274,7 +274,7 @@ export const topics: Topic[] = [
     bn: {
       name: "কিবলা কম্পাস",
       line: "কাবার দিক, ইন্টারনেট ছাড়াই",
-      title: "কিবলা কম্পাস অ্যাপ: ইন্টারনেট ছাড়াই কিবলার দিক | Deen First",
+      title: "কিবলা কম্পাস অ্যাপ: ইন্টারনেট ছাড়াই কিবলার দিক | দুলজাহ",
       description: "ইন্টারনেট ছাড়াই কিবলার দিক জানুন। কতটুকু ঘুরতে হবে দেখায়, কম্পাসে সমস্যা হলে জানিয়ে দেয়, মানচিত্র ও সূর্য দিয়েও মিলিয়ে নেওয়া যায়। ফ্রি, বিজ্ঞাপন নেই।",
       heading: "যেখানেই নামাজে দাঁড়ান, কিবলা চিনে নিন",
       lead: "নতুন শহরে হোক বা বন্ধুর বাসায়, কোন দিকে কতটুকু ঘুরবেন কম্পাসই দেখিয়ে দেবে। ইন্টারনেট ছাড়াও।",
@@ -298,7 +298,7 @@ export const topics: Topic[] = [
     en: {
       name: "Ramadan and Hijri calendar",
       line: "Suhoor, Iftar, fasts and Hijri dates",
-      title: "Ramadan app: Suhoor and Iftar times, Hijri calendar | Deen First",
+      title: "Ramadan app: Suhoor and Iftar times, Hijri calendar | Duljah",
       description: "Suhoor and Iftar times for your city, a countdown to Iftar, the timetable of the whole month, a private fasting record and a Hijri calendar. Free, offline.",
       heading: "Ramadan, from the first Suhoor to the last Iftar",
       lead: "How long until Iftar? When does Suhoor end? One glance, and you can go back to your family, your Quran and your Dua.",
@@ -318,7 +318,7 @@ export const topics: Topic[] = [
     bn: {
       name: "রমজান ও হিজরি ক্যালেন্ডার",
       line: "সেহরি, ইফতার, রোজা ও আরবি তারিখ",
-      title: "রমজানের সময়সূচি: সেহরি, ইফতার ও হিজরি ক্যালেন্ডার | Deen First",
+      title: "রমজানের সময়সূচি: সেহরি, ইফতার ও হিজরি ক্যালেন্ডার | দুলজাহ",
       description: "আপনার শহরের সেহরি ও ইফতারের সময়সূচি, ইফতারের আর কত বাকি, পুরো রমজানের ক্যালেন্ডার, রোজার হিসাব ও আজকের আরবি তারিখ। ফ্রি অ্যাপ, অফলাইনে চলে।",
       heading: "প্রথম সেহরি থেকে শেষ ইফতার, আপনার পাশে",
       lead: "ইফতারের আর কত বাকি? সেহরির শেষ সময় কখন? এক নজর দেখে নিন, তারপর ফিরে যান পরিবার, কুরআন আর দোয়ার কাছে।",

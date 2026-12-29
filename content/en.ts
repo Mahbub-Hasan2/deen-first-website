@@ -2,16 +2,16 @@ export const en = {
   lang: "en",
   path: "/",
   locale: "en",
-  title: "Deen First: Quran, prayer times and Islamic app lock",
-  description: "You want to read Quran, but your phone takes the time? Deen First is for you. Quran, prayer times, Tasbih, Qibla and an app lock in one free Android app. No ads.",
+  title: "Duljah: Prayer & Dhikr",
+  description: "You want to read Quran, but your phone takes the time? Duljah is for you. Quran, prayer times, Tasbih, Qibla and an app lock in one free Android app. No ads.",
   /** The other language, named in its own words. */
   other: { lang: "bn", href: "/bn", label: "বাংলা" },
   nav: {
     skip: "Skip to the content",
-    top: "Deen First, top of the page",
+    top: "Duljah, top of the page",
     main: "Main",
     footer: "Footer",
-    github: "Deen First on GitHub",
+    github: "Duljah on GitHub",
     about: "About",
     features: "Features",
     openSource: "Open source",
@@ -22,7 +22,7 @@ export const en = {
   hero: {
     /** Speaks to the people the app is for. The hard spaces keep the lines whole where it breaks. */
     title: "You want to read\u00a0Quran.\nYour phone takes\u00a0over.",
-    text: "Deen First is made for you. Before Facebook or YouTube opens, it gently reminds you that today’s Quran is still waiting.",
+    text: "Duljah is made for you. Before Facebook or YouTube opens, it gently reminds you that today’s Quran is still waiting.",
     button: "View it on GitHub",
     status: "A free Android app for Muslims. Still being built, not in the stores yet.",
   },
@@ -36,7 +36,7 @@ export const en = {
       ["I can’t do without my phone.", "I only want the time for Allah to come first."],
     ],
     answer: "Then this app was made for you.",
-    text: "Your heart is already in the right place. What helps is a companion. Let it begin today with two pages. You decide how much, and Deen First puts it ahead of everything that keeps you busy.",
+    text: "Your heart is already in the right place. What helps is a companion. Let it begin today with two pages. You decide how much, and Duljah puts it ahead of everything that keeps you busy.",
   },
   focus: {
     title: "Before your hand finds the phone, let your heart find its way back",

@@ -1,6 +1,6 @@
-# Deen First website
+# Duljah website
 
-The official website of [Deen First](https://github.com/Mahbub-Hasan2/deen-first), a free, open-source Android app that puts your own Quran and Amal goals for the day before the apps you chose.
+The official website of [Duljah](https://github.com/Mahbub-Hasan2/deen-first), a free, open-source Android app that puts your own Quran and Amal goals for the day before the apps you chose.
 
 This repository holds only the website. The app has its own repository.
 
@@ -34,7 +34,7 @@ Built with Next.js (App Router), TypeScript and Tailwind CSS. There are no other
 | `components/gate-demo.tsx` | The door that fills with light as goals are ticked |
 | `components/screens.tsx` | The app's screens in a row to swipe, under its round tabs |
 | `components/marks.tsx` | Door, hills, stars and logo, with the shapes of the app's `design/SPEC.md` |
-| `lib/site.ts` | Links and metadata |
+| `lib/site.ts` | The name in each language, the address of the site, links and metadata |
 | `app/sitemap.ts` | All pages in both languages, for search engines |
 | `public/kit/` | Posters, logo and ZIP files for creators. Draw them again when a heading or a screen changes |
 | `public/share/` | The share pictures of the topic pages. Draw them again when a heading or a screen changes |
@@ -62,11 +62,11 @@ Built with Next.js (App Router), TypeScript and Tailwind CSS. There are no other
 
 ## Deployment
 
-Made for Vercel without any settings. Set `NEXT_PUBLIC_SITE_URL` (for example `https://example.org`) only when the site gets its own domain; otherwise the Vercel production address is used.
+Made for Vercel without any settings. When the address of the site changes, change `siteUrl` in `lib/site.ts`; everything follows it but the address drawn on the posters in `public/kit/` and the link under Licences below. `NEXT_PUBLIC_SITE_URL`, when set, takes its place.
 
 ## Licences
 
 - Code: GPL-3.0-or-later, see [LICENSE](LICENSE).
-- Logo, artwork and screens: CC BY-NC-SA 4.0. In content about Deen First they may also be used where that content earns money; the exact permission is on the [page for creators](https://deen-first.vercel.app/share). The name and the logo identify the official project, see the app's [TRADEMARK.md](https://github.com/Mahbub-Hasan2/deen-first/blob/main/TRADEMARK.md).
+- Logo, artwork and screens: CC BY-NC-SA 4.0. In content about Duljah they may also be used where that content earns money; the exact permission is on the [page for creators](https://deen-first.vercel.app/share). The name and the logo identify the official project, see the app's [TRADEMARK.md](https://github.com/Mahbub-Hasan2/deen-first/blob/main/TRADEMARK.md).
 - Anek Latin and Anek Bangla: SIL Open Font License 1.1, see [licenses/Anek-OFL.txt](licenses/Anek-OFL.txt). The files are reduced: the Bengali page has all Bengali letters, the English page only those it needs, such as its language link.
 - Quran text in the screens: [Tanzil Project](https://tanzil.net).
