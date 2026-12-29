@@ -24,12 +24,12 @@ export const sections = ({ nav, path }: Content, home = true) =>
 /** The address of a topic page below the home page of its language. */
 export const topicPath = (home: string, slug: string) => `${home === "/" ? "" : home}/${slug}`;
 
-export const pageMetadata = (t: Content, page: { slug?: string; title: string; description: string } = t): Metadata => {
+export const pageMetadata = (t: Content, page: { slug?: string; picture?: string; title: string; description: string } = t): Metadata => {
   const at = (home: string) => (page.slug ? topicPath(home, page.slug) : home);
   const { title, description } = page;
   const name = brand[t.lang as "en" | "bn"];
-  // The home pages have theirs beside them, as `opengraph-image.png`.
-  const images = page.slug && [{ url: `/share/${page.slug}${t.lang === "bn" ? "-bn" : ""}.jpg`, width: 1200, height: 630, alt: page.title }];
+  // The home pages have theirs beside them, as `opengraph-image.png`. `picture`: the page whose picture this one borrows.
+  const images = page.slug && [{ url: `/share/${page.picture ?? page.slug}${t.lang === "bn" ? "-bn" : ""}.jpg`, width: 1200, height: 630, alt: page.title }];
   return {
     metadataBase: new URL(siteUrl),
     title,

@@ -84,7 +84,7 @@ export const creators: Record<Lang, Creators> = {
         { q: "“My channel is small.”", a: "That is fine. The people who follow you know you, and a word from someone they know counts for a lot." },
         { q: "“I don’t want to show my face.”", a: "You don’t have to. Your voice over the screenshots is enough, or just a poster with a caption." },
         { q: "“Will I be paid?”", a: "No. The app earns nothing, so we cannot pay, and we would rather say so now. If you help, it is because you believe in it." },
-        { q: "“The app isn’t out yet. Why now?”", a: "Because the question already matters: how much of our day does the phone take? You can speak about that today. Or prepare your video now and publish it when the app is out." },
+        { q: "“It isn’t in the Play Store yet. Why now?”", a: "Because the question already matters: how much of our day does the phone take? You can speak about that today. Or prepare your video now and publish it when the app is in the store." },
       ],
     },
     scripts: {
@@ -107,7 +107,7 @@ export const creators: Record<Lang, Creators> = {
         { name: "My screen time, honestly", text: "Show your own screen time of last week. Then ask how much of it could have been Quran." },
         { name: "One question on the street", text: "“Which app do you open first in the morning?” Let people answer, without making anyone feel small." },
         { name: "Two pages take this long", text: "Read two pages with a clock running. Many will be surprised how little time it is." },
-        { name: "Seven days, Quran before Facebook", text: "Try it yourself for a week and tell what happened, the hard days too. You can start without the app, and do it again with the app when it is out." },
+        { name: "Seven days, Quran before Facebook", text: "Try it yourself for a week and tell what happened, the hard days too. You can start without the app, and do it again with the app when you have it." },
       ],
     },
     kit: {
@@ -136,7 +136,7 @@ export const creators: Record<Lang, Creators> = {
       ],
       asksTitle: "Three small requests",
       asks: [
-        "Say only what the app really does. There is no built-in Adhan recording, no Quran audio and no adhkar from the hadith yet.",
+        "Say only what the app really does. There is no Quran audio and no adhkar from the hadith yet.",
         "Say what you truly think. If something is not good, say that too. It helps us make it better.",
         "Please don’t promise a reward in the name of the app, and don’t shame anyone. A gentle reminder reaches further.",
       ],
@@ -206,7 +206,7 @@ export const creators: Record<Lang, Creators> = {
         { q: "“আমার চ্যানেল তো ছোট”", a: "তাতে কী! যাঁরা আপনাকে দেখেন, তাঁরা আপনাকে চেনেন। আর চেনা মানুষের একটা কথার দাম অনেক।" },
         { q: "“ক্যামেরার সামনে আসতে চাই না”", a: "আসতে হবে না। স্ক্রিনশটের ওপর আপনার কণ্ঠই যথেষ্ট, অথবা শুধু একটা পোস্টার আর ক্যাপশন।" },
         { q: "“এর জন্য কি টাকা পাব?”", a: "না। অ্যাপটা থেকে কোনো আয় নেই, তাই আমরা টাকা দিতে পারি না। কথাটা আগেই বলে রাখা ভালো। পাশে থাকলে থাকবেন মন থেকে।" },
-        { q: "“অ্যাপ তো এখনো আসেনি, এখন কেন?”", a: "কারণ প্রশ্নটা আজকেরই: আমাদের দিনের কতটুকু ফোনে চলে যায়? এ নিয়ে আজই বলা যায়। চাইলে ভিডিওটা এখন বানিয়ে রাখুন, অ্যাপ এলে প্রকাশ করবেন।" },
+        { q: "“অ্যাপ তো প্লে স্টোরে আসেনি, এখন কেন?”", a: "কারণ প্রশ্নটা আজকেরই: আমাদের দিনের কতটুকু ফোনে চলে যায়? এ নিয়ে আজই বলা যায়। চাইলে ভিডিওটা এখন বানিয়ে রাখুন, স্টোরে এলে প্রকাশ করবেন।" },
       ],
     },
     scripts: {
@@ -229,7 +229,7 @@ export const creators: Record<Lang, Creators> = {
         { name: "আমার স্ক্রিন টাইম, খোলাখুলি", text: "গত সপ্তাহের নিজের স্ক্রিন টাইম দেখান। তারপর প্রশ্ন করুন, এর কতটুকু কুরআনের হতে পারত?" },
         { name: "রাস্তায় একটাই প্রশ্ন", text: "“সকালে উঠে প্রথমে কোন অ্যাপ খোলেন?” মানুষকে বলতে দিন, কাউকে ছোট না করে।" },
         { name: "দুই পৃষ্ঠা পড়তে কতক্ষণ লাগে?", text: "ঘড়ি চালিয়ে দুই পৃষ্ঠা পড়ুন। এত কম সময় লাগে দেখে অনেকেই অবাক হবেন।" },
-        { name: "৭ দিন, ফেসবুকের আগে কুরআন", text: "নিজে এক সপ্তাহ চেষ্টা করে কী হলো বলুন, কঠিন দিনগুলোর কথাও। অ্যাপ ছাড়াই এখন শুরু করা যায়, অ্যাপ এলে আবার অ্যাপ নিয়ে করবেন।" },
+        { name: "৭ দিন, ফেসবুকের আগে কুরআন", text: "নিজে এক সপ্তাহ চেষ্টা করে কী হলো বলুন, কঠিন দিনগুলোর কথাও। অ্যাপ ছাড়াই এখন শুরু করা যায়, অ্যাপ হাতে পেলে আবার অ্যাপ নিয়ে করবেন।" },
       ],
     },
     kit: {
@@ -258,7 +258,7 @@ export const creators: Record<Lang, Creators> = {
       ],
       asksTitle: "ছোট তিনটি অনুরোধ",
       asks: [
-        "অ্যাপ যা করে, শুধু সেটাই বলুন। অ্যাপে এখনো আজানের রেকর্ডিং, কুরআনের অডিও ও হাদিসের আজকার নেই।",
+        "অ্যাপ যা করে, শুধু সেটাই বলুন। অ্যাপে এখনো কুরআনের অডিও ও হাদিসের আজকার নেই।",
         "মন থেকে যা মনে হয়, তা-ই বলুন। কিছু ভালো না লাগলে সেটাও। তাতে অ্যাপটা আরও ভালো হবে।",
         "অ্যাপের নামে সওয়াবের প্রতিশ্রুতি দেবেন না, কাউকে লজ্জাও দেবেন না। নরম কথা অনেক দূর যায়।",
       ],

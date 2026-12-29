@@ -25,6 +25,7 @@ Built with Next.js (App Router), TypeScript and Tailwind CSS. There are no other
 | `content/en.ts`, `content/bn.ts` | All the text, one file per language |
 | `content/topics.ts` | A page for each thing people search for, such as `/quran` and `/bn/quran`: texts in both languages, titles and descriptions for search results |
 | `content/creators.ts` | The page for people who make videos and posts, `/share` and `/bn/share`: scripts, captions, and the permission to use the pictures |
+| `content/download.ts`, `content/privacy.ts` | The pages `/download` and `/privacy`, and the same below `/bn` |
 | `app/(en)/`, `app/(bn)/bn/` | The two addresses, `/` and `/bn`, each with its own language, font and share image |
 | `components/home.tsx` | The page both languages share |
 | `components/day.tsx` | What the app does, beside its living door: choosing a moment moves the day in the door |
@@ -51,10 +52,11 @@ Built with Next.js (App Router), TypeScript and Tailwind CSS. There are no other
 ## Rules for the content
 
 - Say only what the app does today. The app's repository is the source of truth, above all its `PRIVACY.md`.
-- The app is not published yet, so there is no download button or store badge. When it is, add the link in `components/hero.tsx`.
+- The download button follows the app's releases by itself: `lib/release.ts` asks GitHub for the newest `release.json`. Before the first release the pages say that the app is not ready yet. When the app is in a store, change the texts in `content/download.ts` and add the link.
+- `content/privacy.ts` is the app's `PRIVACY.md`, word for word. Google Play links to this page, so change both together.
 - No analytics, cookies, trackers or files from other servers.
 - Speak as a friend would: a moment people know first, then what the app does in it, in everyday words. The day section follows the hours from Fajr to night.
-- A topic page also says what the app does not have yet, such as a bundled Adhan or the adhkar from the hadith. Nobody should come for something that is not there.
+- A topic page also says what the app does not have yet, such as Quran audio or the adhkar from the hadith. Nobody should come for something that is not there.
 - No religious teaching, reward or hadith without a source and a scholar's review.
 - No Quran text as decoration, and no guilt, scores or urgency in the wording.
 - Change both languages together; the types make sure that no text is missing. The Bengali follows the words of the app's own `values-bn/strings.xml`.

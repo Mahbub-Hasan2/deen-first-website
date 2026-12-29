@@ -127,11 +127,11 @@ export const topics: Topic[] = [
       items: [
         { name: "The method of your country", text: "It is already chosen when you pick your city. There are 19 methods, the Hanafi and the standard rule for Asr, and you can correct each time to match your mosque." },
         { name: "Reminders", text: "At the time of prayer, and some minutes before if you like. Quiet hours keep the night silent." },
-        { name: "Your own Adhan", text: "Add a recording you love and it plays at prayer times, with another one for Fajr if you wish. It stays silent when your phone is on silent or you are in a call." },
+        { name: "The Adhan you love", text: "The app brings one along, and you can add your own recording, with another one for Fajr if you wish. It stays silent when your phone is on silent or you are in a call." },
         { name: "Widget and record", text: "The next prayer on your home screen. And if you like, a private record of your five prayers that only you fill in." },
       ],
       questions: [
-        { q: "Is there an Adhan in the app?", a: "Not yet. We only add a recording when its owner clearly allows it. Until then you can add an audio file from your phone, up to 15 minutes long." },
+        { q: "Is there an Adhan in the app?", a: "Yes, one, called by Aaqib Azeez. It lacks the added words of Fajr, so by itself it does not sound at Fajr. For Fajr, or for all prayers, you can add an audio file from your phone, up to 15 minutes long." },
         { q: "Why do the times differ from my mosque?", a: "Mosques use different methods and sometimes add a few minutes. Choose another method or correct a single prayer. If your mosque gives other times, follow your mosque." },
         { q: "Does it need my location?", a: "No. You can choose your city from a list. If you prefer, the app reads your approximate place once." },
       ],
@@ -148,11 +148,11 @@ export const topics: Topic[] = [
       items: [
         { name: "আপনার দেশের নিয়মে", text: "শহর বাছলেই প্রচলিত পদ্ধতি নিজে থেকে ঠিক হয়ে যায়। ১৯টি পদ্ধতি আছে, আসরের জন্য হানাফি নিয়মও। মসজিদের সাথে মেলাতে প্রতিটি সময় ঠিক করে নেওয়া যায়।" },
         { name: "সময়মতো রিমাইন্ডার", text: "ওয়াক্ত হলে মনে করিয়ে দেয়, চাইলে কয়েক মিনিট আগেও। রাতে নীরব রাখার ব্যবস্থাও আছে।" },
-        { name: "নিজের পছন্দের আজান", text: "ভালো লাগে এমন একটি আজানের রেকর্ডিং যোগ করুন, নামাজের সময় সেটাই বাজবে। ফজরের জন্য আলাদাও রাখা যায়। ফোন সাইলেন্টে বা কলে থাকলে বাজে না।" },
+        { name: "পছন্দের আজান", text: "অ্যাপে একটি আজান দেওয়া আছে, চাইলে নিজের পছন্দের রেকর্ডিংও যোগ করতে পারেন। ফজরের জন্য আলাদাও রাখা যায়। ফোন সাইলেন্টে বা কলে থাকলে বাজে না।" },
         { name: "উইজেট ও নামাজের হিসাব", text: "হোম স্ক্রিনেই পরের নামাজ। চাইলে পাঁচ ওয়াক্তের একটা ব্যক্তিগত হিসাব রাখুন, যা শুধু আপনিই লেখেন আর আপনিই দেখেন।" },
       ],
       questions: [
-        { q: "অ্যাপে কি আজান দেওয়া আছে?", a: "এখনো নেই। মালিকের স্পষ্ট অনুমতি থাকলে তবেই আমরা কোনো রেকর্ডিং যোগ করি। ততদিন ফোন থেকে নিজের পছন্দের অডিও ফাইল যোগ করতে পারেন, ১৫ মিনিট পর্যন্ত।" },
+        { q: "অ্যাপে কি আজান দেওয়া আছে?", a: "হ্যাঁ, একটি আছে, দিয়েছেন আকিব আজিজ (Aaqib Azeez)। এতে ফজরের বাড়তি বাক্যটি নেই, তাই ফজরে এটি নিজে থেকে বাজে না। ফজর বা সব নামাজের জন্য ফোন থেকে নিজের পছন্দের অডিও ফাইল যোগ করতে পারেন, ১৫ মিনিট পর্যন্ত।" },
         { q: "মসজিদের সময়ের সাথে মেলে না কেন?", a: "সব মসজিদে এক পদ্ধতি চলে না, অনেক সময় কয়েক মিনিট যোগ করা হয়। পদ্ধতি বদলে নিন বা কোনো একটি নামাজের সময় ঠিক করে নিন। মসজিদ অন্য সময় দিলে মসজিদের সময়ই মানুন।" },
         { q: "লোকেশন চালু রাখতে হবে?", a: "না। তালিকা থেকে শহর বেছে নিলেই হয়। চাইলে অ্যাপ একবার আপনার আনুমানিক জায়গা দেখে নিতে পারে।" },
       ],

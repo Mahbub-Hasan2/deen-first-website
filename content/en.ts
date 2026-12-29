@@ -153,7 +153,6 @@ export const en = {
     ],
     /** Text in [brackets] becomes the link to the privacy policy. */
     internet: "One more thing, plainly said. The app works without internet. When there is a connection, it reads just two public files to keep Hijri dates and prayer times correct: one from this project on GitHub, and Google’s holiday calendar of your country. You can turn that off. The [privacy policy] says what each of them can see.",
-    privacyPath: "PRIVACY.md",
   },
   source: {
     title: "This app belongs to all of us",

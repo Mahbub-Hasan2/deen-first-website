@@ -1,10 +1,11 @@
 import Image, { type StaticImageData } from "next/image";
 import type { Content } from "@/content/en";
 import { topics, type Lang, type Topic } from "@/content/topics";
-import { brand, repo, siteUrl, topicPath } from "@/lib/site";
+import { brand, siteUrl, topicPath } from "@/lib/site";
 import { SiteFooter } from "./footer";
+import { GetApp } from "./get-app";
 import { SiteHeader } from "./hero";
-import { doorPath, GitHubMark, Land, Stars } from "./marks";
+import { doorPath, Land, Stars } from "./marks";
 import { images } from "./screens/index";
 
 /** What waits behind each door, on a canvas of 24 by 24. */
@@ -122,11 +123,7 @@ export function TopicPage({ t, topic }: { t: Content; topic: Topic }) {
 
       <main>
         <PageHero title={x.heading} lead={x.lead} image={images[t.lang as Lang][topic.screen]} alt={x.alt}>
-          <a href={repo} className="mt-7 inline-flex items-center gap-3 rounded-full bg-white px-6 py-3.5 font-semibold text-deep transition hover:bg-glow active:scale-[0.97] focus-visible:outline-white">
-            <GitHubMark className="size-5" />
-            {t.hero.button}
-          </a>
-          <p className="mt-3 text-base">{t.hero.status}</p>
+          <GetApp t={t} />
         </PageHero>
 
         <section id="more" className="wrap py-20 sm:py-32">
