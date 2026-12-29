@@ -8,6 +8,16 @@ const nextConfig: NextConfig = {
       "*.css": { loaders: ["@tailwindcss/turbopack"], as: "*.css" },
     },
   },
+  /** The addresses the site had under its old name lead to the new one. Google's check of who owns them still gets its answer there. */
+  async redirects() {
+    return ["deen-first.vercel.app", "deen-first-website.vercel.app"].map((value) => ({
+      source: "/:path*",
+      has: [{ type: "host" as const, value }],
+      missing: [{ type: "header" as const, key: "user-agent", value: ".*Google-Site-Verification.*" }],
+      destination: "https://duljah.vercel.app/:path*",
+      permanent: true,
+    }));
+  },
   async headers() {
     return [
       {

@@ -171,7 +171,7 @@ export const en = {
   footer: {
     /** The last words of the page: a wish, not a teaching. */
     wish: "May Allah accept our small efforts. Ameen.",
-    text: "With you as you try to put your Deen first, every day. Free for everyone.",
+    text: "With you every day, as you try to give your Deen its place. Free for everyone.",
     /** Text in [brackets] becomes a link: first Tanzil, then the source of this site. */
     note: "© 2026 Munir Uddin Mahbub and contributors. Quran text from [Tanzil]. This page uses no cookies or trackers, and [its source is open] too.",
   },

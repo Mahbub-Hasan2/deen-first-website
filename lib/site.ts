@@ -5,7 +5,7 @@ import type { Content } from "@/content/en";
 export const brand = { en: "Duljah", bn: "দুলজাহ", ar: "الدُّلجة", ru: "Дульджа" };
 
 /** The address of this website, and the only place to change it: links, share messages, metadata, sitemap and robots.txt follow. */
-export const siteUrl = process.env.NEXT_PUBLIC_SITE_URL ?? "https://deen-first.vercel.app";
+export const siteUrl = process.env.NEXT_PUBLIC_SITE_URL ?? "https://duljah.vercel.app";
 
 // The two repositories on GitHub still have their old names.
 export const repo = "https://github.com/Mahbub-Hasan2/deen-first";

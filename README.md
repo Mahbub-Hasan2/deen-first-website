@@ -67,6 +67,6 @@ Made for Vercel without any settings. When the address of the site changes, chan
 ## Licences
 
 - Code: GPL-3.0-or-later, see [LICENSE](LICENSE).
-- Logo, artwork and screens: CC BY-NC-SA 4.0. In content about Duljah they may also be used where that content earns money; the exact permission is on the [page for creators](https://deen-first.vercel.app/share). The name and the logo identify the official project, see the app's [TRADEMARK.md](https://github.com/Mahbub-Hasan2/deen-first/blob/main/TRADEMARK.md).
+- Logo, artwork and screens: CC BY-NC-SA 4.0. In content about Duljah they may also be used where that content earns money; the exact permission is on the [page for creators](https://duljah.vercel.app/share). The name and the logo identify the official project, see the app's [TRADEMARK.md](https://github.com/Mahbub-Hasan2/deen-first/blob/main/TRADEMARK.md).
 - Anek Latin and Anek Bangla: SIL Open Font License 1.1, see [licenses/Anek-OFL.txt](licenses/Anek-OFL.txt). The files are reduced: the Bengali page has all Bengali letters, the English page only those it needs, such as its language link.
 - Quran text in the screens: [Tanzil Project](https://tanzil.net).
