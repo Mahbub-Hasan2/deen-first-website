@@ -118,7 +118,7 @@ export function Home({ t }: { t: Content }) {
             ))}
           </dl>
           <p>
-            <Linked text={t.promises.internet} links={[doc(t.promises.privacyPath)]} className="text-emerald" />
+            <Linked text={t.promises.internet} links={[topicPath(t.path, "privacy")]} className="text-emerald" />
           </p>
         </section>
 

@@ -1,7 +1,8 @@
 import Image, { type StaticImageData } from "next/image";
 import type { Content } from "@/content/en";
-import { repo, sections } from "@/lib/site";
-import { GitHubMark, Land, Stars, Wordmark } from "./marks";
+import { sections } from "@/lib/site";
+import { GetApp } from "./get-app";
+import { Land, Stars, Wordmark } from "./marks";
 
 export function SiteHeader({ t, home = true, otherHref = t.other.href }: { t: Content; home?: boolean; otherHref?: string }) {
   return (
@@ -40,11 +41,7 @@ export function Hero({ t, screen, alt }: { t: Content; screen: StaticImageData; 
           {t.hero.title}
         </h1>
         <p className="mt-5 text-lg sm:mt-6 sm:text-xl lg:text-[1.35rem]">{t.hero.text}</p>
-        <a href={repo} className="mt-7 inline-flex items-center gap-3 rounded-full bg-white px-6 py-3.5 font-semibold text-deep transition hover:bg-glow active:scale-[0.97] focus-visible:outline-white">
-          <GitHubMark className="size-5" />
-          {t.hero.button}
-        </a>
-        <p className="mt-3 text-base">{t.hero.status}</p>
+        <GetApp t={t} />
       </div>
       <div className="hero-stage">
         <div className="hero-sun" />

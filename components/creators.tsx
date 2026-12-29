@@ -15,7 +15,7 @@ const solid = "inline-flex min-h-12 cursor-pointer items-center justify-center r
 const quiet = "inline-flex min-h-12 cursor-pointer items-center justify-center rounded-full bg-tonal px-6 py-3 font-semibold text-emerald transition hover:bg-line active:scale-[0.97] focus-visible:outline-emerald";
 
 /** Steps that follow one another, each with its number and, where there is more, a way there. */
-function Steps({ lang, steps, className, dark = false }: { lang: string; steps: { name: string; text: string; link?: string; href?: string }[]; className: string; dark?: boolean }) {
+export function Steps({ lang, steps, className, dark = false }: { lang: string; steps: { name: string; text: string; link?: string; href?: string }[]; className: string; dark?: boolean }) {
   return (
     <ol className={className}>
       {steps.map(({ name, text, link, href }, i) => (
