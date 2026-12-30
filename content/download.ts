@@ -1,7 +1,7 @@
-/** The page `/download` and `/bn/download`, and the button that leads there. `store` takes over by itself once the app is in the Play Store. {version}, {date} and {size} are filled in from the newest release. */
+/** The page `/download` and `/bn/download`, and the button for the app on the other pages. `store` takes over by itself once the app is in the Play Store. {version}, {date} and {size} are filled in from the newest release. */
 export const download = {
   en: {
-    button: "Get the app",
+    how: "How to install it",
     status: "Free, for Android 8 and newer. Not in the Play Store yet, so you get it here.",
     title: "Download Duljah for Android, free and without ads",
     description: "Get the Duljah app for Android as an APK, straight from its maker: Quran, prayer times, Tasbih, Qibla and an app lock. Free, no ads, no account.",
@@ -39,7 +39,7 @@ export const download = {
     },
   },
   bn: {
-    button: "অ্যাপটি নিন",
+    how: "কীভাবে ইনস্টল করবেন",
     status: "একদম ফ্রি, অ্যান্ড্রয়েড ৮ বা নতুন ফোনে। প্লে স্টোরে এখনো আসেনি, তাই এখান থেকেই নিন।",
     title: "দুলজাহ অ্যাপ ডাউনলোড: ফ্রি, বিজ্ঞাপন ছাড়া | অ্যান্ড্রয়েড",
     description: "দুলজাহ অ্যাপের APK সরাসরি নির্মাতার কাছ থেকে নিন: কুরআন, নামাজের সময়, তাসবিহ, কিবলা ও অ্যাপ লক। ফ্রি, বিজ্ঞাপন নেই, অ্যাকাউন্ট লাগে না।",
