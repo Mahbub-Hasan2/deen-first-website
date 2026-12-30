@@ -52,7 +52,7 @@ Built with Next.js (App Router), TypeScript and Tailwind CSS. There are no other
 ## Rules for the content
 
 - Say only what the app does today. The app's repository is the source of truth, above all its `PRIVACY.md`.
-- The download button follows the app's releases by itself: `lib/release.ts` asks GitHub for the newest `release.json`. Before the first release the pages say that the app is not ready yet. When the app is in a store, change the texts in `content/download.ts` and add the link.
+- The download button follows the app's releases by itself: `lib/release.ts` asks GitHub for the newest `release.json`. Before the first release the pages say that the app is not ready yet. It also asks once an hour whether the app has a page in Google Play; from then on the button leads there.
 - `content/privacy.ts` is the app's `PRIVACY.md`, word for word. Google Play links to this page, so change both together.
 - No analytics, cookies, trackers or files from other servers.
 - Speak as a friend would: a moment people know first, then what the app does in it, in everyday words. The day section follows the hours from Fajr to night.

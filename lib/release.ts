@@ -24,3 +24,14 @@ export async function getRelease(): Promise<Release | null> {
     throw e;
   }
 }
+
+export const playUrl = "https://play.google.com/store/apps/details?id=com.duljah.app";
+
+/** Whether everybody can see the app in Google Play: its page is not found until then. Asked by the server once an hour. */
+export async function isInPlay(): Promise<boolean> {
+  try {
+    return (await fetch(playUrl, { next: { revalidate: 3600 } })).status === 200;
+  } catch {
+    return false;
+  }
+}
